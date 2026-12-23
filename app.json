@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "PoseMate",
+    "slug": "posemate",
+    "scheme": "posemate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0B10",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B0B10"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.posemate.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "PoseMate cần quyền truy cập Camera để hiển thị khung gợi ý tạo dáng và chụp ảnh.",
+        "NSPhotoLibraryAddUsageDescription": "PoseMate cần quyền lưu ảnh đã chụp vào thư viện ảnh của bạn.",
+        "NSPhotoLibraryUsageDescription": "PoseMate cần quyền truy cập thư viện ảnh để xem và lưu ảnh chụp."
+      }
+    },
+    "android": {
+      "package": "com.posemate.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0B10",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-sharing",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "PoseMate cần quyền truy cập Camera để hiển thị khung gợi ý tạo dáng và chụp ảnh.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "PoseMate cần quyền truy cập thư viện ảnh để lưu và xem ảnh đã chụp.",
+          "savePhotosPermission": "PoseMate cần quyền lưu ảnh đã chụp vào thư viện ảnh của bạn."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
