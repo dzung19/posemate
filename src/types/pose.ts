@@ -35,7 +35,17 @@ export type OutlinePresetId =
   | 'male_cross_arms'
   | 'male_look_away'
   | 'couple_back_hug'
-  | 'group_v_line';
+  | 'group_v_line'
+  | 'female_coffee_table'
+  | 'female_aodai_fan'
+  | 'female_jump_joy'
+  | 'female_mirror_selfie'
+  | 'male_pocket_walk'
+  | 'male_window_sip'
+  | 'male_backpack_view'
+  | 'couple_cheek_smile'
+  | 'couple_frame_heart'
+  | 'family_lift_kid';
 
 export interface CameraTips {
   angle: string;

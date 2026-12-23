@@ -402,4 +402,183 @@ export const POSE_OUTLINES: Record<OutlinePresetId, OutlineDefinition> = {
     ],
     guides: ['M30 190 L148 152 L270 190'],
   },
+  // Seated leaning on elbow by cafe window, warm relaxed portrait
+  female_coffee_table: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M132 114 C132 84 180 82 184 116 C186 144 170 160 156 160 C140 160 130 142 132 114 Z',
+      'M128 106 C112 132 110 172 118 206',
+      'M184 106 C198 134 202 168 196 204',
+      'M138 164 C104 176 80 198 76 238 L96 318',
+      'M176 164 C210 178 232 204 236 250 L214 322',
+      // Elbow propped near chin
+      'M96 318 L120 264 L136 164',
+      // Coffee cup on table
+      'M166 292 L208 292 L202 338 L172 338 Z',
+      'M22 336 L278 326',
+    ],
+    anchors: [{ cx: 156, cy: 120, r: 3 }],
+    guides: ['M30 120 L270 120'],
+  },
+  // Ao dai standing softly holding a folded paper fan at chest height
+  female_aodai_fan: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M128 104 C128 72 174 72 176 104 C178 132 164 148 152 148 C138 148 126 132 128 104 Z',
+      'M140 150 L140 168 L164 168 L164 150',
+      'M140 168 C112 180 100 206 98 250 L94 388',
+      'M164 168 C192 180 204 206 204 250 L208 388',
+      // Arms holding fan
+      'M106 202 L122 252 L152 246',
+      'M198 202 L182 250 L160 246',
+      // Open paper fan silhouette
+      'M122 248 Q152 192 194 232 L158 262 Z',
+    ],
+    anchors: [{ cx: 152, cy: 108, r: 3 }],
+    guides: ['M152 54 L152 385'],
+  },
+  // Dynamic joyful mid-air jump with arms lifted wide
+  female_jump_joy: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M134 78 C134 56 168 56 170 78 C170 98 158 108 150 108 C140 108 132 96 134 78 Z',
+      // Raised arms V-shape
+      'M130 120 L86 78 L66 56',
+      'M172 120 L216 78 L236 56',
+      // Torso & flared skirt
+      'M130 118 L174 118 L184 198 L118 198 Z',
+      'M118 198 C98 228 92 250 90 264 L214 264 C208 242 200 220 184 198',
+      // Bent joyful jump legs
+      'M124 264 L96 312 L134 328',
+      'M176 264 L208 308 L182 342',
+    ],
+    anchors: [{ cx: 150, cy: 82, r: 3 }],
+    guides: ['M30 374 L270 374'],
+  },
+  // Subtle half-body mirror selfie pose holding phone at chest level
+  female_mirror_selfie: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M122 108 C122 76 172 76 176 110 C178 138 162 154 148 154 C134 154 120 136 122 108 Z',
+      'M118 164 C88 180 74 218 72 302 L72 386',
+      'M176 164 C208 182 224 218 224 302 L222 386',
+      // Arm holding phone up
+      'M198 244 L178 176',
+      // Phone rectangle
+      'M158 148 L194 148 L194 214 L158 214 Z',
+      // Casual opposite hand on hip
+      'M98 232 L116 296',
+    ],
+    anchors: [{ cx: 148, cy: 112, r: 3 }],
+    guides: ['M148 56 L148 380'],
+  },
+  // Male candid street stride with hands in pockets
+  male_pocket_walk: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M128 84 C128 58 168 58 170 86 C172 110 158 124 148 124 C136 124 126 108 128 84 Z',
+      // Shoulders & jacket
+      'M124 134 L82 156 L78 232 L106 254 L194 254 L222 232 L218 156 L172 134',
+      // Hands tucked into pockets
+      'M86 218 L112 246',
+      'M214 218 L188 246',
+      // Mid-stride legs
+      'M114 254 L94 374 L118 382',
+      'M184 254 L212 366 L190 382',
+    ],
+    anchors: [{ cx: 148, cy: 88, r: 3 }],
+    guides: ['M30 382 L270 382'],
+  },
+  // Male seated side-view lifting coffee cup near window
+  male_window_sip: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M116 112 C116 80 166 80 168 114 C170 142 154 158 140 158 C126 158 114 140 116 112 Z',
+      'M114 168 C84 186 72 222 72 340',
+      'M168 168 C202 186 216 220 218 338',
+      // Hand lifting cup near chin
+      'M188 246 L176 168',
+      'M158 148 L194 148 L190 190 L162 190 Z',
+      // Window frame cue
+      'M246 36 L246 340',
+      'M22 336 L278 336',
+    ],
+    anchors: [{ cx: 146, cy: 116, r: 3 }],
+    guides: ['M246 36 L246 340'],
+  },
+  // Male travel shot: wearing backpack looking over shoulder at landscape
+  male_backpack_view: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M132 96 C132 68 172 68 174 98 C176 122 162 136 150 136 C138 136 130 120 132 96 Z',
+      // Shoulders
+      'M126 146 L84 168 L78 278',
+      'M176 146 L216 168 L222 278',
+      // Backpack silhouette
+      'M106 166 C106 152 196 152 196 166 L202 272 C202 288 100 288 100 272 Z',
+      // Legs standing overlooking scenery
+      'M112 288 L104 384',
+      'M186 288 L196 384',
+    ],
+    anchors: [{ cx: 162, cy: 100, r: 3 }],
+    guides: ['M0 192 L300 192'],
+  },
+  // Couple close-up cheek-to-cheek smile (square 1:1 friendly)
+  couple_cheek_smile: {
+    viewBox: '0 0 300 400',
+    paths: [
+      // Left head
+      'M74 168 C74 128 138 128 142 170 C144 206 124 228 106 228 C88 228 72 204 74 168 Z',
+      // Right head leaning slightly closer
+      'M150 156 C150 116 218 116 222 158 C224 194 204 218 184 218 C166 218 148 192 150 156 Z',
+      // Shoulders meeting
+      'M58 262 C80 238 124 238 148 258',
+      'M148 258 C176 232 222 232 246 258',
+      'M58 262 L48 364',
+      'M246 258 L256 364',
+    ],
+    anchors: [
+      { cx: 108, cy: 172, r: 3 },
+      { cx: 184, cy: 160, r: 3 },
+    ],
+    guides: ['M30 166 L270 166'],
+  },
+  // Couple holding arms up together forming a heart frame
+  couple_frame_heart: {
+    viewBox: '0 0 300 400',
+    paths: [
+      // Left person head & outer arm
+      'M62 154 C62 128 102 128 104 156 C106 178 92 190 82 190 C70 190 60 176 62 154 Z',
+      'M58 202 L48 378',
+      'M108 202 L114 378',
+      // Right person head & outer arm
+      'M194 150 C194 124 236 124 238 152 C240 174 226 186 216 186 C204 186 192 172 194 150 Z',
+      'M186 198 L184 378',
+      'M242 198 L252 378',
+      // Center heart gesture between them
+      'M150 132 C134 108 108 122 114 148 C120 172 150 196 150 196 C150 196 180 172 186 148 C192 122 166 108 150 132 Z',
+    ],
+    anchors: [{ cx: 150, cy: 154, r: 3.5 }],
+    guides: ['M150 64 L150 380'],
+  },
+  // Family lifting happy child slightly upward in park
+  family_lift_kid: {
+    viewBox: '0 0 300 400',
+    paths: [
+      // Child elevated center
+      'M128 104 C128 80 168 80 170 106 C170 124 160 134 148 134 C138 134 128 122 128 104 Z',
+      'M126 142 L172 142 L178 212 L122 212 Z',
+      // Parent left head & body
+      'M46 156 C46 130 88 130 90 158 C92 180 78 192 68 192 C56 192 46 178 46 156 Z',
+      'M34 206 L104 206 L108 380 L30 380 Z',
+      // Parent right head & body
+      'M208 156 C208 130 250 130 252 158 C254 180 240 192 230 192 C218 192 208 178 208 156 Z',
+      'M194 206 L264 206 L268 380 L190 380 Z',
+      // Supporting arms lifting child
+      'M98 228 L128 186',
+      'M200 228 L172 186',
+    ],
+    anchors: [{ cx: 148, cy: 108, r: 3.5 }],
+    guides: ['M30 156 L270 156'],
+  },
 };

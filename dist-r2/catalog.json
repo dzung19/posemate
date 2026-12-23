@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-23T03:36:56.560387+00:00",
+  "version": 2,
+  "updatedAt": "2026-12-23T23:36:23.170260+00:00",
   "poses": [
     {
       "id": "p-female-cafe-1",
@@ -277,6 +277,420 @@
         "angle": "Ngồi thấp ngang tầm mắt của bé",
         "distance": "2–2.5m",
         "lens": "1x hoặc 2x"
+      }
+    },
+    {
+      "id": "p-female-aodai-2",
+      "title": "Nghiêng đầu vén tóc",
+      "subtitle": "Biến tấu thanh lịch cho áo dài & chân dung",
+      "category": "female",
+      "subCategories": [
+        "ao-dai",
+        "portrait"
+      ],
+      "isTrending": false,
+      "aspectRatio": "2:3",
+      "referenceUrl": "references/female_aodai.webp",
+      "outlinePreset": "female_hair_tuck",
+      "sizeBytes": 52346,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang cằm mẫu, hơi xoay máy 5° cho tự nhiên",
+        "distance": "1.6–2m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-female-cafe-2",
+      "title": "Ngoái nhìn qua vai",
+      "subtitle": "Góc nghiêng dịu dàng bên bàn cửa sổ",
+      "category": "female",
+      "subCategories": [
+        "cafe",
+        "street"
+      ],
+      "isTrending": false,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/female_cafe.webp",
+      "outlinePreset": "female_over_shoulder",
+      "sizeBytes": 69498,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Vừa",
+      "cameraTips": {
+        "angle": "Chếch sau vai 45°, nhắc mẫu giữ vai thả lỏng",
+        "distance": "1.8–2.2m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-female-beach-2",
+      "title": "Ngồi bậc thềm biển/phố",
+      "subtitle": "Bắt trọn đường chéo chân giúp dáng cao ráo",
+      "category": "female",
+      "subCategories": [
+        "beach",
+        "street"
+      ],
+      "isTrending": false,
+      "aspectRatio": "9:16",
+      "referenceUrl": "references/female_beach.webp",
+      "outlinePreset": "female_sit_steps",
+      "sizeBytes": 46394,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Hạ máy thấp gần bậc thềm dưới cùng",
+        "distance": "2.4–3m",
+        "lens": "1x"
+      }
+    },
+    {
+      "id": "p-female-portrait-2",
+      "title": "Ôm hoa trước ngực",
+      "subtitle": "Nhẹ nhàng, ngọt ngào cho ảnh kỷ niệm",
+      "category": "female",
+      "subCategories": [
+        "portrait",
+        "ao-dai"
+      ],
+      "isTrending": false,
+      "aspectRatio": "1:1",
+      "referenceUrl": "references/female_portrait.webp",
+      "outlinePreset": "female_flower_hold",
+      "sizeBytes": 35768,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Chính diện ngang ngực, khung vuông hợp avatar",
+        "distance": "1.2–1.5m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-male-street-2",
+      "title": "Khoanh tay tự tin",
+      "subtitle": "Dáng đứng thẳng góc phố năng động",
+      "category": "male",
+      "subCategories": [
+        "street",
+        "dynamic"
+      ],
+      "isTrending": false,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/male_street.webp",
+      "outlinePreset": "male_cross_arms",
+      "sizeBytes": 43284,
+      "packId": "male",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Đặt máy ngang ngực hướng nhẹ lên",
+        "distance": "2–2.5m",
+        "lens": "1x hoặc 2x"
+      }
+    },
+    {
+      "id": "p-male-cafe-2",
+      "title": "Góc nghiêng trầm tư",
+      "subtitle": "Nhìn sang phải tạo cảm giác candid",
+      "category": "male",
+      "subCategories": [
+        "cafe",
+        "portrait"
+      ],
+      "isTrending": false,
+      "aspectRatio": "2:3",
+      "referenceUrl": "references/male_cafe.webp",
+      "outlinePreset": "male_look_away",
+      "sizeBytes": 43284,
+      "packId": "male",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang mắt, đặt mẫu lệch trái 1/3 để hướng nhìn mở rộng",
+        "distance": "1.5–1.8m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-couple-sunset-2",
+      "title": "Ôm nhẹ từ phía sau",
+      "subtitle": "Ấm áp, gần gũi khi chụp ngoài trời",
+      "category": "couple",
+      "subCategories": [
+        "travel",
+        "beach"
+      ],
+      "isTrending": false,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/couple_sunset.webp",
+      "outlinePreset": "couple_back_hug",
+      "sizeBytes": 75598,
+      "packId": "couple",
+      "peopleCount": 2,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang ngực hai người, hơi nghiêng góc 30°",
+        "distance": "2–2.5m",
+        "lens": "1x hoặc 2x"
+      }
+    },
+    {
+      "id": "p-group-friends-2",
+      "title": "Đội hình chữ V nổi bật",
+      "subtitle": "Sắp xếp cao thấp so le cho ảnh nhóm 3–5 người",
+      "category": "group",
+      "subCategories": [
+        "family",
+        "street"
+      ],
+      "isTrending": false,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/group_friends.webp",
+      "outlinePreset": "group_v_line",
+      "sizeBytes": 134154,
+      "packId": "group",
+      "peopleCount": 3,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang ngực, người thấp hơn hoặc nhân vật chính đứng giữa tiến lên nửa bước",
+        "distance": "2.8–3.5m",
+        "lens": "1x"
+      }
+    },
+    {
+      "id": "p-female-cafe-3",
+      "title": "Chống tay nghiêng bên cửa kính",
+      "subtitle": "Tự nhiên, thư giãn dưới ánh sáng ban mai",
+      "category": "female",
+      "subCategories": [
+        "cafe",
+        "portrait"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/female_cafe.webp",
+      "outlinePreset": "female_coffee_table",
+      "sizeBytes": 69498,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang tầm mắt mẫu, đặt cốc nước lệch góc dưới phải",
+        "distance": "1.2–1.6m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-female-aodai-3",
+      "title": "Áo dài cầm quạt giấy",
+      "subtitle": "Dịu dàng, cổ điển cho bộ ảnh Tết & phố cổ",
+      "category": "female",
+      "subCategories": [
+        "ao-dai",
+        "portrait"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/female_aodai.webp",
+      "outlinePreset": "female_aodai_fan",
+      "sizeBytes": 52346,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang ngực mẫu, giữ quạt ngang xương quai xanh",
+        "distance": "1.8–2.4m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-female-dynamic-3",
+      "title": "Nhảy tung nhẹ đầy năng lượng",
+      "subtitle": "Bắt khoảnh khắc giữa không trung ngoài bãi biển/công viên",
+      "category": "female",
+      "subCategories": [
+        "dynamic",
+        "beach"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/female_dynamic.webp",
+      "outlinePreset": "female_jump_joy",
+      "sizeBytes": 95604,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Vừa",
+      "cameraTips": {
+        "angle": "Hạ máy sát gối hướng lên, giữ nút chụp liên thanh",
+        "distance": "3–4m",
+        "lens": "1x"
+      }
+    },
+    {
+      "id": "p-female-portrait-3",
+      "title": "Chụp gương nửa người tinh tế",
+      "subtitle": "Khung dọc 9:16 chuẩn story & outfit check",
+      "category": "female",
+      "subCategories": [
+        "portrait",
+        "street"
+      ],
+      "isTrending": false,
+      "aspectRatio": "9:16",
+      "referenceUrl": "references/female_portrait.webp",
+      "outlinePreset": "female_mirror_selfie",
+      "sizeBytes": 35768,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Giữ máy ngang ngực, hơi nghiêng vai 15°",
+        "distance": "0.8–1.2m",
+        "lens": "1x"
+      }
+    },
+    {
+      "id": "p-male-street-3",
+      "title": "Đút túi quần bước sang ngang",
+      "subtitle": "Khoảnh khắc street style nam tính tự nhiên",
+      "category": "male",
+      "subCategories": [
+        "street",
+        "dynamic"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/male_street.webp",
+      "outlinePreset": "male_pocket_walk",
+      "sizeBytes": 43284,
+      "packId": "male",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang bụng hướng nhẹ lên để dáng cao hơn",
+        "distance": "2.8–3.5m",
+        "lens": "1x"
+      }
+    },
+    {
+      "id": "p-male-cafe-3",
+      "title": "Nâng ly café cạnh cửa sổ",
+      "subtitle": "Ánh sáng xiên tạo khối rõ nét cho chân dung nam",
+      "category": "male",
+      "subCategories": [
+        "cafe",
+        "portrait"
+      ],
+      "isTrending": false,
+      "aspectRatio": "2:3",
+      "referenceUrl": "references/male_cafe.webp",
+      "outlinePreset": "male_window_sip",
+      "sizeBytes": 43284,
+      "packId": "male",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Chếch góc 30° từ phía cửa sổ",
+        "distance": "1.4–1.8m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-male-travel-3",
+      "title": "Đeo balo ngoái lại góc núi",
+      "subtitle": "Gợi cảm giác phiêu lưu trên mọi cung đường",
+      "category": "male",
+      "subCategories": [
+        "travel",
+        "street"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/male_travel.webp",
+      "outlinePreset": "male_backpack_view",
+      "sizeBytes": 122834,
+      "packId": "male",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang vai mẫu, giữ đường chân trời thẳng ở 1/2 khung",
+        "distance": "2.5–3.2m",
+        "lens": "1x"
+      }
+    },
+    {
+      "id": "p-couple-sunset-3",
+      "title": "Áp má cười rạng rỡ cận cảnh",
+      "subtitle": "Khung vuông 1:1 ngọt ngào cho ảnh đại diện đôi",
+      "category": "couple",
+      "subCategories": [
+        "portrait",
+        "cafe"
+      ],
+      "isTrending": true,
+      "aspectRatio": "1:1",
+      "referenceUrl": "references/couple_sunset.webp",
+      "outlinePreset": "couple_cheek_smile",
+      "sizeBytes": 75598,
+      "packId": "couple",
+      "peopleCount": 2,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang mắt hai người, giữ hai đầu nghiêng nhẹ vào nhau",
+        "distance": "1.2–1.6m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-couple-walk-3",
+      "title": "Chụm tay tạo hình trái tim",
+      "subtitle": "Đáng yêu, dễ làm khi đi biển hoặc du lịch",
+      "category": "couple",
+      "subCategories": [
+        "travel",
+        "beach"
+      ],
+      "isTrending": false,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/couple_walk.webp",
+      "outlinePreset": "couple_frame_heart",
+      "sizeBytes": 167606,
+      "packId": "couple",
+      "peopleCount": 2,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Chính diện ngang ngực, canh hình trái tim ở trung tâm",
+        "distance": "2.4–3m",
+        "lens": "1x"
+      }
+    },
+    {
+      "id": "p-family-park-3",
+      "title": "Nâng bé cười vui giữa công viên",
+      "subtitle": "Khoảnh khắc gia đình ấm áp tràn đầy năng lượng",
+      "category": "group",
+      "subCategories": [
+        "family",
+        "dynamic"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/family_park.webp",
+      "outlinePreset": "family_lift_kid",
+      "sizeBytes": 108188,
+      "packId": "group",
+      "peopleCount": 3,
+      "difficulty": "Vừa",
+      "cameraTips": {
+        "angle": "Ngang thắt lưng bố mẹ để tôn độ cao khi nâng bé",
+        "distance": "2.8–3.5m",
+        "lens": "1x"
       }
     }
   ]
