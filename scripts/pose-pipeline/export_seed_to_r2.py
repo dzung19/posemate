@@ -49,17 +49,17 @@ SEED_META = [
     ("p-couple-sunset-3", "Áp má cười rạng rỡ cận cảnh", "Khung vuông 1:1 ngọt ngào cho ảnh đại diện đôi", "couple", ["portrait", "cafe"], True, "1:1", "couple_sunset", "couple_cheek_smile", 2, "Dễ", "Ngang mắt hai người, giữ hai đầu nghiêng nhẹ vào nhau", "1.2–1.6m", "2x"),
     ("p-couple-walk-3", "Chụm tay tạo hình trái tim", "Đáng yêu, dễ làm khi đi biển hoặc du lịch", "couple", ["travel", "beach"], False, "3:4", "couple_walk", "couple_frame_heart", 2, "Dễ", "Chính diện ngang ngực, canh hình trái tim ở trung tâm", "2.4–3m", "1x"),
     ("p-family-park-3", "Nâng bé cười vui giữa công viên", "Khoảnh khắc gia đình ấm áp tràn đầy năng lượng", "group", ["family", "dynamic"], True, "3:4", "family_park", "family_lift_kid", 3, "Vừa", "Ngang thắt lưng bố mẹ để tôn độ cao khi nâng bé", "2.8–3.5m", "1x"),
-    # 10 Tết / Áo dài poses added in v3
-    ("p-tet-female-1", "Đứng cạnh cành mai vàng", "Dịu dàng chạm nhẹ cành mai/đào khoe sắc Xuân", "female", ["ao-dai", "portrait"], True, "3:4", "female_aodai", "tet_female_mai", 1, "Dễ", "Ngang ngực mẫu, đặt cành mai/đào chéo góc trên trái", "1.8–2.4m", "2x"),
-    ("p-tet-female-2", "Cầm bao lì xì cười tươi", "Chân dung Tết rạng rỡ, hợp ảnh avatar đầu năm", "female", ["ao-dai", "portrait"], True, "3:4", "female_portrait", "tet_female_red_envelope", 1, "Dễ", "Ngang tầm mắt, giơ bao lì xì ngang cằm/má", "1.1–1.5m", "2x"),
-    ("p-tet-female-3", "Nón lá nghiêng vai áo dài", "Nét truyền thống thanh thoát trước cổng đình/phố cổ", "female", ["ao-dai", "travel"], False, "3:4", "female_aodai", "tet_female_conical_hat", 1, "Dễ", "Ngang vai mẫu, chừa khoảng trống trên chóp nón", "2–2.6m", "2x"),
-    ("p-tet-female-4", "Nâng lồng đèn đỏ phố cổ", "Ấm áp, lung linh khi chụp chiều tối phố đèn lồng", "female", ["ao-dai", "street"], True, "3:4", "female_dynamic", "tet_female_lantern", 1, "Vừa", "Chếch ngang ngực, đưa lồng đèn hơi cao hơn vai", "2–2.5m", "1x hoặc 2x"),
-    ("p-tet-male-1", "Áo dài nam khoanh tay lịch lãm", "Dáng đứng thẳng chỉnh tề cho bộ ảnh Tết nam", "male", ["ao-dai", "portrait"], True, "3:4", "male_street", "tet_male_aodai", 1, "Dễ", "Ngang ngực hướng nhẹ lên giúp dáng cao và vững", "2–2.5m", "1x hoặc 2x"),
-    ("p-tet-male-2", "Thưởng trà sáng mùng Một", "Trầm ấm, thư thái bên bộ ấm chén ngày Xuân", "male", ["ao-dai", "cafe"], False, "2:3", "male_cafe", "tet_male_tea", 1, "Dễ", "Ngang mắt khi mẫu ngồi thẳng lưng bên bàn trà", "1.3–1.7m", "2x"),
-    ("p-tet-couple-1", "Chắp tay chúc Tết rạng rỡ", "Đôi lứa áo dài chúc Xuân an khang, may mắn", "couple", ["ao-dai", "portrait"], True, "3:4", "couple_sunset", "tet_couple_greeting", 2, "Dễ", "Chính diện ngang ngực hai người", "1.8–2.4m", "2x"),
-    ("p-tet-couple-2", "Dạo đường hoa ngày Xuân", "Nắm tay sải bước tự nhiên giữa phố hoa Tết", "couple", ["ao-dai", "street"], True, "3:4", "couple_walk", "tet_couple_stroll", 2, "Dễ", "Hạ máy ngang bụng để bắt trọn cả tà áo dài & hoa", "3–4m", "1x"),
-    ("p-tet-family-1", "Sum vầy gia đình ngày Tết", "Bố mẹ và bé xếp tam giác ấm áp đầu năm", "group", ["ao-dai", "family"], True, "3:4", "family_park", "tet_family_portrait", 3, "Dễ", "Ngồi thấp ngang ngực bố mẹ, đặt bé ở trung tâm trước", "2.2–2.8m", "1x hoặc 2x"),
-    ("p-tet-group-2", "Hội bạn khoe bao lì xì đỏ", "Không khí vui nhộn, rực rỡ cho nhóm 3–5 người", "group", ["ao-dai", "dynamic"], True, "3:4", "group_friends", "tet_group_lixi", 3, "Dễ", "Chính diện ngang ngực, cả nhóm cùng giơ bao lì xì về phía cam", "2.5–3.2m", "1x"),
+    # 10 Tết / Áo dài poses added in v3 (custom WebP photos added in v4)
+    ("p-tet-female-1", "Đứng cạnh cành mai vàng", "Dịu dàng chạm nhẹ cành mai/đào khoe sắc Xuân", "female", ["ao-dai", "portrait"], True, "3:4", "tet_female_mai", "tet_female_mai", 1, "Dễ", "Ngang ngực mẫu, đặt cành mai/đào chéo góc trên trái", "1.8–2.4m", "2x"),
+    ("p-tet-female-2", "Cầm bao lì xì cười tươi", "Chân dung Tết rạng rỡ, hợp ảnh avatar đầu năm", "female", ["ao-dai", "portrait"], True, "3:4", "tet_female_red_envelope", "tet_female_red_envelope", 1, "Dễ", "Ngang tầm mắt, giơ bao lì xì ngang cằm/má", "1.1–1.5m", "2x"),
+    ("p-tet-female-3", "Nón lá nghiêng vai áo dài", "Nét truyền thống thanh thoát trước cổng đình/phố cổ", "female", ["ao-dai", "travel"], False, "3:4", "tet_female_conical_hat", "tet_female_conical_hat", 1, "Dễ", "Ngang vai mẫu, chừa khoảng trống trên chóp nón", "2–2.6m", "2x"),
+    ("p-tet-female-4", "Nâng lồng đèn đỏ phố cổ", "Ấm áp, lung linh khi chụp chiều tối phố đèn lồng", "female", ["ao-dai", "street"], True, "3:4", "tet_female_lantern", "tet_female_lantern", 1, "Vừa", "Chếch ngang ngực, đưa lồng đèn hơi cao hơn vai", "2–2.5m", "1x hoặc 2x"),
+    ("p-tet-male-1", "Áo dài nam khoanh tay lịch lãm", "Dáng đứng thẳng chỉnh tề cho bộ ảnh Tết nam", "male", ["ao-dai", "portrait"], True, "3:4", "tet_male_aodai", "tet_male_aodai", 1, "Dễ", "Ngang ngực hướng nhẹ lên giúp dáng cao và vững", "2–2.5m", "1x hoặc 2x"),
+    ("p-tet-male-2", "Thưởng trà sáng mùng Một", "Trầm ấm, thư thái bên bộ ấm chén ngày Xuân", "male", ["ao-dai", "cafe"], False, "2:3", "tet_male_tea", "tet_male_tea", 1, "Dễ", "Ngang mắt khi mẫu ngồi thẳng lưng bên bàn trà", "1.3–1.7m", "2x"),
+    ("p-tet-couple-1", "Chắp tay chúc Tết rạng rỡ", "Đôi lứa áo dài chúc Xuân an khang, may mắn", "couple", ["ao-dai", "portrait"], True, "3:4", "tet_couple_greeting", "tet_couple_greeting", 2, "Dễ", "Chính diện ngang ngực hai người", "1.8–2.4m", "2x"),
+    ("p-tet-couple-2", "Dạo đường hoa ngày Xuân", "Nắm tay sải bước tự nhiên giữa phố hoa Tết", "couple", ["ao-dai", "street"], True, "3:4", "tet_couple_stroll", "tet_couple_stroll", 2, "Dễ", "Hạ máy ngang bụng để bắt trọn cả tà áo dài & hoa", "3–4m", "1x"),
+    ("p-tet-family-1", "Sum vầy gia đình ngày Tết", "Bố mẹ và bé xếp tam giác ấm áp đầu năm", "group", ["ao-dai", "family"], True, "3:4", "tet_family_portrait", "tet_family_portrait", 3, "Dễ", "Ngồi thấp ngang ngực bố mẹ, đặt bé ở trung tâm trước", "2.2–2.8m", "1x hoặc 2x"),
+    ("p-tet-group-2", "Hội bạn khoe bao lì xì đỏ", "Không khí vui nhộn, rực rỡ cho nhóm 3–5 người", "group", ["ao-dai", "dynamic"], True, "3:4", "tet_group_lixi", "tet_group_lixi", 3, "Dễ", "Chính diện ngang ngực, cả nhóm cùng giơ bao lì xì về phía cam", "2.5–3.2m", "1x"),
 ]
 
 
@@ -101,7 +101,7 @@ def main() -> None:
         )
 
     manifest = {
-        "version": 3,
+        "version": 4,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "poses": poses_out,
     }
