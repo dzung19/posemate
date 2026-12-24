@@ -30,10 +30,10 @@ SEED_META = [
     ("p-couple-walk-1", "Nắm tay quay lại cười", "Bước đi giữa hàng cây chiều nắng đẹp", "couple", ["street", "travel", "dynamic"], True, "3:4", "couple_walk", "couple_walk", 2, "Vừa", "Hạ máy ngang bụng, đứng chính giữa lối đi", "3.5–4.5m", "1x"),
     ("p-family-park-1", "Picnic gia đình bên bé", "Bố mẹ cúi nhẹ hướng vào nụ cười của con", "group", ["family", "travel"], True, "3:4", "family_park", "family_park", 3, "Dễ", "Ngồi thấp ngang tầm mắt của bé", "2–2.5m", "1x hoặc 2x"),
     # 8 existing variations synced from seedPoses.ts
-    ("p-female-aodai-2", "Nghiêng đầu vén tóc", "Biến tấu thanh lịch cho áo dài & chân dung", "female", ["ao-dai", "portrait"], False, "2:3", "female_aodai", "female_hair_tuck", 1, "Dễ", "Ngang cằm mẫu, hơi xoay máy 5° cho tự nhiên", "1.6–2m", "2x"),
-    ("p-female-cafe-2", "Ngoái nhìn qua vai", "Góc nghiêng dịu dàng bên bàn cửa sổ", "female", ["cafe", "street"], False, "3:4", "female_cafe", "female_over_shoulder", 1, "Vừa", "Chếch sau vai 45°, nhắc mẫu giữ vai thả lỏng", "1.8–2.2m", "2x"),
-    ("p-female-beach-2", "Ngồi bậc thềm biển/phố", "Bắt trọn đường chéo chân giúp dáng cao ráo", "female", ["beach", "street"], False, "9:16", "female_beach", "female_sit_steps", 1, "Dễ", "Hạ máy thấp gần bậc thềm dưới cùng", "2.4–3m", "1x"),
-    ("p-female-portrait-2", "Ôm hoa trước ngực", "Nhẹ nhàng, ngọt ngào cho ảnh kỷ niệm", "female", ["portrait", "ao-dai"], False, "1:1", "female_portrait", "female_flower_hold", 1, "Dễ", "Chính diện ngang ngực, khung vuông hợp avatar", "1.2–1.5m", "2x"),
+    ("p-female-aodai-2", "Nghiêng đầu vén tóc", "Biến tấu thanh lịch cho áo dài & chân dung", "female", ["ao-dai", "portrait"], False, "2:3", "female_hair_tuck", "female_hair_tuck", 1, "Dễ", "Ngang cằm mẫu, hơi xoay máy 5° cho tự nhiên", "1.6–2m", "2x"),
+    ("p-female-cafe-2", "Ngoái nhìn qua vai", "Góc nghiêng dịu dàng bên bàn cửa sổ", "female", ["cafe", "street"], False, "3:4", "female_over_shoulder", "female_over_shoulder", 1, "Vừa", "Chếch sau vai 45°, nhắc mẫu giữ vai thả lỏng", "1.8–2.2m", "2x"),
+    ("p-female-beach-2", "Ngồi bậc thềm biển/phố", "Bắt trọn đường chéo chân giúp dáng cao ráo", "female", ["beach", "street"], False, "9:16", "female_sit_steps", "female_sit_steps", 1, "Dễ", "Hạ máy thấp gần bậc thềm dưới cùng", "2.4–3m", "1x"),
+    ("p-female-portrait-2", "Ôm hoa trước ngực", "Nhẹ nhàng, ngọt ngào cho ảnh kỷ niệm", "female", ["portrait", "ao-dai"], False, "1:1", "female_flower_hold", "female_flower_hold", 1, "Dễ", "Chính diện ngang ngực, khung vuông hợp avatar", "1.2–1.5m", "2x"),
     ("p-male-street-2", "Khoanh tay tự tin", "Dáng đứng thẳng góc phố năng động", "male", ["street", "dynamic"], False, "3:4", "male_street", "male_cross_arms", 1, "Dễ", "Đặt máy ngang ngực hướng nhẹ lên", "2–2.5m", "1x hoặc 2x"),
     ("p-male-cafe-2", "Góc nghiêng trầm tư", "Nhìn sang phải tạo cảm giác candid", "male", ["cafe", "portrait"], False, "2:3", "male_cafe", "male_look_away", 1, "Dễ", "Ngang mắt, đặt mẫu lệch trái 1/3 để hướng nhìn mở rộng", "1.5–1.8m", "2x"),
     ("p-couple-sunset-2", "Ôm nhẹ từ phía sau", "Ấm áp, gần gũi khi chụp ngoài trời", "couple", ["travel", "beach"], False, "3:4", "couple_sunset", "couple_back_hug", 2, "Dễ", "Ngang ngực hai người, hơi nghiêng góc 30°", "2–2.5m", "1x hoặc 2x"),
@@ -101,7 +101,7 @@ def main() -> None:
         )
 
     manifest = {
-        "version": 4,
+        "version": 5,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "poses": poses_out,
     }
