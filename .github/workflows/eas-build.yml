@@ -56,6 +56,12 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Initialize EAS project (if not linked)
+        run: |
+          if ! node -e "const a=require('./app.json'); process.exit(a.expo?.extra?.eas?.projectId ? 0 : 1)"; then
+            eas init --account dzung19s-team --non-interactive --force
+          fi
+
       - name: Trigger EAS Build
         run: |
           eas build \

@@ -2,6 +2,7 @@
   "expo": {
     "name": "PoseMate",
     "slug": "posemate",
+    "owner": "dzung19s-team",
     "scheme": "posemate",
     "version": "1.0.0",
     "orientation": "portrait",
