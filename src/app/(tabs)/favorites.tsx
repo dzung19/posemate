@@ -71,7 +71,7 @@ export default function FavoritesScreen() {
               isDownloaded={Boolean(downloadedPoses[item.id])}
               onPress={handleOpenPose}
               onToggleFavorite={toggleFavorite}
-              showOutlinePreview={item.id.endsWith('-2')}
+              showOutlinePreview={false}
             />
           )}
           contentContainerStyle={styles.listContent}

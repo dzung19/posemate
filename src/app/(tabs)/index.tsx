@@ -88,7 +88,6 @@ export default function ExploreScreen() {
 
   const renderItem = useCallback(
     ({ item }: { item: PoseItem }) => {
-      const isVariation = item.id.endsWith('-2');
       const downloaded = downloadedPoses[item.id];
       return (
         <PoseCard
@@ -100,7 +99,7 @@ export default function ExploreScreen() {
           onPress={handleOpenPose}
           onToggleFavorite={toggleFavorite}
           onDownload={handleDownloadPose}
-          showOutlinePreview={showOutlineMode || isVariation}
+          showOutlinePreview={showOutlineMode}
         />
       );
     },
