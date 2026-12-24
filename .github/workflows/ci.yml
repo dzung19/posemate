@@ -1,0 +1,62 @@
+name: CI & Bundle Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Typecheck, Test & Expo Export
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Validate R2 catalog manifest
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const cat = JSON.parse(fs.readFileSync('dist-r2/catalog.json', 'utf8'));
+            if (!Array.isArray(cat.poses) || cat.poses.length === 0) {
+              throw new Error('catalog.json poses array is missing or empty');
+            }
+            const ids = new Set(cat.poses.map(p => p.id));
+            if (ids.size !== cat.poses.length) {
+              throw new Error('Duplicate pose IDs detected in catalog.json');
+            }
+            console.log('✓ catalog.json v' + cat.version + ' valid (' + cat.poses.length + ' unique poses)');
+          "
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Run unit tests
+        run: npx --yes tsx --test tests/poseHelpers.test.ts
+
+      - name: Build Android Expo bundle
+        run: npx expo export --platform android --output-dir dist/android
+
+      - name: Upload Android bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: posemate-android-bundle
+          path: dist/android
+          retention-days: 14
