@@ -16,6 +16,7 @@ import { SEED_POSES } from '@/data/seedPoses';
 import { CategoryTabs } from '@/features/catalog/CategoryTabs';
 import { PoseCard } from '@/features/catalog/PoseCard';
 import { SubCategoryChips } from '@/features/catalog/SubCategoryChips';
+import { useTranslation } from '@/i18n/useTranslation';
 import { downloadPoseOffline, getPoseImageSource } from '@/services/offlineManager';
 import { fetchRemoteCatalog, resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useCatalogStore } from '@/store/useCatalogStore';
@@ -26,6 +27,7 @@ import type { PoseItem } from '@/types/pose';
 import { filterPoses } from '@/utils/poseHelpers';
 
 export default function ExploreScreen() {
+  const { t, language, toggleLanguage } = useTranslation();
   const {
     selectedCategory,
     selectedSubCategory,
@@ -128,11 +130,21 @@ export default function ExploreScreen() {
                 {isCloudConfigured() ? 'CLOUD' : 'LOCAL'}
               </Text>
             </View>
+            <Pressable
+              onPress={() => {
+                Haptics.selectionAsync().catch(() => {});
+                toggleLanguage();
+              }}
+              hitSlop={6}
+              style={styles.betaBadge}
+            >
+              <Text style={styles.betaText}>{language.toUpperCase()}</Text>
+            </Pressable>
           </View>
           <Text style={styles.subtitle}>
             {isSyncingCatalog
-              ? 'Đang đồng bộ kho dáng từ Cloudflare R2...'
-              : 'Chọn dáng cho buổi chụp của bạn'}
+              ? t.explore.syncing
+              : t.explore.subtitle}
           </Text>
         </View>
 
@@ -181,7 +193,7 @@ export default function ExploreScreen() {
             style={styles.quickCamBtn}
           >
             <Ionicons name="camera" size={16} color={colors.bg} />
-            <Text style={styles.quickCamText}>Chụp</Text>
+            <Text style={styles.quickCamText}>{language === 'vi' ? 'Chụp' : 'Shoot'}</Text>
           </Pressable>
         </View>
       </View>
@@ -192,7 +204,7 @@ export default function ExploreScreen() {
         <TextInput
           value={searchQuery}
           onChangeText={setSearchQuery}
-          placeholder="Tìm dáng: áo dài, café, biển, chạm trán..."
+          placeholder={t.explore.searchPlaceholder}
           placeholderTextColor={colors.textMuted}
           style={styles.searchInput}
           returnKeyType="search"
@@ -215,13 +227,13 @@ export default function ExploreScreen() {
       {/* Result count */}
       <View style={styles.metaBar}>
         <Text style={styles.metaCount}>
-          {filteredPoses.length} dáng gợi ý
+          {filteredPoses.length} {t.offline.posesUnit}
         </Text>
         {(selectedCategory !== 'all' ||
           selectedSubCategory !== 'all' ||
           searchQuery.length > 0) && (
           <Pressable onPress={resetFilters} hitSlop={8}>
-            <Text style={styles.clearLink}>Xem tất cả</Text>
+            <Text style={styles.clearLink}>{t.explore.resetFilters}</Text>
           </Pressable>
         )}
       </View>
@@ -230,12 +242,12 @@ export default function ExploreScreen() {
       {filteredPoses.length === 0 ? (
         <View style={styles.empty}>
           <Ionicons name="sparkles-outline" size={38} color={colors.textMuted} />
-          <Text style={styles.emptyTitle}>Chưa tìm thấy dáng phù hợp</Text>
+          <Text style={styles.emptyTitle}>{t.explore.emptyTitle}</Text>
           <Text style={styles.emptySub}>
-            Thử đổi bối cảnh hoặc nhấn “Xem tất cả” để khám phá đủ 20 mẫu.
+            {t.explore.emptyDesc}
           </Text>
           <Pressable onPress={resetFilters} style={styles.resetBtn}>
-            <Text style={styles.resetBtnText}>Xem tất cả dáng</Text>
+            <Text style={styles.resetBtnText}>{t.explore.resetFilters}</Text>
           </Pressable>
         </View>
       ) : (

@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import { PoseCard } from '@/features/catalog/PoseCard';
+import { useTranslation } from '@/i18n/useTranslation';
 import { getPoseImageSource } from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
@@ -13,6 +14,7 @@ import { colors, radius, spacing } from '@/theme/tokens';
 import type { PoseItem } from '@/types/pose';
 
 export default function FavoritesScreen() {
+  const { t } = useTranslation();
   const { favoriteIds, recentPoseIds, toggleFavorite } = useFavoritesStore();
   const { remotePoses, downloadedPoses } = useOfflineStore();
 
@@ -35,10 +37,10 @@ export default function FavoritesScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.title}>Dáng yêu thích</Text>
+        <Text style={styles.title}>{t.favorites.title}</Text>
         <Text style={styles.subtitle}>
-          Lưu không giới hạn · {favoritePoses.length} đã lưu
-          {recentCount > 0 ? ` · ${recentCount} vừa xem` : ''}
+          {t.favorites.countLabel(favoritePoses.length)}
+          {recentCount > 0 ? ` · ${recentCount}` : ''}
         </Text>
       </View>
 
@@ -47,15 +49,15 @@ export default function FavoritesScreen() {
           <View style={styles.emptyIconWrap}>
             <Ionicons name="heart-outline" size={34} color={colors.accentSoft} />
           </View>
-          <Text style={styles.emptyTitle}>Chưa có dáng nào được lưu</Text>
+          <Text style={styles.emptyTitle}>{t.favorites.emptyTitle}</Text>
           <Text style={styles.emptySub}>
-            Nhấn biểu tượng trái tim trên bất kỳ dáng nào ở mục Khám phá để mở nhanh khi đi chụp.
+            {t.favorites.emptyDesc}
           </Text>
           <Pressable
             onPress={() => router.navigate('/')}
             style={styles.ctaBtn}
           >
-            <Text style={styles.ctaText}>Khám phá ngay</Text>
+            <Text style={styles.ctaText}>{t.favorites.exploreBtn}</Text>
           </Pressable>
         </View>
       ) : (

@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { SUB_CATEGORIES } from '@/data/categories';
+import { useTranslation } from '@/i18n/useTranslation';
 import { colors, radius, spacing } from '@/theme/tokens';
 import type { SubCategoryId } from '@/types/pose';
 
@@ -14,6 +15,8 @@ export const SubCategoryChips: React.FC<SubCategoryChipsProps> = ({
   selected,
   onSelect,
 }) => {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.wrapper}>
       <ScrollView
@@ -37,7 +40,7 @@ export const SubCategoryChips: React.FC<SubCategoryChipsProps> = ({
               ]}
             >
               <Text style={[styles.label, active && styles.labelActive]}>
-                {sub.label}
+                {t.subCategories[sub.id]}
               </Text>
             </Pressable>
           );

@@ -3,8 +3,11 @@ import { Platform, StyleSheet } from 'react-native';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '@/theme/tokens';
+import { useTranslation } from '@/i18n/useTranslation';
 
 export default function TabsLayout() {
+  const { t } = useTranslation();
+
   return (
     <Tabs
       screenOptions={{
@@ -18,7 +21,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Khám phá',
+          title: t.tabs.explore,
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? 'compass' : 'compass-outline'}
@@ -31,7 +34,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="favorites"
         options={{
-          title: 'Yêu thích',
+          title: t.tabs.favorites,
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? 'heart' : 'heart-outline'}
@@ -44,7 +47,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="gallery"
         options={{
-          title: 'Đã chụp',
+          title: t.tabs.gallery,
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? 'images' : 'images-outline'}

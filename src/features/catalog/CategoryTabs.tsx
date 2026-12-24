@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { POSE_CATEGORIES } from '@/data/categories';
+import { useTranslation } from '@/i18n/useTranslation';
 import { colors, radius, spacing } from '@/theme/tokens';
 import type { PoseCategoryId } from '@/types/pose';
 
@@ -12,6 +13,8 @@ interface CategoryTabsProps {
 }
 
 export const CategoryTabs: React.FC<CategoryTabsProps> = ({ selected, onSelect }) => {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.wrapper}>
       <ScrollView
@@ -40,7 +43,7 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({ selected, onSelect }
                 color={active ? colors.bg : cat.id === 'trending' ? '#FB923C' : colors.textSecondary}
               />
               <Text style={[styles.label, active && styles.labelActive]}>
-                {cat.label}
+                {t.categories[cat.id]}
               </Text>
             </Pressable>
           );

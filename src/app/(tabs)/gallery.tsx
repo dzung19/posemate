@@ -5,18 +5,20 @@ import { router } from 'expo-router';
 import { Image } from 'expo-image';
 import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from '@/i18n/useTranslation';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { colors, radius, spacing } from '@/theme/tokens';
 
 export default function GalleryScreen() {
+  const { t } = useTranslation();
   const capturedPhotos = useFavoritesStore((s) => s.capturedPhotos);
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.title}>Ảnh đã chụp</Text>
+        <Text style={styles.title}>{t.gallery.title}</Text>
         <Text style={styles.subtitle}>
-          {capturedPhotos.length} khoảnh khắc gần đây
+          {t.gallery.subtitle} ({capturedPhotos.length})
         </Text>
       </View>
 
@@ -25,15 +27,15 @@ export default function GalleryScreen() {
           <View style={styles.emptyIconWrap}>
             <Ionicons name="camera-outline" size={34} color={colors.accentSoft} />
           </View>
-          <Text style={styles.emptyTitle}>Chưa có ảnh chụp nào</Text>
+          <Text style={styles.emptyTitle}>{t.gallery.emptyTitle}</Text>
           <Text style={styles.emptySub}>
-            Chọn một dáng pose và bấm chụp — ảnh gốc sạch (không dính khung nét) sẽ xuất hiện tại đây và lưu vào album PoseMate.
+            {t.gallery.emptyDesc}
           </Text>
           <Pressable
             onPress={() => router.navigate('/')}
             style={styles.ctaBtn}
           >
-            <Text style={styles.ctaText}>Chọn dáng chụp</Text>
+            <Text style={styles.ctaText}>{t.favorites.exploreBtn}</Text>
           </Pressable>
         </View>
       ) : (
