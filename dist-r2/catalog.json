@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-23T23:36:23.170260+00:00",
+  "version": 3,
+  "updatedAt": "2026-12-24T07:00:10.293403+00:00",
   "poses": [
     {
       "id": "p-female-cafe-1",
@@ -690,6 +690,236 @@
       "cameraTips": {
         "angle": "Ngang thắt lưng bố mẹ để tôn độ cao khi nâng bé",
         "distance": "2.8–3.5m",
+        "lens": "1x"
+      }
+    },
+    {
+      "id": "p-tet-female-1",
+      "title": "Đứng cạnh cành mai vàng",
+      "subtitle": "Dịu dàng chạm nhẹ cành mai/đào khoe sắc Xuân",
+      "category": "female",
+      "subCategories": [
+        "ao-dai",
+        "portrait"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/female_aodai.webp",
+      "outlinePreset": "tet_female_mai",
+      "sizeBytes": 52346,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang ngực mẫu, đặt cành mai/đào chéo góc trên trái",
+        "distance": "1.8–2.4m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-tet-female-2",
+      "title": "Cầm bao lì xì cười tươi",
+      "subtitle": "Chân dung Tết rạng rỡ, hợp ảnh avatar đầu năm",
+      "category": "female",
+      "subCategories": [
+        "ao-dai",
+        "portrait"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/female_portrait.webp",
+      "outlinePreset": "tet_female_red_envelope",
+      "sizeBytes": 35768,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang tầm mắt, giơ bao lì xì ngang cằm/má",
+        "distance": "1.1–1.5m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-tet-female-3",
+      "title": "Nón lá nghiêng vai áo dài",
+      "subtitle": "Nét truyền thống thanh thoát trước cổng đình/phố cổ",
+      "category": "female",
+      "subCategories": [
+        "ao-dai",
+        "travel"
+      ],
+      "isTrending": false,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/female_aodai.webp",
+      "outlinePreset": "tet_female_conical_hat",
+      "sizeBytes": 52346,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang vai mẫu, chừa khoảng trống trên chóp nón",
+        "distance": "2–2.6m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-tet-female-4",
+      "title": "Nâng lồng đèn đỏ phố cổ",
+      "subtitle": "Ấm áp, lung linh khi chụp chiều tối phố đèn lồng",
+      "category": "female",
+      "subCategories": [
+        "ao-dai",
+        "street"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/female_dynamic.webp",
+      "outlinePreset": "tet_female_lantern",
+      "sizeBytes": 95604,
+      "packId": "female",
+      "peopleCount": 1,
+      "difficulty": "Vừa",
+      "cameraTips": {
+        "angle": "Chếch ngang ngực, đưa lồng đèn hơi cao hơn vai",
+        "distance": "2–2.5m",
+        "lens": "1x hoặc 2x"
+      }
+    },
+    {
+      "id": "p-tet-male-1",
+      "title": "Áo dài nam khoanh tay lịch lãm",
+      "subtitle": "Dáng đứng thẳng chỉnh tề cho bộ ảnh Tết nam",
+      "category": "male",
+      "subCategories": [
+        "ao-dai",
+        "portrait"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/male_street.webp",
+      "outlinePreset": "tet_male_aodai",
+      "sizeBytes": 43284,
+      "packId": "male",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang ngực hướng nhẹ lên giúp dáng cao và vững",
+        "distance": "2–2.5m",
+        "lens": "1x hoặc 2x"
+      }
+    },
+    {
+      "id": "p-tet-male-2",
+      "title": "Thưởng trà sáng mùng Một",
+      "subtitle": "Trầm ấm, thư thái bên bộ ấm chén ngày Xuân",
+      "category": "male",
+      "subCategories": [
+        "ao-dai",
+        "cafe"
+      ],
+      "isTrending": false,
+      "aspectRatio": "2:3",
+      "referenceUrl": "references/male_cafe.webp",
+      "outlinePreset": "tet_male_tea",
+      "sizeBytes": 43284,
+      "packId": "male",
+      "peopleCount": 1,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngang mắt khi mẫu ngồi thẳng lưng bên bàn trà",
+        "distance": "1.3–1.7m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-tet-couple-1",
+      "title": "Chắp tay chúc Tết rạng rỡ",
+      "subtitle": "Đôi lứa áo dài chúc Xuân an khang, may mắn",
+      "category": "couple",
+      "subCategories": [
+        "ao-dai",
+        "portrait"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/couple_sunset.webp",
+      "outlinePreset": "tet_couple_greeting",
+      "sizeBytes": 75598,
+      "packId": "couple",
+      "peopleCount": 2,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Chính diện ngang ngực hai người",
+        "distance": "1.8–2.4m",
+        "lens": "2x"
+      }
+    },
+    {
+      "id": "p-tet-couple-2",
+      "title": "Dạo đường hoa ngày Xuân",
+      "subtitle": "Nắm tay sải bước tự nhiên giữa phố hoa Tết",
+      "category": "couple",
+      "subCategories": [
+        "ao-dai",
+        "street"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/couple_walk.webp",
+      "outlinePreset": "tet_couple_stroll",
+      "sizeBytes": 167606,
+      "packId": "couple",
+      "peopleCount": 2,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Hạ máy ngang bụng để bắt trọn cả tà áo dài & hoa",
+        "distance": "3–4m",
+        "lens": "1x"
+      }
+    },
+    {
+      "id": "p-tet-family-1",
+      "title": "Sum vầy gia đình ngày Tết",
+      "subtitle": "Bố mẹ và bé xếp tam giác ấm áp đầu năm",
+      "category": "group",
+      "subCategories": [
+        "ao-dai",
+        "family"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/family_park.webp",
+      "outlinePreset": "tet_family_portrait",
+      "sizeBytes": 108188,
+      "packId": "group",
+      "peopleCount": 3,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Ngồi thấp ngang ngực bố mẹ, đặt bé ở trung tâm trước",
+        "distance": "2.2–2.8m",
+        "lens": "1x hoặc 2x"
+      }
+    },
+    {
+      "id": "p-tet-group-2",
+      "title": "Hội bạn khoe bao lì xì đỏ",
+      "subtitle": "Không khí vui nhộn, rực rỡ cho nhóm 3–5 người",
+      "category": "group",
+      "subCategories": [
+        "ao-dai",
+        "dynamic"
+      ],
+      "isTrending": true,
+      "aspectRatio": "3:4",
+      "referenceUrl": "references/group_friends.webp",
+      "outlinePreset": "tet_group_lixi",
+      "sizeBytes": 134154,
+      "packId": "group",
+      "peopleCount": 3,
+      "difficulty": "Dễ",
+      "cameraTips": {
+        "angle": "Chính diện ngang ngực, cả nhóm cùng giơ bao lì xì về phía cam",
+        "distance": "2.5–3.2m",
         "lens": "1x"
       }
     }

@@ -581,4 +581,198 @@ export const POSE_OUTLINES: Record<OutlinePresetId, OutlineDefinition> = {
     anchors: [{ cx: 148, cy: 108, r: 3.5 }],
     guides: ['M30 156 L270 156'],
   },
+  // Tết: Female standing gracefully beside a blossoming apricot/peach branch
+  tet_female_mai: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M154 104 C154 74 198 74 200 106 C202 132 188 148 176 148 C162 148 152 130 154 104 Z',
+      'M162 152 L162 170 L188 170 L188 152',
+      'M162 170 C136 184 126 212 124 258 L120 388',
+      'M188 170 C214 184 226 212 226 258 L230 388',
+      // Hand gently reaching toward blossom branch
+      'M138 212 L106 176 L88 152',
+      // Blossom branch diagonal cue
+      'M20 74 Q82 118 118 192',
+      'M64 114 L92 92',
+      'M44 134 L72 152',
+      // Small flower circles via simple diamonds
+      'M86 144 L94 152 L86 160 L78 152 Z',
+      'M56 102 L64 110 L56 118 L48 110 Z',
+    ],
+    anchors: [{ cx: 174, cy: 108, r: 3 }],
+    guides: ['M174 58 L174 385'],
+  },
+  // Tết: Female smiling portrait holding lucky red envelope (lì xì) near cheek
+  tet_female_red_envelope: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M122 108 C122 76 174 76 178 110 C180 138 164 154 150 154 C134 154 120 136 122 108 Z',
+      'M118 168 C88 184 74 222 72 308 L70 386',
+      'M180 168 C210 184 226 222 226 308 L228 386',
+      // Hand raising red envelope near chest/cheek
+      'M198 258 L184 198',
+      // Red envelope rectangle (lì xì)
+      'M158 176 L204 176 L204 242 L158 242 Z',
+      'M158 194 Q181 208 204 194',
+      // Opposite gentle hand
+      'M106 238 L126 276 L158 264',
+    ],
+    anchors: [{ cx: 150, cy: 114, r: 3 }],
+    guides: ['M30 114 L270 114'],
+  },
+  // Tết: Female ao dai with conical hat (nón lá) resting over shoulder
+  tet_female_conical_hat: {
+    viewBox: '0 0 300 400',
+    paths: [
+      // Conical hat brim behind head
+      'M74 114 L152 46 L230 114 Z',
+      // Head
+      'M130 114 C130 88 172 88 174 116 C176 140 162 154 150 154 C136 154 128 138 130 114 Z',
+      // Ao dai silhouette
+      'M138 156 L138 174 L164 174 L164 156',
+      'M138 174 C112 186 102 214 100 264 L96 388',
+      'M164 174 C190 186 202 214 202 264 L206 388',
+      // Hand lifted holding brim
+      'M104 218 L86 164 L92 118',
+      'M194 224 L184 294',
+    ],
+    anchors: [{ cx: 150, cy: 118, r: 3 }],
+    guides: ['M152 40 L152 385'],
+  },
+  // Tết: Female holding a glowing round red lantern at dusk
+  tet_female_lantern: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M118 106 C118 76 162 76 164 108 C166 134 152 148 140 148 C126 148 116 132 118 106 Z',
+      'M116 160 C92 178 82 212 80 264 L78 386',
+      'M164 160 C188 178 198 210 200 262 L202 386',
+      // Arm holding lantern string up
+      'M190 212 L226 166 L226 196',
+      // Round lantern & tassel
+      'M196 226 C196 196 256 196 256 226 C256 256 196 256 196 226 Z',
+      'M212 198 L240 198',
+      'M214 252 L238 252',
+      'M226 254 L226 296',
+    ],
+    anchors: [
+      { cx: 140, cy: 112, r: 3 },
+      { cx: 226, cy: 226, r: 2.5 },
+    ],
+    guides: ['M226 150 L226 300'],
+  },
+  // Tết: Male traditional ao dai standing poised with relaxed clasped hands
+  tet_male_aodai: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M128 96 C128 66 174 66 176 98 C178 124 164 138 152 138 C138 138 126 122 128 96 Z',
+      // Standing collar & tailored shoulders
+      'M138 140 L138 158 L166 158 L166 140',
+      'M138 158 L86 180 L80 262 L92 388',
+      'M166 158 L216 180 L222 262 L210 388',
+      // Arms meeting cleanly at waist
+      'M92 238 L138 266 L166 266 L210 238',
+      // Center seam of male ao dai
+      'M152 158 L152 252',
+    ],
+    anchors: [{ cx: 152, cy: 100, r: 3 }],
+    guides: ['M152 52 L152 388'],
+  },
+  // Tết: Male seated enjoying morning tea with teapot cue
+  tet_male_tea: {
+    viewBox: '0 0 300 400',
+    paths: [
+      'M122 110 C122 80 170 80 172 112 C174 138 160 154 146 154 C132 154 120 136 122 110 Z',
+      'M118 164 C88 180 76 218 76 326',
+      'M172 164 C202 180 216 216 216 326',
+      // Teacup raised at chest
+      'M166 244 L198 244 L194 274 L170 274 Z',
+      // Teapot on table
+      'M96 292 C96 276 140 276 140 292 L138 320 L98 320 Z',
+      'M22 324 L278 324',
+    ],
+    anchors: [{ cx: 146, cy: 114, r: 3 }],
+    guides: ['M22 324 L278 324'],
+  },
+  // Tết: Couple clasping hands in traditional New Year greeting (Chúc Tết)
+  tet_couple_greeting: {
+    viewBox: '0 0 300 400',
+    paths: [
+      // Left person
+      'M74 126 C74 96 118 96 120 128 C122 152 108 164 96 164 C84 164 72 148 74 126 Z',
+      'M62 178 C46 196 42 238 42 382',
+      'M128 178 C144 198 148 238 148 382',
+      'M66 236 L98 256 L124 236',
+      // Right person
+      'M180 120 C180 90 226 90 228 122 C230 146 216 160 204 160 C190 160 178 144 180 120 Z',
+      'M166 174 C150 194 148 236 148 382',
+      'M238 174 C256 196 258 240 258 382',
+      'M174 234 L204 254 L232 234',
+    ],
+    anchors: [
+      { cx: 96, cy: 130, r: 3 },
+      { cx: 204, cy: 124, r: 3 },
+    ],
+    guides: ['M150 64 L150 382'],
+  },
+  // Tết: Couple strolling hand-in-hand along a flower street
+  tet_couple_stroll: {
+    viewBox: '0 0 300 400',
+    paths: [
+      // Left person walking
+      'M84 102 C84 78 120 78 122 104 C122 126 112 136 102 136 C92 136 82 122 84 102 Z',
+      'M82 146 L124 146 L132 276 L74 276 Z',
+      'M86 276 L76 376',
+      'M118 276 L126 372',
+      // Right person walking slightly ahead
+      'M176 92 C176 68 214 68 216 94 C216 116 206 128 196 128 C184 128 174 114 176 92 Z',
+      'M174 138 L218 138 L226 272 L168 272 Z',
+      'M180 272 L170 374',
+      'M214 272 L226 378',
+      // Joined hands at center
+      'M124 202 L150 222 L174 198',
+    ],
+    anchors: [{ cx: 150, cy: 222, r: 3 }],
+    guides: ['M30 378 L270 378'],
+  },
+  // Tết: Warm family reunion portrait gathered in a balanced triangle
+  tet_family_portrait: {
+    viewBox: '0 0 300 400',
+    paths: [
+      // Parent left
+      'M56 134 C56 108 94 108 96 136 C98 156 86 168 76 168 C64 168 54 154 56 134 Z',
+      'M40 180 L108 180 L114 380 L34 380 Z',
+      // Parent right
+      'M204 132 C204 106 242 106 244 134 C246 154 234 166 224 166 C212 166 202 152 204 132 Z',
+      'M192 178 L260 178 L266 380 L186 380 Z',
+      // Child center foreground
+      'M130 184 C130 162 166 162 168 186 C168 204 158 214 148 214 C138 214 128 202 130 184 Z',
+      'M118 224 L178 224 L184 380 L114 380 Z',
+    ],
+    anchors: [
+      { cx: 76, cy: 138, r: 2.5 },
+      { cx: 224, cy: 136, r: 2.5 },
+      { cx: 148, cy: 188, r: 3 },
+    ],
+    guides: ['M30 188 L270 188'],
+  },
+  // Tết: Group of 3 friends holding up lucky red envelopes toward camera
+  tet_group_lixi: {
+    viewBox: '0 0 300 400',
+    paths: [
+      // Three heads
+      'M52 140 C52 118 86 118 88 142 C88 160 78 168 70 168 C60 168 50 156 52 140 Z',
+      'M132 126 C132 102 168 102 170 128 C170 146 160 156 150 156 C140 156 130 144 132 126 Z',
+      'M212 142 C212 120 246 120 248 144 C248 162 238 170 230 170 C220 170 210 158 212 142 Z',
+      // Three torsos
+      'M34 184 L106 184 L108 380 L30 380 Z',
+      'M114 170 L186 170 L188 380 L112 380 Z',
+      'M194 184 L266 184 L268 380 L192 380 Z',
+      // Three lifted lì xì envelopes
+      'M54 214 L84 214 L84 258 L54 258 Z',
+      'M134 198 L166 198 L166 246 L134 246 Z',
+      'M216 216 L246 216 L246 260 L216 260 Z',
+    ],
+    anchors: [{ cx: 150, cy: 222, r: 3 }],
+    guides: ['M30 226 L270 226'],
+  },
 };

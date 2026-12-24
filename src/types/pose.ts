@@ -45,7 +45,17 @@ export type OutlinePresetId =
   | 'male_backpack_view'
   | 'couple_cheek_smile'
   | 'couple_frame_heart'
-  | 'family_lift_kid';
+  | 'family_lift_kid'
+  | 'tet_female_mai'
+  | 'tet_female_red_envelope'
+  | 'tet_female_conical_hat'
+  | 'tet_female_lantern'
+  | 'tet_male_aodai'
+  | 'tet_male_tea'
+  | 'tet_couple_greeting'
+  | 'tet_couple_stroll'
+  | 'tet_family_portrait'
+  | 'tet_group_lixi';
 
 export interface CameraTips {
   angle: string;
