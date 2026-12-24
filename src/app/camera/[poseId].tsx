@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useCameraPermissions } from 'expo-camera';
+import { useCameraPermission } from 'react-native-vision-camera';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -41,7 +41,7 @@ const ZOOM_PRESETS = [
 export default function PoseCameraScreen() {
   const { poseId } = useLocalSearchParams<{ poseId: string }>();
   const { width: screenW, height: screenH } = useWindowDimensions();
-  const [permission, requestPermission] = useCameraPermissions();
+  const { hasPermission, requestPermission } = useCameraPermission();
 
   const cameraRef = useRef<CameraEngineHandle>(null);
   const countdownTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -217,15 +217,7 @@ export default function PoseCameraScreen() {
 
   const lastPhoto = capturedPhotos[0];
 
-  if (!permission) {
-    return (
-      <View style={styles.permissionScreen}>
-        <ActivityIndicator color={colors.accentSoft} size="large" />
-      </View>
-    );
-  }
-
-  if (!permission.granted) {
+  if (!hasPermission) {
     return (
       <SafeAreaView style={styles.permissionScreen}>
         <View style={styles.permissionCard}>
@@ -236,7 +228,12 @@ export default function PoseCameraScreen() {
           <Text style={styles.permissionBody}>
             PoseMate cần mở camera để hiển thị khung gợi ý tạo dáng trực tiếp. Ảnh của bạn được xử lý hoàn toàn trên thiết bị.
           </Text>
-          <Pressable onPress={requestPermission} style={styles.permissionBtn}>
+          <Pressable
+            onPress={() => {
+              requestPermission().catch(() => {});
+            }}
+            style={styles.permissionBtn}
+          >
             <Text style={styles.permissionBtnText}>Cho phép Camera</Text>
           </Pressable>
           <Pressable onPress={() => router.back()} style={styles.backTextBtn}>
