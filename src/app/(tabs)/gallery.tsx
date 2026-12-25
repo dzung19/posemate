@@ -4,38 +4,52 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Image } from 'expo-image';
 import { FlashList } from '@shopify/flash-list';
-import { Ionicons } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/i18n/useTranslation';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
 export default function GalleryScreen() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const capturedPhotos = useFavoritesStore((s) => s.capturedPhotos);
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.bg }]}
+      edges={['top']}
+    >
       <View style={styles.header}>
-        <Text style={styles.title}>{t.gallery.title}</Text>
-        <Text style={styles.subtitle}>
+        <Text style={[styles.title, { color: colors.text }]}>{t.gallery.title}</Text>
+        <Text style={[styles.subtitle, { color: colors.textMuted }]}>
           {t.gallery.subtitle} ({capturedPhotos.length})
         </Text>
       </View>
 
       {capturedPhotos.length === 0 ? (
         <View style={styles.empty}>
-          <View style={styles.emptyIconWrap}>
-            <Ionicons name="camera-outline" size={34} color={colors.accentSoft} />
+          <View
+            style={[
+              styles.emptyIconWrap,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
+            <Feather name="camera" size={28} color={colors.textSecondary} />
           </View>
-          <Text style={styles.emptyTitle}>{t.gallery.emptyTitle}</Text>
-          <Text style={styles.emptySub}>
+          <Text style={[styles.emptyTitle, { color: colors.text }]}>
+            {t.gallery.emptyTitle}
+          </Text>
+          <Text style={[styles.emptySub, { color: colors.textSecondary }]}>
             {t.gallery.emptyDesc}
           </Text>
           <Pressable
             onPress={() => router.navigate('/')}
-            style={styles.ctaBtn}
+            style={[styles.ctaBtn, { backgroundColor: colors.accent }]}
           >
-            <Text style={styles.ctaText}>{t.favorites.exploreBtn}</Text>
+            <Text style={[styles.ctaText, { color: colors.accentText }]}>
+              {t.favorites.exploreBtn}
+            </Text>
           </Pressable>
         </View>
       ) : (
@@ -45,6 +59,7 @@ export default function GalleryScreen() {
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
+          extraData={colors}
           renderItem={({ item }) => (
             <Pressable
               onPress={() =>
@@ -60,19 +75,24 @@ export default function GalleryScreen() {
               }
               style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
             >
-              <Image
-                source={{ uri: item.uri }}
-                style={styles.photo}
-                contentFit="cover"
-                transition={180}
-              />
-              <View style={styles.badge}>
+              <View style={[styles.photoWrap, { backgroundColor: colors.surface }]}>
+                <Image
+                  source={{ uri: item.uri }}
+                  style={styles.photo}
+                  contentFit="cover"
+                  transition={180}
+                />
+              </View>
+              <View style={styles.captionRow}>
                 <Ionicons
                   name={item.savedToLibrary ? 'checkmark-circle' : 'time-outline'}
                   size={13}
-                  color={item.savedToLibrary ? colors.success : colors.warning}
+                  color={item.savedToLibrary ? colors.success : colors.amber}
                 />
-                <Text style={styles.badgeText} numberOfLines={1}>
+                <Text
+                  style={[styles.captionText, { color: colors.textSecondary }]}
+                  numberOfLines={1}
+                >
                   {item.poseTitle}
                 </Text>
               </View>
@@ -87,60 +107,52 @@ export default function GalleryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
   header: {
     paddingHorizontal: spacing.lg,
-    paddingTop: spacing.sm,
+    paddingTop: spacing.xs,
     paddingBottom: spacing.lg,
   },
   title: {
     fontSize: 24,
     fontWeight: '800',
-    color: colors.text,
+    letterSpacing: -0.5,
   },
   subtitle: {
-    fontSize: 12,
-    color: colors.textSecondary,
+    fontSize: 13,
     marginTop: 4,
   },
   listContent: {
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.md - 2,
     paddingBottom: spacing.xxl,
   },
   card: {
     flex: 1,
-    marginHorizontal: spacing.xs,
-    marginBottom: spacing.sm + 2,
-    borderRadius: radius.lg,
-    overflow: 'hidden',
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
+    marginHorizontal: spacing.xs + 2,
+    marginBottom: spacing.lg,
   },
   cardPressed: {
-    opacity: 0.85,
+    opacity: 0.88,
+    transform: [{ scale: 0.98 }],
+  },
+  photoWrap: {
+    aspectRatio: 3 / 4,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
   },
   photo: {
     width: '100%',
-    aspectRatio: 3 / 4,
+    height: '100%',
   },
-  badge: {
-    position: 'absolute',
-    bottom: 8,
-    left: 8,
-    right: 8,
+  captionRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(11,11,16,0.72)',
+    paddingTop: spacing.sm,
+    paddingHorizontal: 2,
   },
-  badgeText: {
-    color: colors.text,
-    fontSize: 11,
+  captionText: {
+    fontSize: 12,
     fontWeight: '600',
     flex: 1,
   },
@@ -149,39 +161,32 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: spacing.xxl,
-    gap: 10,
+    gap: 12,
   },
   emptyIconWrap: {
-    width: 68,
-    height: 68,
+    width: 64,
+    height: 64,
     borderRadius: radius.pill,
-    backgroundColor: colors.accentBg,
     borderWidth: 1,
-    borderColor: colors.borderStrong,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 4,
   },
   emptyTitle: {
-    color: colors.text,
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: '700',
   },
   emptySub: {
-    color: colors.textSecondary,
     fontSize: 13,
     textAlign: 'center',
     lineHeight: 19,
   },
   ctaBtn: {
-    marginTop: 10,
-    paddingHorizontal: 22,
+    marginTop: 6,
+    paddingHorizontal: 20,
     paddingVertical: 11,
     borderRadius: radius.pill,
-    backgroundColor: colors.accentSoft,
   },
   ctaText: {
-    color: colors.bg,
     fontSize: 13,
     fontWeight: '700',
   },

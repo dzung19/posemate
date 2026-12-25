@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { CLOUD_CONFIG, isCloudConfigured } from '@/config/cloud';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -22,7 +22,8 @@ import {
 } from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useOfflineStore } from '@/store/useOfflineStore';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 import type { PoseItem } from '@/types/pose';
 
 interface PackGroup {
@@ -35,6 +36,7 @@ interface PackGroup {
 
 export default function OfflineManagerScreen() {
   const { t, language } = useTranslation();
+  const { colors } = useTheme();
   const { remotePoses, downloadedPoses, lastSyncedAt } = useOfflineStore();
   const [activePackId, setActivePackId] = useState<string | null>(null);
   const [progressText, setProgressText] = useState<string>('');
@@ -51,7 +53,7 @@ export default function OfflineManagerScreen() {
           language === 'vi'
             ? 'Áo dài, café, chân dung, biển & năng động'
             : 'Ao dai, cafe, portrait, beach & dynamic',
-        icon: 'sparkles',
+        icon: 'sparkles-outline',
         poses: catalog.filter((p) => p.category === 'female'),
       },
       {
@@ -61,7 +63,7 @@ export default function OfflineManagerScreen() {
           language === 'vi'
             ? 'Đường phố, café & du lịch'
             : 'Street, cafe & travel',
-        icon: 'person',
+        icon: 'person-outline',
         poses: catalog.filter((p) => p.category === 'male'),
       },
       {
@@ -71,7 +73,7 @@ export default function OfflineManagerScreen() {
           language === 'vi'
             ? 'Hoàng hôn, dạo phố & ôm sau'
             : 'Sunset, walk & back hug',
-        icon: 'heart',
+        icon: 'heart-outline',
         poses: catalog.filter((p) => p.category === 'couple'),
       },
       {
@@ -81,7 +83,7 @@ export default function OfflineManagerScreen() {
           language === 'vi'
             ? 'Nhóm bạn & picnic gia đình'
             : 'Friends & family picnic',
-        icon: 'people',
+        icon: 'people-outline',
         poses: catalog.filter((p) => p.category === 'group'),
       },
     ];
@@ -133,7 +135,7 @@ export default function OfflineManagerScreen() {
     if (totalDownloadedCount === 0) return;
     Alert.alert(
       t.offline.clearConfirmTitle,
-      `${formatBytes(totalBytes)} · ${t.offline.clearConfirmDesc}`,
+      `${formatBytes(totalBytes)} - ${t.offline.clearConfirmDesc}`,
       [
         { text: t.offline.cancel, style: 'cancel' },
         {
@@ -149,23 +151,40 @@ export default function OfflineManagerScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.bg }]}
+      edges={['top', 'bottom']}
+    >
       {/* Header */}
       <View style={styles.header}>
-        <View>
-          <Text style={styles.title}>{t.offline.title}</Text>
-          <Text style={styles.subtitle}>
+        <View style={styles.headerCopy}>
+          <Text style={[styles.title, { color: colors.text }]}>{t.offline.title}</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
             {t.offline.connectedDesc(catalog.length)}
           </Text>
         </View>
-        <Pressable onPress={() => router.back()} style={styles.closeBtn}>
-          <Ionicons name="close" size={20} color={colors.text} />
+        <Pressable
+          onPress={() => router.back()}
+          style={[
+            styles.closeBtn,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
+          <Feather name="x" size={18} color={colors.text} />
         </Pressable>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Connection Status Card */}
-        <View style={styles.statusCard}>
+        <View
+          style={[
+            styles.statusCard,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
           <View style={styles.statusRow}>
             <View
               style={[
@@ -173,15 +192,15 @@ export default function OfflineManagerScreen() {
                 { backgroundColor: cloudReady ? colors.success : colors.warning },
               ]}
             />
-            <Text style={styles.statusTitle}>
+            <Text style={[styles.statusTitle, { color: colors.text }]}>
               {cloudReady ? t.offline.connectedTitle : t.offline.localTitle}
             </Text>
           </View>
-          <Text style={styles.statusDesc}>
+          <Text style={[styles.statusDesc, { color: colors.textSecondary }]} numberOfLines={1}>
             {cloudReady ? CLOUD_CONFIG.cdnBaseUrl : t.offline.localDesc}
           </Text>
           {lastSyncedAt && (
-            <Text style={styles.syncMeta}>
+            <Text style={[styles.syncMeta, { color: colors.textMuted }]}>
               {language === 'vi' ? 'Đồng bộ lần cuối' : 'Last synced'}:{' '}
               {new Date(lastSyncedAt).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')}
             </Text>
@@ -189,31 +208,48 @@ export default function OfflineManagerScreen() {
         </View>
 
         {/* Storage Summary */}
-        <View style={styles.storageCard}>
+        <View
+          style={[
+            styles.storageCard,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
           <View>
-            <Text style={styles.storageLabel}>{t.offline.storageUsed}</Text>
-            <Text style={styles.storageValue}>
-              {formatBytes(totalBytes)}
-              <Text style={styles.storageCount}>
-                {' '}· {totalDownloadedCount} {t.offline.posesUnit}
-              </Text>
+            <Text style={[styles.storageLabel, { color: colors.textMuted }]}>
+              {t.offline.storageUsed}
             </Text>
+            <View style={styles.storageValueRow}>
+              <Text style={[styles.storageValue, { color: colors.text }]}>
+                {formatBytes(totalBytes)}
+              </Text>
+              <Text style={[styles.storageCount, { color: colors.textSecondary }]}>
+                {totalDownloadedCount} {t.offline.posesUnit}
+              </Text>
+            </View>
           </View>
           <Pressable
             onPress={handleClearAll}
             disabled={totalDownloadedCount === 0}
             style={[
               styles.clearBtn,
+              {
+                backgroundColor: colors.surfaceElevated,
+                borderColor: colors.border,
+              },
               totalDownloadedCount === 0 && styles.clearBtnDisabled,
             ]}
           >
-            <Ionicons name="trash-outline" size={15} color={colors.text} />
-            <Text style={styles.clearBtnText}>{t.offline.confirm}</Text>
+            <Feather name="trash-2" size={14} color={colors.text} />
+            <Text style={[styles.clearBtnText, { color: colors.text }]}>
+              {t.offline.confirm}
+            </Text>
           </Pressable>
         </View>
 
         {/* Packs List */}
-        <Text style={styles.sectionTitle}>{t.offline.packsTitle}</Text>
+        <Text style={[styles.sectionTitle, { color: colors.textSecondary }]}>
+          {t.offline.packsTitle}
+        </Text>
 
         {packs.map((pack) => {
           const downloadedInPack = pack.poses.filter((p) => Boolean(downloadedPoses[p.id])).length;
@@ -225,41 +261,66 @@ export default function OfflineManagerScreen() {
           const isBusy = activePackId === pack.id;
 
           return (
-            <View key={pack.id} style={styles.packCard}>
-              <View style={styles.packIconWrap}>
-                <Ionicons name={pack.icon} size={20} color={colors.accentSoft} />
+            <View
+              key={pack.id}
+              style={[
+                styles.packCard,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
+              <View
+                style={[
+                  styles.packIconWrap,
+                  { backgroundColor: colors.surfaceElevated, borderColor: colors.border },
+                ]}
+              >
+                <Ionicons name={pack.icon} size={19} color={colors.text} />
               </View>
 
               <View style={styles.packInfo}>
-                <Text style={styles.packTitle}>{pack.label}</Text>
-                <Text style={styles.packSub} numberOfLines={1}>
+                <Text style={[styles.packTitle, { color: colors.text }]}>{pack.label}</Text>
+                <Text style={[styles.packSub, { color: colors.textSecondary }]} numberOfLines={1}>
                   {pack.subtitle}
                 </Text>
-                <Text style={styles.packMeta}>
-                  {downloadedInPack}/{pack.poses.length} {t.offline.posesUnit} · ~{formatBytes(estBytes)}
-                </Text>
+                <View style={styles.packMetaRow}>
+                  <Text style={[styles.packMeta, { color: colors.textMuted }]}>
+                    {downloadedInPack}/{pack.poses.length} {t.offline.posesUnit}
+                  </Text>
+                  <Text style={[styles.packMeta, { color: colors.textMuted }]}>
+                    ~{formatBytes(estBytes)}
+                  </Text>
+                </View>
               </View>
 
               {isBusy ? (
                 <View style={styles.packActionBusy}>
-                  <ActivityIndicator size="small" color={colors.accentSoft} />
-                  <Text style={styles.progressText}>{progressText}</Text>
+                  <ActivityIndicator size="small" color={colors.amber} />
+                  <Text style={[styles.progressText, { color: colors.amber }]}>
+                    {progressText}
+                  </Text>
                 </View>
               ) : allDone ? (
                 <Pressable
                   onPress={() => handleRemovePack(pack)}
-                  style={styles.packBtnDone}
+                  style={[
+                    styles.packBtnDone,
+                    { backgroundColor: colors.surfaceElevated, borderColor: colors.border },
+                  ]}
                 >
-                  <Ionicons name="checkmark-circle" size={16} color={colors.success} />
-                  <Text style={styles.packBtnDoneText}>{t.offline.removePack}</Text>
+                  <Feather name="check" size={14} color={colors.success} />
+                  <Text style={[styles.packBtnDoneText, { color: colors.text }]}>
+                    {t.offline.removePack}
+                  </Text>
                 </Pressable>
               ) : (
                 <Pressable
                   onPress={() => handleDownloadPack(pack)}
-                  style={styles.packBtn}
+                  style={[styles.packBtn, { backgroundColor: colors.accent }]}
                 >
-                  <Ionicons name="cloud-download-outline" size={16} color={colors.bg} />
-                  <Text style={styles.packBtnText}>{t.offline.downloadPack}</Text>
+                  <Feather name="download" size={14} color={colors.accentText} />
+                  <Text style={[styles.packBtnText, { color: colors.accentText }]}>
+                    {t.offline.downloadPack}
+                  </Text>
                 </Pressable>
               )}
             </View>
@@ -273,47 +334,45 @@ export default function OfflineManagerScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  headerCopy: {
+    flex: 1,
   },
   title: {
-    color: colors.text,
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: '800',
+    letterSpacing: -0.4,
   },
   subtitle: {
-    color: colors.textSecondary,
-    fontSize: 12,
-    marginTop: 2,
+    fontSize: 12.5,
+    marginTop: 3,
   },
   closeBtn: {
     width: 36,
     height: 36,
     borderRadius: radius.pill,
-    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
     justifyContent: 'center',
     alignItems: 'center',
   },
   content: {
-    padding: spacing.lg,
-    gap: 12,
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.xxl,
+    gap: spacing.md,
   },
   statusCard: {
-    backgroundColor: colors.surface,
     borderRadius: radius.lg,
     padding: spacing.lg,
     borderWidth: 1,
-    borderColor: colors.border,
     gap: 6,
   },
   statusRow: {
@@ -327,66 +386,59 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
   },
   statusTitle: {
-    color: colors.text,
     fontSize: 14,
     fontWeight: '700',
   },
   statusDesc: {
-    color: colors.textSecondary,
     fontSize: 12,
     lineHeight: 18,
   },
   syncMeta: {
-    color: colors.textMuted,
     fontSize: 11,
-    marginTop: 2,
   },
   storageCard: {
-    backgroundColor: colors.surfaceElevated,
     borderRadius: radius.lg,
     padding: spacing.lg,
     borderWidth: 1,
-    borderColor: colors.borderStrong,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   storageLabel: {
-    color: colors.textSecondary,
     fontSize: 12,
   },
+  storageValueRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 10,
+    marginTop: 4,
+  },
   storageValue: {
-    color: colors.text,
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '800',
-    marginTop: 2,
+    fontVariant: ['tabular-nums'],
   },
   storageCount: {
-    color: colors.accentSoft,
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: '500',
   },
   clearBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    gap: 6,
+    paddingHorizontal: 13,
+    paddingVertical: 9,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(244, 63, 94, 0.2)',
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.45)',
   },
   clearBtnDisabled: {
     opacity: 0.4,
   },
   clearBtnText: {
-    color: colors.text,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   sectionTitle: {
-    color: colors.textMuted,
     fontSize: 12,
     fontWeight: '700',
     textTransform: 'uppercase',
@@ -394,22 +446,18 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   packCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: colors.surface,
     borderRadius: radius.lg,
     padding: spacing.md,
     borderWidth: 1,
-    borderColor: colors.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
   packIconWrap: {
-    width: 44,
-    height: 44,
+    width: 42,
+    height: 42,
     borderRadius: radius.md,
-    backgroundColor: colors.accentBg,
     borderWidth: 1,
-    borderColor: colors.borderStrong,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -418,16 +466,19 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   packTitle: {
-    color: colors.text,
     fontSize: 14,
     fontWeight: '700',
   },
   packSub: {
-    color: colors.textSecondary,
     fontSize: 12,
   },
+  packMetaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 2,
+  },
   packMeta: {
-    color: colors.textMuted,
     fontSize: 11,
     fontWeight: '600',
   },
@@ -435,15 +486,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: radius.pill,
-    backgroundColor: colors.accentSoft,
   },
   packBtnText: {
-    color: colors.bg,
     fontSize: 12,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   packBtnDone: {
     flexDirection: 'row',
@@ -452,23 +501,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(52, 211, 153, 0.14)',
     borderWidth: 1,
-    borderColor: 'rgba(52, 211, 153, 0.45)',
   },
   packBtnDoneText: {
-    color: colors.success,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   packActionBusy: {
     alignItems: 'center',
-    gap: 2,
-    minWidth: 52,
+    minWidth: 54,
+    gap: 3,
   },
   progressText: {
-    color: colors.accentSoft,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
+    fontVariant: ['tabular-nums'],
   },
 });

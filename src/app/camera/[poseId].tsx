@@ -15,6 +15,7 @@ import { useCameraPermission } from 'react-native-vision-camera';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
+import { StatusBar } from 'expo-status-bar';
 import { ASPECT_RATIOS } from '@/data/categories';
 import { SEED_POSES } from '@/data/seedPoses';
 import { CameraEngine, type CameraEngineHandle } from '@/features/camera/CameraEngine';
@@ -259,6 +260,7 @@ export default function PoseCameraScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+      <StatusBar style="light" />
       {/* Top Toolbar */}
       <View style={styles.topBar}>
         <Pressable
@@ -401,9 +403,9 @@ export default function PoseCameraScreen() {
           {/* Active Camera Tip Pill */}
           {showTips && (
             <View style={styles.tipPill} pointerEvents="none">
-              <Ionicons name="sparkles" size={11} color={colors.warning} />
+              <Ionicons name="sparkles-outline" size={11} color={colors.amber} />
               <Text style={styles.tipText} numberOfLines={2}>
-                {activePose.cameraTips.angle} · {activePose.cameraTips.lens}
+                {activePose.cameraTips.angle}, {activePose.cameraTips.lens}
               </Text>
             </View>
           )}
@@ -411,7 +413,7 @@ export default function PoseCameraScreen() {
           {/* Gesture Lock Indicator */}
           {overlayLocked && showOutline && (
             <View style={styles.lockPill} pointerEvents="none">
-              <Ionicons name="lock-closed" size={11} color={colors.accentSoft} />
+              <Ionicons name="lock-closed" size={11} color={colors.amber} />
               <Text style={styles.lockText}>{t.camera.locked}</Text>
             </View>
           )}
@@ -803,12 +805,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(11,11,16,0.72)',
+    backgroundColor: 'rgba(0,0,0,0.72)',
     borderWidth: 1,
     borderColor: colors.borderStrong,
   },
   lockText: {
-    color: colors.accentSoft,
+    color: colors.amber,
     fontSize: 10,
     fontWeight: '700',
   },
@@ -821,7 +823,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 4,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(11,11,16,0.58)',
+    backgroundColor: 'rgba(0,0,0,0.62)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
   },
   zoomBtn: {
     paddingHorizontal: 9,
@@ -829,7 +833,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
   },
   zoomBtnActive: {
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: colors.amberBg,
   },
   zoomText: {
     color: colors.textSecondary,
@@ -837,7 +841,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   zoomTextActive: {
-    color: colors.warning,
+    color: colors.amber,
   },
   shutterFlash: {
     position: 'absolute',
@@ -865,7 +869,7 @@ const styles = StyleSheet.create({
     textShadowRadius: 18,
   },
   bottomDock: {
-    backgroundColor: '#0A0A0F',
+    backgroundColor: '#000000',
     paddingTop: spacing.sm,
     paddingBottom: spacing.xs,
     gap: 8,
@@ -890,7 +894,7 @@ const styles = StyleSheet.create({
   },
   colorDotActive: {
     transform: [{ scale: 1.2 }],
-    borderColor: colors.accentSoft,
+    borderColor: colors.white,
     borderWidth: 2.5,
   },
   actionStrip: {
@@ -905,12 +909,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: radius.pill,
-    backgroundColor: colors.surface,
+    backgroundColor: '#141417',
     borderWidth: 1,
     borderColor: colors.border,
   },
   stripBtnActive: {
-    backgroundColor: colors.accentBg,
+    backgroundColor: colors.amberBg,
     borderColor: colors.borderStrong,
   },
   stripLabel: {
@@ -919,25 +923,26 @@ const styles = StyleSheet.create({
     color: colors.textSecondary,
   },
   stripLabelActive: {
-    color: colors.accentSoft,
+    color: colors.amber,
   },
   carousel: {
     paddingHorizontal: spacing.lg,
     gap: 8,
   },
   thumbWrap: {
-    width: 46,
-    height: 60,
-    borderRadius: radius.sm,
+    width: 48,
+    height: 62,
+    borderRadius: 10,
     overflow: 'hidden',
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: 'transparent',
-    opacity: 0.72,
+    opacity: 0.68,
   },
   thumbWrapActive: {
-    borderColor: colors.accentSoft,
+    borderColor: colors.white,
+    borderWidth: 2,
     opacity: 1,
-    transform: [{ scale: 1.05 }],
+    transform: [{ scale: 1.04 }],
   },
   thumbImg: {
     width: '100%',
@@ -954,7 +959,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: radius.pill,
-    backgroundColor: colors.surfaceElevated,
+    backgroundColor: '#141417',
     borderWidth: 1,
     borderColor: colors.border,
     overflow: 'hidden',
@@ -969,8 +974,8 @@ const styles = StyleSheet.create({
     width: 74,
     height: 74,
     borderRadius: radius.pill,
-    borderWidth: 4,
-    borderColor: colors.accentSoft,
+    borderWidth: 3,
+    borderColor: 'rgba(255,255,255,0.88)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 4,

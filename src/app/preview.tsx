@@ -12,7 +12,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Image } from 'expo-image';
 import * as Haptics from 'expo-haptics';
 import * as Sharing from 'expo-sharing';
-import { Ionicons } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { SEED_POSES } from '@/data/seedPoses';
 import { savePhotoToLibrary } from '@/features/camera/photoSaver';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -20,12 +20,14 @@ import { getPoseImageSource } from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useOfflineStore } from '@/store/useOfflineStore';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 import type { AspectRatioKey } from '@/types/pose';
 import { getAspectRatioValue } from '@/utils/poseHelpers';
 
 export default function PreviewScreen() {
   const { t, language } = useTranslation();
+  const { colors } = useTheme();
   const params = useLocalSearchParams<{
     uri: string;
     poseId: string;
@@ -44,9 +46,7 @@ export default function PreviewScreen() {
   const referenceSource = getPoseImageSource(pose, downloadedPoses[pose.id]);
 
   const { addCapturedPhoto, markPhotoSaved, capturedPhotos } = useFavoritesStore();
-  const [localPhotoId] = useState(
-    () => params.photoId ?? `cap-${Date.now()}`
-  );
+  const [localPhotoId] = useState(() => params.photoId ?? `cap-${Date.now()}`);
   const [compareMode, setCompareMode] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -104,20 +104,32 @@ export default function PreviewScreen() {
   const ratioVal = getAspectRatioValue(ratio);
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.bg }]}
+      edges={['top', 'bottom']}
+    >
       {/* Header */}
       <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.iconBtn}>
-          <Ionicons name="arrow-back" size={20} color={colors.text} />
+        <Pressable
+          onPress={() => router.back()}
+          style={[
+            styles.iconBtn,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
+          <Feather name="arrow-left" size={18} color={colors.text} />
         </Pressable>
 
         <View style={styles.headerCenter}>
-          <Text numberOfLines={1} style={styles.headerTitle}>
+          <Text numberOfLines={1} style={[styles.headerTitle, { color: colors.text }]}>
             {pose.title}
           </Text>
-          <Text style={styles.headerSub}>
-            {ratio} · {t.preview.title}
-          </Text>
+          <View style={styles.headerSubRow}>
+            <Text style={[styles.headerSub, { color: colors.textMuted }]}>{ratio}</Text>
+            <Text style={[styles.headerSub, { color: colors.textMuted }]}>
+              {t.preview.title}
+            </Text>
+          </View>
         </View>
 
         <Pressable
@@ -125,12 +137,18 @@ export default function PreviewScreen() {
             Haptics.selectionAsync().catch(() => {});
             setCompareMode((v) => !v);
           }}
-          style={[styles.iconBtn, compareMode && styles.iconBtnActive]}
+          style={[
+            styles.iconBtn,
+            {
+              backgroundColor: compareMode ? colors.amberBg : colors.surface,
+              borderColor: compareMode ? colors.borderStrong : colors.border,
+            },
+          ]}
         >
           <Ionicons
             name="git-compare-outline"
-            size={19}
-            color={compareMode ? colors.accentSoft : colors.text}
+            size={18}
+            color={compareMode ? colors.amber : colors.text}
           />
         </Pressable>
       </View>
@@ -140,24 +158,33 @@ export default function PreviewScreen() {
         {compareMode ? (
           <View style={styles.compareRow}>
             <View style={styles.comparePane}>
-              <Text style={styles.paneLabel}>{t.preview.referenceLabel}</Text>
+              <Text style={[styles.paneLabel, { color: colors.textMuted }]}>
+                {t.preview.referenceLabel}
+              </Text>
               <Image
                 source={referenceSource}
-                style={styles.compareImg}
+                style={[styles.compareImg, { backgroundColor: colors.surface }]}
                 contentFit="cover"
               />
             </View>
             <View style={styles.comparePane}>
-              <Text style={styles.paneLabelAccent}>{t.preview.yourShotLabel}</Text>
+              <Text style={[styles.paneLabel, { color: colors.amber }]}>
+                {t.preview.yourShotLabel}
+              </Text>
               <Image
                 source={{ uri }}
-                style={styles.compareImg}
+                style={[styles.compareImg, { backgroundColor: colors.surface }]}
                 contentFit="cover"
               />
             </View>
           </View>
         ) : (
-          <View style={[styles.singleWrap, { aspectRatio: ratioVal }]}>
+          <View
+            style={[
+              styles.singleWrap,
+              { aspectRatio: ratioVal, backgroundColor: colors.surface },
+            ]}
+          >
             <Image source={{ uri }} style={styles.fullImg} contentFit="cover" />
           </View>
         )}
@@ -168,44 +195,71 @@ export default function PreviewScreen() {
         <View style={styles.secondaryRow}>
           <Pressable
             onPress={() => setCompareMode((v) => !v)}
-            style={styles.secondaryBtn}
+            style={[
+              styles.secondaryBtn,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
           >
             <Ionicons
               name={compareMode ? 'image-outline' : 'git-compare-outline'}
-              size={18}
+              size={17}
               color={colors.text}
             />
-            <Text style={styles.secondaryText}>
+            <Text style={[styles.secondaryText, { color: colors.text }]}>
               {compareMode ? t.preview.comparing : t.preview.compare}
             </Text>
           </Pressable>
 
-          <Pressable onPress={handleShare} style={styles.secondaryBtn}>
-            <Ionicons name="share-outline" size={18} color={colors.text} />
-            <Text style={styles.secondaryText}>{t.preview.share}</Text>
+          <Pressable
+            onPress={handleShare}
+            style={[
+              styles.secondaryBtn,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
+            <Feather name="share" size={16} color={colors.text} />
+            <Text style={[styles.secondaryText, { color: colors.text }]}>
+              {t.preview.share}
+            </Text>
           </Pressable>
 
-          <Pressable onPress={() => router.back()} style={styles.secondaryBtn}>
-            <Ionicons name="camera-outline" size={18} color={colors.text} />
-            <Text style={styles.secondaryText}>{t.preview.retake}</Text>
+          <Pressable
+            onPress={() => router.back()}
+            style={[
+              styles.secondaryBtn,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
+            <Feather name="camera" size={16} color={colors.text} />
+            <Text style={[styles.secondaryText, { color: colors.text }]}>
+              {t.preview.retake}
+            </Text>
           </Pressable>
         </View>
 
         <Pressable
           onPress={handleSave}
           disabled={saving || isSaved}
-          style={[styles.saveBtn, isSaved && styles.saveBtnDone]}
+          style={[
+            styles.saveBtn,
+            { backgroundColor: isSaved ? colors.success : colors.accent },
+          ]}
         >
           {saving ? (
-            <ActivityIndicator color={colors.bg} />
+            <ActivityIndicator color={colors.accentText} />
           ) : (
             <>
-              <Ionicons
-                name={isSaved ? 'checkmark-circle' : 'download-outline'}
-                size={20}
-                color={colors.bg}
+              <Feather
+                name={isSaved ? 'check' : 'download'}
+                size={18}
+                color={isSaved ? colors.white : colors.accentText}
               />
-              <Text style={styles.saveText}>
+              <Text
+                style={[
+                  styles.saveText,
+                  { color: isSaved ? colors.white : colors.accentText },
+                ]}
+              >
                 {isSaved ? t.preview.saved : t.preview.save}
               </Text>
             </>
@@ -219,7 +273,6 @@ export default function PreviewScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
   header: {
     flexDirection: 'row',
@@ -233,29 +286,26 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: radius.pill,
-    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  iconBtnActive: {
-    backgroundColor: colors.accentBg,
-    borderColor: colors.borderStrong,
   },
   headerCenter: {
     flex: 1,
     alignItems: 'center',
   },
   headerTitle: {
-    color: colors.text,
     fontSize: 15,
     fontWeight: '700',
   },
-  headerSub: {
-    color: colors.textMuted,
-    fontSize: 11,
+  headerSubRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     marginTop: 2,
+  },
+  headerSub: {
+    fontSize: 11.5,
   },
   stage: {
     flex: 1,
@@ -268,9 +318,6 @@ const styles = StyleSheet.create({
     maxHeight: '100%',
     borderRadius: radius.lg,
     overflow: 'hidden',
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
   },
   fullImg: {
     width: '100%',
@@ -278,58 +325,32 @@ const styles = StyleSheet.create({
   },
   compareRow: {
     flexDirection: 'row',
-    gap: 10,
+    gap: spacing.sm,
     width: '100%',
-    height: '86%',
+    height: '82%',
   },
   comparePane: {
     flex: 1,
-    borderRadius: radius.lg,
-    overflow: 'hidden',
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    position: 'relative',
-  },
-  compareImg: {
-    width: '100%',
-    height: '100%',
+    gap: 6,
   },
   paneLabel: {
-    position: 'absolute',
-    top: 8,
-    left: 8,
-    zIndex: 10,
-    backgroundColor: 'rgba(11,11,16,0.72)',
-    color: colors.textSecondary,
-    fontSize: 10,
-    fontWeight: '700',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
+    fontSize: 12,
+    fontWeight: '600',
+    textAlign: 'center',
   },
-  paneLabelAccent: {
-    position: 'absolute',
-    top: 8,
-    left: 8,
-    zIndex: 10,
-    backgroundColor: colors.accentSoft,
-    color: colors.bg,
-    fontSize: 10,
-    fontWeight: '800',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
+  compareImg: {
+    flex: 1,
+    borderRadius: radius.md,
   },
   footer: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
-    paddingBottom: spacing.md,
-    gap: 12,
+    paddingBottom: spacing.lg,
+    gap: spacing.sm + 2,
   },
   secondaryRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: spacing.sm,
   },
   secondaryBtn: {
     flex: 1,
@@ -339,13 +360,10 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 11,
     borderRadius: radius.md,
-    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
   },
   secondaryText: {
-    color: colors.text,
-    fontSize: 12,
+    fontSize: 12.5,
     fontWeight: '600',
   },
   saveBtn: {
@@ -355,14 +373,9 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 14,
     borderRadius: radius.pill,
-    backgroundColor: colors.accentSoft,
-  },
-  saveBtnDone: {
-    backgroundColor: colors.success,
   },
   saveText: {
-    color: colors.bg,
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: '700',
   },
 });

@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: 'rgba(11,11,16,0.78)',
+    backgroundColor: 'rgba(0,0,0,0.72)',
     paddingVertical: 4,
     paddingHorizontal: 6,
   },

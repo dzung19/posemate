@@ -100,9 +100,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   fill: {
-    height: 4,
+    height: 3,
     borderRadius: radius.pill,
-    backgroundColor: colors.accentSoft,
+    backgroundColor: colors.amber,
   },
   thumb: {
     position: 'absolute',
@@ -112,6 +112,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     backgroundColor: colors.white,
     borderWidth: 2,
-    borderColor: colors.accent,
+    borderColor: colors.black,
   },
 });

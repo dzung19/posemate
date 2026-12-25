@@ -7,8 +7,8 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#0B0B10",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#09090B",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",

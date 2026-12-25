@@ -1,11 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Image, type ImageSource } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { PoseOutlineSvg } from '@/components/PoseOutlineSvg';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 import type { PoseItem } from '@/types/pose';
 
 interface PoseCardProps {
@@ -25,30 +25,30 @@ export const PoseCard: React.FC<PoseCardProps> = React.memo(
     pose,
     imageSource,
     isFavorite,
-    isDownloaded = false,
-    isDownloading = false,
     onPress,
     onToggleFavorite,
-    onDownload,
     showOutlinePreview = false,
   }) => {
-    const resolvedSource = imageSource ?? pose.referenceImage ?? (pose.remoteUrl ? { uri: pose.remoteUrl } : undefined);
+    const { colors } = useTheme();
+    const resolvedSource =
+      imageSource ??
+      pose.referenceImage ??
+      (pose.remoteUrl ? { uri: pose.remoteUrl } : undefined);
 
     return (
       <Pressable
         onPress={() => onPress(pose)}
         style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
       >
-        <View style={styles.imageContainer}>
+        <View style={[styles.imageContainer, { backgroundColor: colors.surface }]}>
           <Image
             source={resolvedSource}
             style={styles.image}
             contentFit="cover"
-            transition={220}
+            transition={200}
             cachePolicy="memory-disk"
           />
 
-          {/* Subtle outline preview badge mode for variation poses */}
           {showOutlinePreview && (
             <View style={styles.outlinePreviewTint} pointerEvents="none">
               <PoseOutlineSvg
@@ -61,76 +61,41 @@ export const PoseCard: React.FC<PoseCardProps> = React.memo(
             </View>
           )}
 
-          {/* Top badges row */}
-          <View style={styles.topRow}>
-            <Pressable
-              hitSlop={10}
-              onPress={(e) => {
-                e.stopPropagation();
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-                onToggleFavorite(pose.id);
-              }}
-              style={styles.heartBtn}
-            >
-              <Ionicons
-                name={isFavorite ? 'heart' : 'heart-outline'}
-                size={18}
-                color={isFavorite ? colors.heart : colors.white}
-              />
-            </Pressable>
-
-            <View style={styles.rightBadges}>
-              {onDownload && pose.remoteUrl && (
-                <Pressable
-                  hitSlop={8}
-                  onPress={(e) => {
-                    e.stopPropagation();
-                    if (!isDownloaded && !isDownloading) {
-                      Haptics.selectionAsync().catch(() => {});
-                      onDownload(pose);
-                    }
-                  }}
-                  style={[
-                    styles.cloudBtn,
-                    isDownloaded && styles.cloudBtnDone,
-                  ]}
-                >
-                  {isDownloading ? (
-                    <ActivityIndicator size="small" color={colors.accentSoft} />
-                  ) : (
-                    <Ionicons
-                      name={isDownloaded ? 'cloud-done' : 'cloud-download-outline'}
-                      size={13}
-                      color={isDownloaded ? colors.success : colors.text}
-                    />
-                  )}
-                </Pressable>
-              )}
-
-              <View style={styles.ratioBadge}>
-                <Text style={styles.ratioText}>{pose.aspectRatio}</Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Bottom title gradient overlay */}
-          <LinearGradient
-            colors={['transparent', 'rgba(11,11,16,0.62)', 'rgba(11,11,16,0.94)']}
-            style={styles.bottomGradient}
+          <Pressable
+            hitSlop={10}
+            onPress={(e) => {
+              e.stopPropagation();
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+              onToggleFavorite(pose.id);
+            }}
+            style={styles.heartBtn}
           >
-            <Text numberOfLines={1} style={styles.title}>
-              {pose.title}
-            </Text>
-            <View style={styles.metaRow}>
-              <Ionicons name="people-outline" size={12} color={colors.accentSoft} />
-              <Text style={styles.metaText}>{pose.peopleCount}</Text>
-              <Text style={styles.dot}>·</Text>
-              <Text style={styles.metaText}>{pose.difficulty}</Text>
-              <View style={styles.ctaPill}>
-                <Ionicons name="camera" size={11} color={colors.bg} />
-              </View>
+            <Ionicons
+              name={isFavorite ? 'heart' : 'heart-outline'}
+              size={16}
+              color={isFavorite ? colors.heart : colors.white}
+            />
+          </Pressable>
+        </View>
+
+        <View style={styles.caption}>
+          <Text numberOfLines={1} style={[styles.title, { color: colors.text }]}>
+            {pose.title}
+          </Text>
+          <View style={styles.metaRow}>
+            <View style={styles.metaItem}>
+              <Ionicons name="person-outline" size={11} color={colors.textMuted} />
+              <Text style={[styles.metaText, { color: colors.textMuted }]}>
+                {pose.peopleCount}
+              </Text>
             </View>
-          </LinearGradient>
+            <Text style={[styles.metaText, { color: colors.textMuted }]}>
+              {pose.aspectRatio}
+            </Text>
+            <Text numberOfLines={1} style={[styles.metaText, { color: colors.textMuted }]}>
+              {pose.difficulty}
+            </Text>
+          </View>
         </View>
       </Pressable>
     );
@@ -141,21 +106,18 @@ PoseCard.displayName = 'PoseCard';
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    marginHorizontal: spacing.xs,
-    marginBottom: spacing.sm + 2,
-    borderRadius: radius.lg,
-    overflow: 'hidden',
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
+    marginHorizontal: spacing.xs + 2,
+    marginBottom: spacing.lg,
   },
   cardPressed: {
-    transform: [{ scale: 0.975 }],
-    opacity: 0.92,
+    transform: [{ scale: 0.98 }],
+    opacity: 0.9,
   },
   imageContainer: {
     width: '100%',
     aspectRatio: 3 / 4,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
     position: 'relative',
   },
   image: {
@@ -168,95 +130,42 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: 'rgba(11, 11, 16, 0.36)',
+    backgroundColor: 'rgba(9, 9, 11, 0.36)',
     padding: spacing.sm,
   },
-  topRow: {
+  heartBtn: {
     position: 'absolute',
     top: spacing.sm,
-    left: spacing.sm,
     right: spacing.sm,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  heartBtn: {
-    width: 32,
-    height: 32,
+    width: 30,
+    height: 30,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(11, 11, 16, 0.56)',
+    backgroundColor: 'rgba(12, 12, 14, 0.48)',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  rightBadges: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  cloudBtn: {
-    width: 24,
-    height: 24,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(11, 11, 16, 0.62)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.16)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  cloudBtnDone: {
-    borderColor: 'rgba(52, 211, 153, 0.5)',
-    backgroundColor: 'rgba(6, 78, 59, 0.65)',
-  },
-  ratioBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(11, 11, 16, 0.58)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.14)',
-  },
-  ratioText: {
-    color: colors.text,
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 0.3,
-  },
-  bottomGradient: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    paddingHorizontal: spacing.sm + 2,
-    paddingTop: 32,
-    paddingBottom: spacing.sm + 2,
+  caption: {
+    paddingTop: spacing.sm,
+    paddingHorizontal: 2,
+    gap: 3,
   },
   title: {
-    color: colors.text,
-    fontSize: 13,
-    fontWeight: '700',
-    marginBottom: 4,
+    fontSize: 13.5,
+    fontWeight: '600',
+    letterSpacing: -0.1,
   },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 10,
+  },
+  metaItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
   },
   metaText: {
-    color: colors.textSecondary,
-    fontSize: 11,
+    fontSize: 11.5,
     fontWeight: '500',
-  },
-  dot: {
-    color: colors.textMuted,
-    fontSize: 11,
-  },
-  ctaPill: {
-    marginLeft: 'auto',
-    width: 22,
-    height: 22,
-    borderRadius: radius.pill,
-    backgroundColor: colors.accentSoft,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
 });

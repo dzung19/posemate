@@ -9,7 +9,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
-import { Ionicons } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { isCloudConfigured } from '@/config/cloud';
 import { SEED_POSES } from '@/data/seedPoses';
@@ -17,17 +17,19 @@ import { CategoryTabs } from '@/features/catalog/CategoryTabs';
 import { PoseCard } from '@/features/catalog/PoseCard';
 import { SubCategoryChips } from '@/features/catalog/SubCategoryChips';
 import { useTranslation } from '@/i18n/useTranslation';
-import { downloadPoseOffline, getPoseImageSource } from '@/services/offlineManager';
+import { getPoseImageSource } from '@/services/offlineManager';
 import { fetchRemoteCatalog, resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useCatalogStore } from '@/store/useCatalogStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useOfflineStore } from '@/store/useOfflineStore';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 import type { PoseItem } from '@/types/pose';
 import { filterPoses } from '@/utils/poseHelpers';
 
 export default function ExploreScreen() {
   const { t, language } = useTranslation();
+  const { colors } = useTheme();
   const {
     selectedCategory,
     selectedSubCategory,
@@ -41,7 +43,6 @@ export default function ExploreScreen() {
   const {
     remotePoses,
     downloadedPoses,
-    downloadStatus,
     isSyncingCatalog,
     setCatalogSyncStart,
     setCatalogSyncSuccess,
@@ -84,10 +85,6 @@ export default function ExploreScreen() {
     router.push({ pathname: '/camera/[poseId]', params: { poseId: pose.id } });
   }, []);
 
-  const handleDownloadPose = useCallback(async (pose: PoseItem) => {
-    await downloadPoseOffline(pose);
-  }, []);
-
   const renderItem = useCallback(
     ({ item }: { item: PoseItem }) => {
       const downloaded = downloadedPoses[item.id];
@@ -96,42 +93,25 @@ export default function ExploreScreen() {
           pose={item}
           imageSource={getPoseImageSource(item, downloaded)}
           isFavorite={favoriteIds.includes(item.id)}
-          isDownloaded={Boolean(downloaded)}
-          isDownloading={downloadStatus[item.id] === 'downloading'}
           onPress={handleOpenPose}
           onToggleFavorite={toggleFavorite}
-          onDownload={handleDownloadPose}
           showOutlinePreview={showOutlineMode}
         />
       );
     },
-    [
-      downloadedPoses,
-      downloadStatus,
-      favoriteIds,
-      handleOpenPose,
-      handleDownloadPose,
-      toggleFavorite,
-      showOutlineMode,
-    ]
+    [downloadedPoses, favoriteIds, handleOpenPose, toggleFavorite, showOutlineMode]
   );
 
   const downloadedCount = Object.keys(downloadedPoses).length;
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      {/* Header */}
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: colors.bg }]}
+      edges={['top']}
+    >
+      {/* Clean Editorial Header */}
       <View style={styles.header}>
-        <View>
-          <View style={styles.brandRow}>
-            <Text style={styles.brand}>PoseMate</Text>
-          </View>
-          <Text style={styles.subtitle}>
-            {isSyncingCatalog
-              ? t.explore.syncing
-              : t.explore.subtitle}
-          </Text>
-        </View>
+        <Text style={[styles.brand, { color: colors.text }]}>PoseMate</Text>
 
         <View style={styles.headerActions}>
           <Pressable
@@ -141,15 +121,19 @@ export default function ExploreScreen() {
             }}
             style={[
               styles.iconBtn,
-              downloadedCount > 0 && styles.iconBtnActive,
+              {
+                backgroundColor: downloadedCount > 0 ? colors.amberBg : colors.surface,
+                borderColor: downloadedCount > 0 ? colors.borderStrong : colors.border,
+              },
             ]}
           >
-            <Ionicons
-              name={downloadedCount > 0 ? 'cloud-done-outline' : 'cloud-download-outline'}
-              size={18}
-              color={downloadedCount > 0 ? colors.success : colors.textSecondary}
+            <Feather
+              name="download"
+              size={17}
+              color={downloadedCount > 0 ? colors.amber : colors.textSecondary}
             />
           </Pressable>
+
           <Pressable
             onPress={() => {
               Haptics.selectionAsync().catch(() => {});
@@ -157,15 +141,19 @@ export default function ExploreScreen() {
             }}
             style={[
               styles.iconBtn,
-              showOutlineMode && styles.iconBtnActive,
+              {
+                backgroundColor: showOutlineMode ? colors.amberBg : colors.surface,
+                borderColor: showOutlineMode ? colors.borderStrong : colors.border,
+              },
             ]}
           >
             <Ionicons
               name="body-outline"
-              size={18}
-              color={showOutlineMode ? colors.accentSoft : colors.textSecondary}
+              size={17}
+              color={showOutlineMode ? colors.amber : colors.textSecondary}
             />
           </Pressable>
+
           <Pressable
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
@@ -175,23 +163,30 @@ export default function ExploreScreen() {
                 params: { poseId: target.id },
               });
             }}
-            style={styles.quickCamBtn}
+            style={[styles.quickCamBtn, { backgroundColor: colors.accent }]}
           >
-            <Ionicons name="camera" size={16} color={colors.bg} />
-            <Text style={styles.quickCamText}>{language === 'vi' ? 'Chụp' : 'Shoot'}</Text>
+            <Feather name="camera" size={14} color={colors.accentText} />
+            <Text style={[styles.quickCamText, { color: colors.accentText }]}>
+              {language === 'vi' ? 'Chụp' : 'Shoot'}
+            </Text>
           </Pressable>
         </View>
       </View>
 
-      {/* Search Bar */}
-      <View style={styles.searchWrap}>
-        <Ionicons name="search" size={16} color={colors.textMuted} />
+      {/* Minimal Search Bar */}
+      <View
+        style={[
+          styles.searchWrap,
+          { backgroundColor: colors.surface, borderColor: colors.border },
+        ]}
+      >
+        <Feather name="search" size={15} color={colors.textMuted} />
         <TextInput
           value={searchQuery}
           onChangeText={setSearchQuery}
           placeholder={t.explore.searchPlaceholder}
           placeholderTextColor={colors.textMuted}
-          style={styles.searchInput}
+          style={[styles.searchInput, { color: colors.text }]}
           returnKeyType="search"
           clearButtonMode="while-editing"
         />
@@ -209,30 +204,23 @@ export default function ExploreScreen() {
         onSelect={setSubCategory}
       />
 
-      {/* Result count */}
-      <View style={styles.metaBar}>
-        <Text style={styles.metaCount}>
-          {filteredPoses.length} {t.offline.posesUnit}
-        </Text>
-        {(selectedCategory !== 'all' ||
-          selectedSubCategory !== 'all' ||
-          searchQuery.length > 0) && (
-          <Pressable onPress={resetFilters} hitSlop={8}>
-            <Text style={styles.clearLink}>{t.explore.resetFilters}</Text>
-          </Pressable>
-        )}
-      </View>
-
       {/* High-performance 2-column FlashList */}
       {filteredPoses.length === 0 ? (
         <View style={styles.empty}>
-          <Ionicons name="sparkles-outline" size={38} color={colors.textMuted} />
-          <Text style={styles.emptyTitle}>{t.explore.emptyTitle}</Text>
-          <Text style={styles.emptySub}>
+          <Feather name="search" size={30} color={colors.textMuted} />
+          <Text style={[styles.emptyTitle, { color: colors.text }]}>
+            {t.explore.emptyTitle}
+          </Text>
+          <Text style={[styles.emptySub, { color: colors.textSecondary }]}>
             {t.explore.emptyDesc}
           </Text>
-          <Pressable onPress={resetFilters} style={styles.resetBtn}>
-            <Text style={styles.resetBtnText}>{t.explore.resetFilters}</Text>
+          <Pressable
+            onPress={resetFilters}
+            style={[styles.resetBtn, { backgroundColor: colors.accent }]}
+          >
+            <Text style={[styles.resetBtnText, { color: colors.accentText }]}>
+              {t.explore.resetFilters}
+            </Text>
           </Pressable>
         </View>
       ) : (
@@ -243,7 +231,7 @@ export default function ExploreScreen() {
           renderItem={renderItem}
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
-          extraData={{ favoriteIds, showOutlineMode, downloadedPoses, downloadStatus }}
+          extraData={{ favoriteIds, showOutlineMode, downloadedPoses, colors }}
           refreshing={isSyncingCatalog}
           onRefresh={syncCatalog}
         />
@@ -255,7 +243,6 @@ export default function ExploreScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
   header: {
     paddingHorizontal: spacing.lg,
@@ -265,35 +252,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  brandRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
   brand: {
-    fontSize: 25,
+    fontSize: 24,
     fontWeight: '800',
-    color: colors.accentSoft,
-    letterSpacing: -0.4,
-  },
-  betaBadge: {
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: radius.pill,
-    backgroundColor: colors.accentBg,
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
-  },
-  betaText: {
-    fontSize: 9,
-    fontWeight: '800',
-    color: colors.accentSoft,
-    letterSpacing: 0.6,
-  },
-  subtitle: {
-    fontSize: 12,
-    color: colors.textSecondary,
-    marginTop: 2,
+    letterSpacing: -0.6,
   },
   headerActions: {
     flexDirection: 'row',
@@ -304,68 +266,40 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: radius.pill,
-    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  iconBtnActive: {
-    backgroundColor: colors.accentBg,
-    borderColor: colors.borderStrong,
   },
   quickCamBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
+    paddingHorizontal: 14,
+    height: 36,
     borderRadius: radius.pill,
-    backgroundColor: colors.accentSoft,
   },
   quickCamText: {
-    color: colors.bg,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700',
   },
   searchWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 9,
     marginHorizontal: spacing.lg,
     marginBottom: spacing.md,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingHorizontal: 13,
+    height: 42,
     borderRadius: radius.md,
-    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
   },
   searchInput: {
     flex: 1,
-    color: colors.text,
-    fontSize: 13,
+    fontSize: 13.5,
     padding: 0,
   },
-  metaBar: {
-    paddingHorizontal: spacing.lg,
-    marginBottom: spacing.sm,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  metaCount: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: colors.textMuted,
-  },
-  clearLink: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: colors.accentSoft,
-  },
   listContent: {
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.md - 2,
     paddingBottom: spacing.xxl,
   },
   empty: {
@@ -376,25 +310,21 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   emptyTitle: {
-    color: colors.text,
     fontSize: 16,
     fontWeight: '700',
   },
   emptySub: {
-    color: colors.textSecondary,
     fontSize: 13,
     textAlign: 'center',
     lineHeight: 19,
   },
   resetBtn: {
     marginTop: 8,
-    paddingHorizontal: 18,
+    paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: radius.pill,
-    backgroundColor: colors.accentSoft,
   },
   resetBtnText: {
-    color: colors.bg,
     fontSize: 13,
     fontWeight: '700',
   },

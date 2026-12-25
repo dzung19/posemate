@@ -3,7 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { SUB_CATEGORIES } from '@/data/categories';
 import { useTranslation } from '@/i18n/useTranslation';
-import { colors, radius, spacing } from '@/theme/tokens';
+import { radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 import type { SubCategoryId } from '@/types/pose';
 
 interface SubCategoryChipsProps {
@@ -16,6 +17,7 @@ export const SubCategoryChips: React.FC<SubCategoryChipsProps> = ({
   onSelect,
 }) => {
   const { t } = useTranslation();
+  const { colors } = useTheme();
 
   return (
     <View style={styles.wrapper}>
@@ -35,11 +37,20 @@ export const SubCategoryChips: React.FC<SubCategoryChipsProps> = ({
               }}
               style={({ pressed }) => [
                 styles.chip,
-                active && styles.chipActive,
+                {
+                  backgroundColor: active ? colors.amberBg : colors.surface,
+                  borderColor: active ? colors.borderStrong : colors.border,
+                },
                 pressed && styles.chipPressed,
               ]}
             >
-              <Text style={[styles.label, active && styles.labelActive]}>
+              <Text
+                style={[
+                  styles.label,
+                  { color: active ? colors.amber : colors.textSecondary },
+                  active && styles.labelActive,
+                ]}
+              >
                 {t.subCategories[sub.id]}
               </Text>
             </Pressable>
@@ -56,30 +67,22 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: spacing.lg,
-    gap: 6,
+    gap: spacing.sm,
   },
   chip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: 13,
+    paddingVertical: 7,
     borderRadius: radius.pill,
-    backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: colors.border,
-  },
-  chipActive: {
-    backgroundColor: colors.accentBg,
-    borderColor: colors.borderStrong,
   },
   chipPressed: {
     opacity: 0.78,
   },
   label: {
-    fontSize: 12,
+    fontSize: 12.5,
     fontWeight: '500',
-    color: colors.textMuted,
   },
   labelActive: {
-    color: colors.accentSoft,
     fontWeight: '600',
   },
 });

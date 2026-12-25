@@ -1,19 +1,26 @@
 import React from 'react';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { Tabs } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { colors } from '@/theme/tokens';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/i18n/useTranslation';
+import { useTheme } from '@/theme/useTheme';
 
 export default function TabsLayout() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarStyle: styles.tabBar,
-        tabBarActiveTintColor: colors.accentSoft,
+        tabBarStyle: [
+          styles.tabBar,
+          {
+            backgroundColor: colors.tabBar,
+            borderTopColor: colors.border,
+          },
+        ],
+        tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.textMuted,
         tabBarLabelStyle: styles.tabLabel,
       }}
@@ -22,12 +29,15 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: t.tabs.explore,
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? 'compass' : 'compass-outline'}
-              size={size}
-              color={typeof color === 'string' ? color : colors.textMuted}
-            />
+          tabBarIcon: ({ color, focused }) => (
+            <View style={styles.iconWrap}>
+              <Ionicons
+                name={focused ? 'compass' : 'compass-outline'}
+                size={21}
+                color={typeof color === 'string' ? color : colors.textMuted}
+              />
+              {focused && <View style={[styles.activeDot, { backgroundColor: colors.amber }]} />}
+            </View>
           ),
         }}
       />
@@ -35,12 +45,15 @@ export default function TabsLayout() {
         name="favorites"
         options={{
           title: t.tabs.favorites,
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? 'heart' : 'heart-outline'}
-              size={size}
-              color={typeof color === 'string' ? color : colors.textMuted}
-            />
+          tabBarIcon: ({ color, focused }) => (
+            <View style={styles.iconWrap}>
+              <Ionicons
+                name={focused ? 'heart' : 'heart-outline'}
+                size={21}
+                color={typeof color === 'string' ? color : colors.textMuted}
+              />
+              {focused && <View style={[styles.activeDot, { backgroundColor: colors.amber }]} />}
+            </View>
           ),
         }}
       />
@@ -48,12 +61,15 @@ export default function TabsLayout() {
         name="gallery"
         options={{
           title: t.tabs.gallery,
-          tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons
-              name={focused ? 'images' : 'images-outline'}
-              size={size}
-              color={typeof color === 'string' ? color : colors.textMuted}
-            />
+          tabBarIcon: ({ color, focused }) => (
+            <View style={styles.iconWrap}>
+              <Feather
+                name="camera"
+                size={20}
+                color={typeof color === 'string' ? color : colors.textMuted}
+              />
+              {focused && <View style={[styles.activeDot, { backgroundColor: colors.amber }]} />}
+            </View>
           ),
         }}
       />
@@ -63,15 +79,24 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    backgroundColor: '#0F0F16',
-    borderTopColor: colors.border,
     borderTopWidth: StyleSheet.hairlineWidth,
-    height: Platform.OS === 'ios' ? 84 : 64,
+    height: Platform.OS === 'ios' ? 84 : 66,
     paddingTop: 8,
     paddingBottom: Platform.OS === 'ios' ? 24 : 8,
   },
   tabLabel: {
     fontSize: 11,
     fontWeight: '600',
+    marginTop: 2,
+  },
+  iconWrap: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  activeDot: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+    marginTop: 3,
   },
 });

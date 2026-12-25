@@ -4,13 +4,15 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { colors } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
 export default function RootLayout() {
+  const { colors, isDark } = useTheme();
+
   return (
-    <GestureHandlerRootView style={styles.root}>
+    <GestureHandlerRootView style={[styles.root, { backgroundColor: colors.bg }]}>
       <SafeAreaProvider>
-        <StatusBar style="light" />
+        <StatusBar style={isDark ? 'light' : 'dark'} />
         <Stack
           screenOptions={{
             headerShown: false,
@@ -24,6 +26,7 @@ export default function RootLayout() {
             options={{
               animation: 'slide_from_bottom',
               gestureEnabled: false,
+              contentStyle: { backgroundColor: '#000000' },
             }}
           />
           <Stack.Screen
@@ -49,6 +52,5 @@ export default function RootLayout() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: colors.bg,
   },
 });
