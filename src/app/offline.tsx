@@ -13,6 +13,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { CLOUD_CONFIG, isCloudConfigured } from '@/config/cloud';
+import { useTranslation } from '@/i18n/useTranslation';
 import {
   clearAllOfflinePoses,
   downloadPosePack,
@@ -33,6 +34,7 @@ interface PackGroup {
 }
 
 export default function OfflineManagerScreen() {
+  const { t, language } = useTranslation();
   const { remotePoses, downloadedPoses, lastSyncedAt } = useOfflineStore();
   const [activePackId, setActivePackId] = useState<string | null>(null);
   const [progressText, setProgressText] = useState<string>('');
@@ -44,35 +46,47 @@ export default function OfflineManagerScreen() {
     const groups: PackGroup[] = [
       {
         id: 'female',
-        label: 'Gói dáng Nữ',
-        subtitle: 'Áo dài, café, chân dung, biển & năng động',
+        label: language === 'vi' ? 'Gói dáng Nữ' : 'Female Pack',
+        subtitle:
+          language === 'vi'
+            ? 'Áo dài, café, chân dung, biển & năng động'
+            : 'Ao dai, cafe, portrait, beach & dynamic',
         icon: 'sparkles',
         poses: catalog.filter((p) => p.category === 'female'),
       },
       {
         id: 'male',
-        label: 'Gói dáng Nam',
-        subtitle: 'Đường phố, café & du lịch',
+        label: language === 'vi' ? 'Gói dáng Nam' : 'Male Pack',
+        subtitle:
+          language === 'vi'
+            ? 'Đường phố, café & du lịch'
+            : 'Street, cafe & travel',
         icon: 'person',
         poses: catalog.filter((p) => p.category === 'male'),
       },
       {
         id: 'couple',
-        label: 'Gói Cặp đôi',
-        subtitle: 'Hoàng hôn, dạo phố & ôm sau',
+        label: language === 'vi' ? 'Gói Cặp đôi' : 'Couple Pack',
+        subtitle:
+          language === 'vi'
+            ? 'Hoàng hôn, dạo phố & ôm sau'
+            : 'Sunset, walk & back hug',
         icon: 'heart',
         poses: catalog.filter((p) => p.category === 'couple'),
       },
       {
         id: 'group',
-        label: 'Gói Nhóm & Gia đình',
-        subtitle: 'Nhóm bạn & picnic gia đình',
+        label: language === 'vi' ? 'Gói Nhóm & Gia đình' : 'Group & Family Pack',
+        subtitle:
+          language === 'vi'
+            ? 'Nhóm bạn & picnic gia đình'
+            : 'Friends & family picnic',
         icon: 'people',
         poses: catalog.filter((p) => p.category === 'group'),
       },
     ];
     return groups.filter((g) => g.poses.length > 0);
-  }, [catalog]);
+  }, [catalog, language]);
 
   const totalBytes = Object.values(downloadedPoses).reduce(
     (sum, item) => sum + (item.sizeBytes || 0),
@@ -97,12 +111,12 @@ export default function OfflineManagerScreen() {
 
   const handleRemovePack = (pack: PackGroup) => {
     Alert.alert(
-      `Gỡ offline "${pack.label}"?`,
-      'Ảnh mẫu sẽ được xóa khỏi bộ nhớ máy. Bạn vẫn có thể xem online hoặc tải lại bất cứ lúc nào.',
+      language === 'vi' ? `Gỡ offline "${pack.label}"?` : `Remove "${pack.label}" offline?`,
+      t.offline.clearConfirmDesc,
       [
-        { text: 'Hủy', style: 'cancel' },
+        { text: t.offline.cancel, style: 'cancel' },
         {
-          text: 'Gỡ gói',
+          text: t.offline.removePack,
           style: 'destructive',
           onPress: async () => {
             for (const p of pack.poses) {
@@ -118,12 +132,12 @@ export default function OfflineManagerScreen() {
   const handleClearAll = () => {
     if (totalDownloadedCount === 0) return;
     Alert.alert(
-      'Xóa toàn bộ dữ liệu offline?',
-      `Giải phóng khoảng ${formatBytes(totalBytes)} bộ nhớ trên điện thoại.`,
+      t.offline.clearConfirmTitle,
+      `${formatBytes(totalBytes)} · ${t.offline.clearConfirmDesc}`,
       [
-        { text: 'Hủy', style: 'cancel' },
+        { text: t.offline.cancel, style: 'cancel' },
         {
-          text: 'Xóa tất cả',
+          text: t.offline.confirm,
           style: 'destructive',
           onPress: async () => {
             await clearAllOfflinePoses();
@@ -139,9 +153,9 @@ export default function OfflineManagerScreen() {
       {/* Header */}
       <View style={styles.header}>
         <View>
-          <Text style={styles.title}>Kho Cloud & Offline</Text>
+          <Text style={styles.title}>{t.offline.title}</Text>
           <Text style={styles.subtitle}>
-            Chỉ tải gói bạn cần để giữ app luôn nhẹ
+            {t.offline.connectedDesc(catalog.length)}
           </Text>
         </View>
         <Pressable onPress={() => router.back()} style={styles.closeBtn}>
@@ -160,17 +174,16 @@ export default function OfflineManagerScreen() {
               ]}
             />
             <Text style={styles.statusTitle}>
-              {cloudReady ? 'Đã kết nối Cloudflare R2 CDN' : 'Chế độ dữ liệu mẫu (Local)'}
+              {cloudReady ? t.offline.connectedTitle : t.offline.localTitle}
             </Text>
           </View>
           <Text style={styles.statusDesc}>
-            {cloudReady
-              ? CLOUD_CONFIG.cdnBaseUrl
-              : 'Đặt EXPO_PUBLIC_POSE_CDN_URL (URL công khai của bucket Cloudflare R2) để tải danh mục từ Cloud và giữ APK/IPA siêu nhẹ.'}
+            {cloudReady ? CLOUD_CONFIG.cdnBaseUrl : t.offline.localDesc}
           </Text>
           {lastSyncedAt && (
             <Text style={styles.syncMeta}>
-              Đồng bộ lần cuối: {new Date(lastSyncedAt).toLocaleString('vi-VN')}
+              {language === 'vi' ? 'Đồng bộ lần cuối' : 'Last synced'}:{' '}
+              {new Date(lastSyncedAt).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')}
             </Text>
           )}
         </View>
@@ -178,10 +191,12 @@ export default function OfflineManagerScreen() {
         {/* Storage Summary */}
         <View style={styles.storageCard}>
           <View>
-            <Text style={styles.storageLabel}>Dung lượng đã tải offline</Text>
+            <Text style={styles.storageLabel}>{t.offline.storageUsed}</Text>
             <Text style={styles.storageValue}>
               {formatBytes(totalBytes)}
-              <Text style={styles.storageCount}> · {totalDownloadedCount} dáng</Text>
+              <Text style={styles.storageCount}>
+                {' '}· {totalDownloadedCount} {t.offline.posesUnit}
+              </Text>
             </Text>
           </View>
           <Pressable
@@ -193,12 +208,12 @@ export default function OfflineManagerScreen() {
             ]}
           >
             <Ionicons name="trash-outline" size={15} color={colors.text} />
-            <Text style={styles.clearBtnText}>Xóa tất cả</Text>
+            <Text style={styles.clearBtnText}>{t.offline.confirm}</Text>
           </Pressable>
         </View>
 
         {/* Packs List */}
-        <Text style={styles.sectionTitle}>Tải theo gói chủ đề</Text>
+        <Text style={styles.sectionTitle}>{t.offline.packsTitle}</Text>
 
         {packs.map((pack) => {
           const downloadedInPack = pack.poses.filter((p) => Boolean(downloadedPoses[p.id])).length;
@@ -221,7 +236,7 @@ export default function OfflineManagerScreen() {
                   {pack.subtitle}
                 </Text>
                 <Text style={styles.packMeta}>
-                  {downloadedInPack}/{pack.poses.length} dáng · ~{formatBytes(estBytes)}
+                  {downloadedInPack}/{pack.poses.length} {t.offline.posesUnit} · ~{formatBytes(estBytes)}
                 </Text>
               </View>
 
@@ -236,7 +251,7 @@ export default function OfflineManagerScreen() {
                   style={styles.packBtnDone}
                 >
                   <Ionicons name="checkmark-circle" size={16} color={colors.success} />
-                  <Text style={styles.packBtnDoneText}>Gỡ</Text>
+                  <Text style={styles.packBtnDoneText}>{t.offline.removePack}</Text>
                 </Pressable>
               ) : (
                 <Pressable
@@ -244,7 +259,7 @@ export default function OfflineManagerScreen() {
                   style={styles.packBtn}
                 >
                   <Ionicons name="cloud-download-outline" size={16} color={colors.bg} />
-                  <Text style={styles.packBtnText}>Tải</Text>
+                  <Text style={styles.packBtnText}>{t.offline.downloadPack}</Text>
                 </Pressable>
               )}
             </View>

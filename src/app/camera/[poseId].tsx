@@ -28,6 +28,7 @@ import { resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useCameraStore } from '@/store/useCameraStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useOfflineStore } from '@/store/useOfflineStore';
+import { useTranslation } from '@/i18n/useTranslation';
 import { colors, OVERLAY_COLORS, radius, spacing } from '@/theme/tokens';
 import type { AspectRatioKey } from '@/types/pose';
 import { getAspectRatioValue } from '@/utils/poseHelpers';
@@ -39,6 +40,7 @@ const ZOOM_PRESETS = [
 ];
 
 export default function PoseCameraScreen() {
+  const { t } = useTranslation();
   const { poseId } = useLocalSearchParams<{ poseId: string }>();
   const { width: screenW, height: screenH } = useWindowDimensions();
   const { hasPermission, requestPermission } = useCameraPermission();
@@ -147,7 +149,7 @@ export default function PoseCameraScreen() {
     try {
       const photo = await cameraRef.current?.takePhoto();
       if (!photo?.uri) {
-        Alert.alert('Không thể chụp ảnh', 'Vui lòng thử lại sau giây lát.');
+        Alert.alert(t.camera.captureErrorTitle, t.camera.captureErrorDesc);
         return;
       }
 
@@ -170,8 +172,8 @@ export default function PoseCameraScreen() {
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err);
       Alert.alert(
-        'Lỗi chụp ảnh',
-        `Không thể xử lý ảnh vừa chụp. Vui lòng thử lại.\n\n(${detail})`
+        t.camera.processErrorTitle,
+        `${t.camera.processErrorDesc}\n\n(${detail})`
       );
     } finally {
       setCapturing(false);
@@ -228,9 +230,9 @@ export default function PoseCameraScreen() {
           <View style={styles.permissionIcon}>
             <Ionicons name="camera" size={32} color={colors.accentSoft} />
           </View>
-          <Text style={styles.permissionTitle}>Cần quyền truy cập Camera</Text>
+          <Text style={styles.permissionTitle}>{t.camera.permissionTitle}</Text>
           <Text style={styles.permissionBody}>
-            PoseMate cần mở camera để hiển thị khung gợi ý tạo dáng trực tiếp. Ảnh của bạn được xử lý hoàn toàn trên thiết bị.
+            {t.camera.permissionDesc}
           </Text>
           <Pressable
             onPress={() => {
@@ -238,10 +240,10 @@ export default function PoseCameraScreen() {
             }}
             style={styles.permissionBtn}
           >
-            <Text style={styles.permissionBtnText}>Cho phép Camera</Text>
+            <Text style={styles.permissionBtnText}>{t.camera.grantPermission}</Text>
           </Pressable>
           <Pressable onPress={() => router.back()} style={styles.backTextBtn}>
-            <Text style={styles.backText}>Quay lại danh mục</Text>
+            <Text style={styles.backText}>{t.camera.goBack}</Text>
           </Pressable>
         </View>
       </SafeAreaView>
@@ -410,7 +412,7 @@ export default function PoseCameraScreen() {
           {overlayLocked && showOutline && (
             <View style={styles.lockPill} pointerEvents="none">
               <Ionicons name="lock-closed" size={11} color={colors.accentSoft} />
-              <Text style={styles.lockText}>Đã khóa khung</Text>
+              <Text style={styles.lockText}>{t.camera.locked}</Text>
             </View>
           )}
 
@@ -511,7 +513,7 @@ export default function PoseCameraScreen() {
               color={overlayFlipped ? colors.accentSoft : colors.textSecondary}
             />
             <Text style={[styles.stripLabel, overlayFlipped && styles.stripLabelActive]}>
-              Lật
+              {t.camera.flip}
             </Text>
           </Pressable>
 
@@ -528,13 +530,13 @@ export default function PoseCameraScreen() {
               color={overlayLocked ? colors.accentSoft : colors.textSecondary}
             />
             <Text style={[styles.stripLabel, overlayLocked && styles.stripLabelActive]}>
-              Khóa
+              {t.camera.lock}
             </Text>
           </Pressable>
 
           <Pressable onPress={handleResetOverlay} style={styles.stripBtn}>
             <Ionicons name="refresh" size={16} color={colors.textSecondary} />
-            <Text style={styles.stripLabel}>Đặt lại</Text>
+            <Text style={styles.stripLabel}>{t.camera.reset}</Text>
           </Pressable>
 
           <Pressable
@@ -547,7 +549,7 @@ export default function PoseCameraScreen() {
               color={showControls ? colors.accentSoft : colors.textSecondary}
             />
             <Text style={[styles.stripLabel, showControls && styles.stripLabelActive]}>
-              Độ mờ
+              {t.camera.opacity}
             </Text>
           </Pressable>
         </View>

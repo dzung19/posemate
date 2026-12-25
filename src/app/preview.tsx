@@ -15,6 +15,7 @@ import * as Sharing from 'expo-sharing';
 import { Ionicons } from '@expo/vector-icons';
 import { SEED_POSES } from '@/data/seedPoses';
 import { savePhotoToLibrary } from '@/features/camera/photoSaver';
+import { useTranslation } from '@/i18n/useTranslation';
 import { getPoseImageSource } from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
@@ -24,6 +25,7 @@ import type { AspectRatioKey } from '@/types/pose';
 import { getAspectRatioValue } from '@/utils/poseHelpers';
 
 export default function PreviewScreen() {
+  const { t, language } = useTranslation();
   const params = useLocalSearchParams<{
     uri: string;
     poseId: string;
@@ -71,16 +73,13 @@ export default function PreviewScreen() {
     try {
       const result = await savePhotoToLibrary(uri);
       if (result.permissionDenied) {
-        Alert.alert(
-          'Cần quyền Thư viện ảnh',
-          'Hãy cho phép PoseMate lưu ảnh trong Cài đặt để giữ lại tấm hình vừa chụp.'
-        );
+        Alert.alert(t.preview.saveErrorTitle, t.preview.saveErrorDesc);
       } else if (result.saved) {
         markPhotoSaved(localPhotoId);
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       }
     } catch {
-      Alert.alert('Không thể lưu ảnh', 'Vui lòng kiểm tra quyền truy cập thư viện ảnh.');
+      Alert.alert(t.preview.saveErrorTitle, t.preview.saveErrorDesc);
     } finally {
       setSaving(false);
     }
@@ -90,11 +89,15 @@ export default function PreviewScreen() {
     if (!uri) return;
     const available = await Sharing.isAvailableAsync();
     if (!available) {
-      Alert.alert('Thiết bị không hỗ trợ chia sẻ trực tiếp.');
+      Alert.alert(
+        language === 'vi'
+          ? 'Thiết bị không hỗ trợ chia sẻ trực tiếp.'
+          : 'Direct sharing is not supported on this device.'
+      );
       return;
     }
     await Sharing.shareAsync(uri, {
-      dialogTitle: `Chia sẻ ảnh (${pose.title})`,
+      dialogTitle: `${t.preview.share} (${pose.title})`,
     });
   };
 
@@ -112,7 +115,9 @@ export default function PreviewScreen() {
           <Text numberOfLines={1} style={styles.headerTitle}>
             {pose.title}
           </Text>
-          <Text style={styles.headerSub}>Tỉ lệ {ratio} · Ảnh sạch không dính khung</Text>
+          <Text style={styles.headerSub}>
+            {ratio} · {t.preview.title}
+          </Text>
         </View>
 
         <Pressable
@@ -135,7 +140,7 @@ export default function PreviewScreen() {
         {compareMode ? (
           <View style={styles.compareRow}>
             <View style={styles.comparePane}>
-              <Text style={styles.paneLabel}>Ảnh mẫu</Text>
+              <Text style={styles.paneLabel}>{t.preview.referenceLabel}</Text>
               <Image
                 source={referenceSource}
                 style={styles.compareImg}
@@ -143,7 +148,7 @@ export default function PreviewScreen() {
               />
             </View>
             <View style={styles.comparePane}>
-              <Text style={styles.paneLabelAccent}>Ảnh của bạn</Text>
+              <Text style={styles.paneLabelAccent}>{t.preview.yourShotLabel}</Text>
               <Image
                 source={{ uri }}
                 style={styles.compareImg}
@@ -171,18 +176,18 @@ export default function PreviewScreen() {
               color={colors.text}
             />
             <Text style={styles.secondaryText}>
-              {compareMode ? 'Xem full' : 'So sánh mẫu'}
+              {compareMode ? t.preview.comparing : t.preview.compare}
             </Text>
           </Pressable>
 
           <Pressable onPress={handleShare} style={styles.secondaryBtn}>
             <Ionicons name="share-outline" size={18} color={colors.text} />
-            <Text style={styles.secondaryText}>Chia sẻ</Text>
+            <Text style={styles.secondaryText}>{t.preview.share}</Text>
           </Pressable>
 
           <Pressable onPress={() => router.back()} style={styles.secondaryBtn}>
             <Ionicons name="camera-outline" size={18} color={colors.text} />
-            <Text style={styles.secondaryText}>Chụp lại</Text>
+            <Text style={styles.secondaryText}>{t.preview.retake}</Text>
           </Pressable>
         </View>
 
@@ -201,7 +206,7 @@ export default function PreviewScreen() {
                 color={colors.bg}
               />
               <Text style={styles.saveText}>
-                {isSaved ? 'Đã lưu vào album PoseMate' : 'Lưu vào Thư viện ảnh'}
+                {isSaved ? t.preview.saved : t.preview.save}
               </Text>
             </>
           )}
