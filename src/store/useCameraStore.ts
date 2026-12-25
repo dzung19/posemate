@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { FlashMode } from 'expo-camera';
+import type { FlashMode } from 'react-native-vision-camera';
 import type { OverlayColorId } from '@/theme/tokens';
 import type { AspectRatioKey } from '@/types/pose';
 

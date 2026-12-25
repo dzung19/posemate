@@ -46,10 +46,12 @@
       "expo-image",
       "expo-sharing",
       [
-        "expo-camera",
+        "expo-build-properties",
         {
-          "cameraPermission": "PoseMate cần quyền truy cập Camera để hiển thị khung gợi ý tạo dáng và chụp ảnh.",
-          "recordAudioAndroid": false
+          "android": {
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
         }
       ],
       [

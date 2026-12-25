@@ -5,9 +5,8 @@ import {
   useCameraDevice,
   usePhotoOutput,
   type CameraRef,
-  type FlashMode as VisionFlashMode,
+  type FlashMode,
 } from 'react-native-vision-camera';
-import type { FlashMode } from 'expo-camera';
 
 export interface CapturedPhotoResult {
   uri: string;
@@ -25,12 +24,6 @@ export interface CameraEngineProps {
   flashMode: FlashMode;
   zoom: number;
   active?: boolean;
-}
-
-function toVisionFlashMode(mode: FlashMode): VisionFlashMode {
-  if (mode === 'on') return 'on';
-  if (mode === 'auto') return 'auto';
-  return 'off';
 }
 
 /**
@@ -67,7 +60,7 @@ export const CameraEngine = forwardRef<CameraEngineHandle, CameraEngineProps>(
       takePhoto: async () => {
         const photoFile = await photoOutput.capturePhotoToFile(
           {
-            flashMode: device?.hasFlash ? toVisionFlashMode(flashMode) : 'off',
+            flashMode: device?.hasFlash ? flashMode : 'off',
             enableShutterSound: false,
           },
           {}
