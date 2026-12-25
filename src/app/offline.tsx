@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { CLOUD_CONFIG, isCloudConfigured } from '@/config/cloud';
+import { CLOUD_CONFIG } from '@/config/cloud';
 import { useTranslation } from '@/i18n/useTranslation';
 import {
   clearAllOfflinePoses,
@@ -37,12 +37,11 @@ interface PackGroup {
 export default function OfflineManagerScreen() {
   const { t, language } = useTranslation();
   const { colors } = useTheme();
-  const { remotePoses, downloadedPoses, lastSyncedAt } = useOfflineStore();
+  const { remotePoses, downloadedPoses } = useOfflineStore();
   const [activePackId, setActivePackId] = useState<string | null>(null);
   const [progressText, setProgressText] = useState<string>('');
 
   const catalog = useMemo(() => resolveActiveCatalog(remotePoses), [remotePoses]);
-  const cloudReady = isCloudConfigured();
 
   const packs = useMemo<PackGroup[]>(() => {
     const groups: PackGroup[] = [
@@ -178,35 +177,6 @@ export default function OfflineManagerScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        {/* Connection Status Card */}
-        <View
-          style={[
-            styles.statusCard,
-            { backgroundColor: colors.surface, borderColor: colors.border },
-          ]}
-        >
-          <View style={styles.statusRow}>
-            <View
-              style={[
-                styles.statusDot,
-                { backgroundColor: cloudReady ? colors.success : colors.warning },
-              ]}
-            />
-            <Text style={[styles.statusTitle, { color: colors.text }]}>
-              {cloudReady ? t.offline.connectedTitle : t.offline.localTitle}
-            </Text>
-          </View>
-          <Text style={[styles.statusDesc, { color: colors.textSecondary }]} numberOfLines={1}>
-            {cloudReady ? CLOUD_CONFIG.cdnBaseUrl : t.offline.localDesc}
-          </Text>
-          {lastSyncedAt && (
-            <Text style={[styles.syncMeta, { color: colors.textMuted }]}>
-              {language === 'vi' ? 'Đồng bộ lần cuối' : 'Last synced'}:{' '}
-              {new Date(lastSyncedAt).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')}
-            </Text>
-          )}
-        </View>
-
         {/* Storage Summary */}
         <View
           style={[
@@ -368,33 +338,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.xxl,
     gap: spacing.md,
-  },
-  statusCard: {
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-    borderWidth: 1,
-    gap: 6,
-  },
-  statusRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  statusDot: {
-    width: 8,
-    height: 8,
-    borderRadius: radius.pill,
-  },
-  statusTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  statusDesc: {
-    fontSize: 12,
-    lineHeight: 18,
-  },
-  syncMeta: {
-    fontSize: 11,
   },
   storageCard: {
     borderRadius: radius.lg,

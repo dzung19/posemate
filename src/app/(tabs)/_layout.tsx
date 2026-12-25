@@ -1,5 +1,6 @@
 import React from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Tabs } from 'expo-router';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -8,6 +9,8 @@ import { useTheme } from '@/theme/useTheme';
 export default function TabsLayout() {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const bottomPadding = Math.max(insets.bottom, 12);
 
   return (
     <Tabs
@@ -18,6 +21,8 @@ export default function TabsLayout() {
           {
             backgroundColor: colors.tabBar,
             borderTopColor: colors.border,
+            height: 58 + bottomPadding,
+            paddingBottom: bottomPadding,
           },
         ],
         tabBarActiveTintColor: colors.text,
@@ -80,9 +85,7 @@ export default function TabsLayout() {
 const styles = StyleSheet.create({
   tabBar: {
     borderTopWidth: StyleSheet.hairlineWidth,
-    height: Platform.OS === 'ios' ? 84 : 66,
     paddingTop: 8,
-    paddingBottom: Platform.OS === 'ios' ? 24 : 8,
   },
   tabLabel: {
     fontSize: 11,
