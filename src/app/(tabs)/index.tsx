@@ -27,7 +27,7 @@ import type { PoseItem } from '@/types/pose';
 import { filterPoses } from '@/utils/poseHelpers';
 
 export default function ExploreScreen() {
-  const { t, language, toggleLanguage } = useTranslation();
+  const { t, language } = useTranslation();
   const {
     selectedCategory,
     selectedSubCategory,
@@ -125,21 +125,6 @@ export default function ExploreScreen() {
         <View>
           <View style={styles.brandRow}>
             <Text style={styles.brand}>PoseMate</Text>
-            <View style={styles.betaBadge}>
-              <Text style={styles.betaText}>
-                {isCloudConfigured() ? 'CLOUD' : 'LOCAL'}
-              </Text>
-            </View>
-            <Pressable
-              onPress={() => {
-                Haptics.selectionAsync().catch(() => {});
-                toggleLanguage();
-              }}
-              hitSlop={6}
-              style={styles.betaBadge}
-            >
-              <Text style={styles.betaText}>{language.toUpperCase()}</Text>
-            </Pressable>
           </View>
           <Text style={styles.subtitle}>
             {isSyncingCatalog

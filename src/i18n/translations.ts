@@ -1,5 +1,6 @@
-import type { AppLanguage } from '@/store/useLanguageStore';
 import type { PoseCategoryId, SubCategoryId } from '@/types/pose';
+
+export type AppLanguage = 'vi' | 'en';
 
 export interface Translations {
   tabs: {
