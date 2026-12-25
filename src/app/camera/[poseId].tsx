@@ -108,12 +108,19 @@ export default function PoseCameraScreen() {
   const activeOutlineSource = getPoseOutlineSource(activePose, activeDownloaded);
   const isDownloadingActive = downloadStatus[activePose.id] === 'downloading';
 
-  // Related poses for fast carousel switching (same category first, then others)
+  // Anchor carousel order to the pose opened via route param so switching poses
+  // across categories never re-sorts thumbnails or jumps them to the start.
+  const anchorCategory = useMemo(() => {
+    const initial = catalog.find((p) => p.id === poseId) ?? catalog[0] ?? SEED_POSES[0];
+    return initial.category;
+  }, [catalog, poseId]);
+
+  // Related poses for fast carousel switching (initial category first, then others)
   const switcherPoses = useMemo(() => {
-    const sameCat = catalog.filter((p) => p.category === activePose.category);
-    const others = catalog.filter((p) => p.category !== activePose.category);
+    const sameCat = catalog.filter((p) => p.category === anchorCategory);
+    const others = catalog.filter((p) => p.category !== anchorCategory);
     return [...sameCat, ...others];
-  }, [catalog, activePose.category]);
+  }, [catalog, anchorCategory]);
 
   useEffect(() => {
     if (activePose?.id) {
