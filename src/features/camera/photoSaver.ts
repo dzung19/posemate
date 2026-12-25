@@ -12,29 +12,40 @@ const ALBUM_NAME = 'PoseMate';
  */
 export async function cropPhotoToRatio(
   uri: string,
-  width: number,
-  height: number,
+  _width: number,
+  _height: number,
   targetRatio: AspectRatioKey
 ): Promise<string> {
-  if (!width || !height) return uri;
+  try {
+    // Render once to obtain post-EXIF orientation dimensions (Android CameraX
+    // often stores sensor-landscape dimensions with EXIF rotation tags).
+    const base = await ImageManipulator.manipulate(uri).renderAsync();
+    const actualW = base.width;
+    const actualH = base.height;
+    if (!actualW || !actualH) return uri;
 
-  const crop = computeCenterCrop(width, height, targetRatio);
-  const needsCrop =
-    crop.originX > 0 ||
-    crop.originY > 0 ||
-    crop.width !== width ||
-    crop.height !== height;
+    const crop = computeCenterCrop(actualW, actualH, targetRatio);
+    const originX = Math.max(0, Math.min(Math.floor(crop.originX), actualW - 1));
+    const originY = Math.max(0, Math.min(Math.floor(crop.originY), actualH - 1));
+    const width = Math.max(1, Math.min(Math.floor(crop.width), actualW - originX));
+    const height = Math.max(1, Math.min(Math.floor(crop.height), actualH - originY));
 
-  if (!needsCrop) return uri;
+    const needsCrop =
+      originX > 0 || originY > 0 || width !== actualW || height !== actualH;
+    if (!needsCrop) return uri;
 
-  const context = ImageManipulator.manipulate(uri);
-  context.crop(crop);
-  const rendered = await context.renderAsync();
-  const saved = await rendered.saveAsync({
-    compress: 0.92,
-    format: SaveFormat.JPEG,
-  });
-  return saved.uri;
+    const cropped = await ImageManipulator.manipulate(uri)
+      .crop({ originX, originY, width, height })
+      .renderAsync();
+    const saved = await cropped.saveAsync({
+      compress: 0.92,
+      format: SaveFormat.JPEG,
+    });
+    return saved.uri;
+  } catch (err) {
+    console.warn('cropPhotoToRatio failed, falling back to original photo:', err);
+    return uri;
+  }
 }
 
 /**

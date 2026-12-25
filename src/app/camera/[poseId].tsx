@@ -167,8 +167,12 @@ export default function PoseCameraScreen() {
           ratio: aspectRatio,
         },
       });
-    } catch {
-      Alert.alert('Lỗi chụp ảnh', 'Không thể xử lý ảnh vừa chụp. Vui lòng thử lại.');
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err);
+      Alert.alert(
+        'Lỗi chụp ảnh',
+        `Không thể xử lý ảnh vừa chụp. Vui lòng thử lại.\n\n(${detail})`
+      );
     } finally {
       setCapturing(false);
     }
