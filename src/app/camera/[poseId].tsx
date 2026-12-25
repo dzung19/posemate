@@ -24,7 +24,11 @@ import { OpacitySlider } from '@/features/camera/OpacitySlider';
 import { PoseOverlay } from '@/features/camera/PoseOverlay';
 import { ReferencePiP } from '@/features/camera/ReferencePiP';
 import { cropPhotoToRatio } from '@/features/camera/photoSaver';
-import { downloadPoseOffline, getPoseImageSource } from '@/services/offlineManager';
+import {
+  downloadPoseOffline,
+  getPoseImageSource,
+  getPoseOutlineSource,
+} from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useCameraStore } from '@/store/useCameraStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
@@ -101,6 +105,7 @@ export default function PoseCameraScreen() {
 
   const activeDownloaded = downloadedPoses[activePose.id];
   const activeReferenceSource = getPoseImageSource(activePose, activeDownloaded);
+  const activeOutlineSource = getPoseOutlineSource(activePose, activeDownloaded);
   const isDownloadingActive = downloadStatus[activePose.id] === 'downloading';
 
   // Related poses for fast carousel switching (same category first, then others)
@@ -400,6 +405,7 @@ export default function PoseCameraScreen() {
           <PoseOverlay
             presetId={activePose.outlinePreset}
             customPaths={activeDownloaded?.customOutlinePaths ?? activePose.customOutlinePaths}
+            outlineSource={activeOutlineSource}
             colorId={overlayColorId}
             opacity={overlayOpacity}
             flipped={overlayFlipped}

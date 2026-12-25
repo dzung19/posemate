@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC_POSES = ROOT / "assets" / "poses"
 OUT_DIR = ROOT / "dist-r2"
 OUT_REFS = OUT_DIR / "references"
+OUT_OUTLINES = OUT_DIR / "outlines"
 
 SEED_META = [
     ("p-female-cafe-1", "Nhìn xa bên ly cà phê", "Tự nhiên, ấm áp tại quán café nắng chiều", "female", ["cafe", "portrait"], True, "3:4", "female_cafe", "female_cafe", 1, "Dễ", "Đặt máy ngang tầm mắt mẫu, hơi chếch 15°", "1.2–1.5m", "1x hoặc 2x"),
@@ -65,8 +66,10 @@ SEED_META = [
 
 def main() -> None:
     OUT_REFS.mkdir(parents=True, exist_ok=True)
+    OUT_OUTLINES.mkdir(parents=True, exist_ok=True)
     poses_out = []
     exported_sizes: dict[str, int] = {}
+    outline_sizes: dict[str, int] = {}
 
     for row in SEED_META:
         (pid, title, sub, cat, subs, trending, ratio, stem, outline_preset, count, diff, angle, dist, lens) = row
@@ -81,34 +84,52 @@ def main() -> None:
             exported_sizes[stem] = out_webp.stat().st_size
             print(f"✓ {stem}.webp ({exported_sizes[stem] / 1024:.1f} KB)")
 
-        poses_out.append(
-            {
-                "id": pid,
-                "title": title,
-                "subtitle": sub,
-                "category": cat,
-                "subCategories": subs,
-                "isTrending": trending,
-                "aspectRatio": ratio,
-                "referenceUrl": f"references/{stem}.webp",
-                "outlinePreset": outline_preset,
-                "sizeBytes": exported_sizes[stem],
-                "packId": cat,
-                "peopleCount": count,
-                "difficulty": diff,
-                "cameraTips": {"angle": angle, "distance": dist, "lens": lens},
-            }
-        )
+        outline_webp = OUT_OUTLINES / f"{outline_preset}.webp"
+        outline_url = None
+        total_size = exported_sizes[stem]
+        if outline_webp.exists():
+            outline_url = f"outlines/{outline_preset}.webp"
+            if outline_preset not in outline_sizes:
+                outline_sizes[outline_preset] = outline_webp.stat().st_size
+                print(f"✓ outlines/{outline_preset}.webp ({outline_sizes[outline_preset] / 1024:.1f} KB)")
+            total_size += outline_sizes[outline_preset]
+
+        item = {
+            "id": pid,
+            "title": title,
+            "subtitle": sub,
+            "category": cat,
+            "subCategories": subs,
+            "isTrending": trending,
+            "aspectRatio": ratio,
+            "referenceUrl": f"references/{stem}.webp",
+            "outlinePreset": outline_preset,
+            "sizeBytes": total_size,
+            "packId": cat,
+            "peopleCount": count,
+            "difficulty": diff,
+            "cameraTips": {"angle": angle, "distance": dist, "lens": lens},
+        }
+        if outline_url:
+            item["outlineUrl"] = outline_url
+
+        poses_out.append(item)
 
     manifest = {
-        "version": 6,
+        "version": 7 if outline_sizes else 6,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "poses": poses_out,
     }
     manifest_path = OUT_DIR / "catalog.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     total_kb = sum(exported_sizes.values()) / 1024
-    print(f"\nExported {len(poses_out)} poses ({len(exported_sizes)} unique WebP, {total_kb:.1f} KB) -> {OUT_DIR}")
+    outline_kb = sum(outline_sizes.values()) / 1024
+    print(
+        f"\nExported {len(poses_out)} poses "
+        f"({len(exported_sizes)} unique refs {total_kb:.1f} KB, "
+        f"{len(outline_sizes)} line-art outlines {outline_kb:.1f} KB, "
+        f"v{manifest['version']}) -> {OUT_DIR}"
+    )
 
 
 if __name__ == "__main__":

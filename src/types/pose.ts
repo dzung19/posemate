@@ -122,6 +122,7 @@ export interface RemoteCatalogManifest {
 export interface OfflinePoseEntry {
   poseId: string;
   localImageUri: string;
+  localOutlineUri?: string;
   customOutlinePaths?: string[];
   sizeBytes: number;
   downloadedAt: number;

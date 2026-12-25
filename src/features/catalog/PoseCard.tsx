@@ -11,6 +11,7 @@ import type { PoseItem } from '@/types/pose';
 interface PoseCardProps {
   pose: PoseItem;
   imageSource?: ImageSource;
+  outlineSource?: ImageSource;
   isFavorite: boolean;
   isDownloaded?: boolean;
   isDownloading?: boolean;
@@ -24,6 +25,7 @@ export const PoseCard: React.FC<PoseCardProps> = React.memo(
   ({
     pose,
     imageSource,
+    outlineSource,
     isFavorite,
     onPress,
     onToggleFavorite,
@@ -51,13 +53,23 @@ export const PoseCard: React.FC<PoseCardProps> = React.memo(
 
           {showOutlinePreview && (
             <View style={styles.outlinePreviewTint} pointerEvents="none">
-              <PoseOutlineSvg
-                presetId={pose.outlinePreset}
-                customPaths={pose.customOutlinePaths}
-                colorId="white"
-                strokeScale={1.1}
-                showGuides={false}
-              />
+              {outlineSource ? (
+                <Image
+                  source={outlineSource}
+                  style={styles.image}
+                  tintColor="rgba(255,255,255,0.96)"
+                  contentFit="contain"
+                  cachePolicy="memory-disk"
+                />
+              ) : (
+                <PoseOutlineSvg
+                  presetId={pose.outlinePreset}
+                  customPaths={pose.customOutlinePaths}
+                  colorId="white"
+                  strokeScale={1.1}
+                  showGuides={false}
+                />
+              )}
             </View>
           )}
 

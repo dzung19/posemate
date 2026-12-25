@@ -17,7 +17,7 @@ import { CategoryTabs } from '@/features/catalog/CategoryTabs';
 import { PoseCard } from '@/features/catalog/PoseCard';
 import { SubCategoryChips } from '@/features/catalog/SubCategoryChips';
 import { useTranslation } from '@/i18n/useTranslation';
-import { getPoseImageSource } from '@/services/offlineManager';
+import { getPoseImageSource, getPoseOutlineSource } from '@/services/offlineManager';
 import { fetchRemoteCatalog, resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useCatalogStore } from '@/store/useCatalogStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
@@ -92,6 +92,7 @@ export default function ExploreScreen() {
         <PoseCard
           pose={item}
           imageSource={getPoseImageSource(item, downloaded)}
+          outlineSource={getPoseOutlineSource(item, downloaded)}
           isFavorite={favoriteIds.includes(item.id)}
           onPress={handleOpenPose}
           onToggleFavorite={toggleFavorite}

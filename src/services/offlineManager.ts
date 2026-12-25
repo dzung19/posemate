@@ -43,7 +43,25 @@ export function getPoseImageSource(
 }
 
 /**
- * Downloads a single pose's reference image (and optional remote outline JSON)
+ * Resolves the best transparent Alpha WebP/PNG line-art outline ImageSource:
+ * 1. Local file downloaded into `Paths.document/posemate-offline/`
+ * 2. Remote CDN URL (excluding legacy `.json` vector path manifests)
+ */
+export function getPoseOutlineSource(
+  pose: PoseItem,
+  downloadedEntry?: OfflinePoseEntry
+): ImageSource | undefined {
+  if (downloadedEntry?.localOutlineUri) {
+    return { uri: downloadedEntry.localOutlineUri };
+  }
+  if (pose.outlineUrl && !pose.outlineUrl.toLowerCase().endsWith('.json')) {
+    return { uri: pose.outlineUrl };
+  }
+  return undefined;
+}
+
+/**
+ * Downloads a single pose's reference image (and optional remote outline asset)
  * into persistent app document storage so it works 100% offline.
  */
 export async function downloadPoseOffline(pose: PoseItem): Promise<OfflinePoseEntry | null> {
@@ -81,27 +99,44 @@ export async function downloadPoseOffline(pose: PoseItem): Promise<OfflinePoseEn
     });
 
     let customOutlinePaths = pose.customOutlinePaths;
+    let localOutlineUri: string | undefined;
     let totalBytes = downloaded.size ?? pose.sizeBytes ?? CLOUD_CONFIG.defaultPoseBytes;
 
-    // Optionally download remote SVG contour path JSON
-    if (pose.outlineUrl && pose.outlineUrl.toLowerCase().endsWith('.json')) {
-      try {
-        const res = await fetch(pose.outlineUrl);
-        if (res.ok) {
-          const json = (await res.json()) as { paths?: string[] };
-          if (Array.isArray(json.paths)) {
-            customOutlinePaths = json.paths;
-            totalBytes += JSON.stringify(json.paths).length;
+    // Optionally download remote SVG contour path JSON or Alpha WebP/PNG line-art outline
+    if (pose.outlineUrl) {
+      const lowerOutline = pose.outlineUrl.toLowerCase();
+      if (lowerOutline.endsWith('.json')) {
+        try {
+          const res = await fetch(pose.outlineUrl);
+          if (res.ok) {
+            const json = (await res.json()) as { paths?: string[] };
+            if (Array.isArray(json.paths)) {
+              customOutlinePaths = json.paths;
+              totalBytes += JSON.stringify(json.paths).length;
+            }
           }
+        } catch {
+          // Outline fallback remains usable via outlinePreset
         }
-      } catch {
-        // Outline fallback remains usable via outlinePreset
+      } else {
+        try {
+          const outlineExt = lowerOutline.includes('.png') ? 'png' : 'webp';
+          const outlineDest = new File(dir, safeFileName(`outline_${pose.id}`, outlineExt));
+          const outlineFile = await File.downloadFileAsync(pose.outlineUrl, outlineDest, {
+            idempotent: true,
+          });
+          localOutlineUri = outlineFile.uri;
+          totalBytes += outlineFile.size ?? 0;
+        } catch {
+          // Outline fallback remains usable via remote CDN or outlinePreset
+        }
       }
     }
 
     const entry: OfflinePoseEntry = {
       poseId: pose.id,
       localImageUri: downloaded.uri,
+      localOutlineUri,
       customOutlinePaths,
       sizeBytes: totalBytes,
       downloadedAt: Date.now(),
@@ -133,14 +168,15 @@ export async function downloadPosePack(
 }
 
 /**
- * Deletes a single pose's downloaded file from disk and removes its metadata.
+ * Deletes a single pose's downloaded files from disk and removes its metadata.
  */
 export async function removePoseOffline(poseId: string): Promise<void> {
   const store = useOfflineStore.getState();
   const entry = store.downloadedPoses[poseId];
-  if (entry?.localImageUri) {
+  for (const uri of [entry?.localImageUri, entry?.localOutlineUri]) {
+    if (!uri) continue;
     try {
-      const file = new File(entry.localImageUri);
+      const file = new File(uri);
       if (file.exists) {
         file.delete();
       }

@@ -6,7 +6,7 @@ import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import { PoseCard } from '@/features/catalog/PoseCard';
 import { useTranslation } from '@/i18n/useTranslation';
-import { getPoseImageSource } from '@/services/offlineManager';
+import { getPoseImageSource, getPoseOutlineSource } from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useOfflineStore } from '@/store/useOfflineStore';
@@ -80,6 +80,7 @@ export default function FavoritesScreen() {
             <PoseCard
               pose={item}
               imageSource={getPoseImageSource(item, downloadedPoses[item.id])}
+              outlineSource={getPoseOutlineSource(item, downloadedPoses[item.id])}
               isFavorite
               onPress={handleOpenPose}
               onToggleFavorite={toggleFavorite}

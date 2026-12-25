@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "updatedAt": "2026-12-25T10:52:13.865239+00:00",
+  "version": 7,
+  "updatedAt": "2026-12-25T15:26:28.087851+00:00",
   "poses": [
     {
       "id": "p-female-cafe-1",
@@ -15,7 +15,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/female_cafe.webp",
       "outlinePreset": "female_cafe",
-      "sizeBytes": 69498,
+      "sizeBytes": 146022,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -23,7 +23,8 @@
         "angle": "Đặt máy ngang tầm mắt mẫu, hơi chếch 15°",
         "distance": "1.2–1.5m",
         "lens": "1x hoặc 2x"
-      }
+      },
+      "outlineUrl": "outlines/female_cafe.webp"
     },
     {
       "id": "p-female-aodai-1",
@@ -499,7 +500,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/female_aodai_fan.webp",
       "outlinePreset": "female_aodai_fan",
-      "sizeBytes": 39030,
+      "sizeBytes": 102700,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -507,7 +508,8 @@
         "angle": "Ngang ngực mẫu, giữ quạt ngang xương quai xanh",
         "distance": "1.8–2.4m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/female_aodai_fan.webp"
     },
     {
       "id": "p-female-dynamic-3",
@@ -706,7 +708,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/tet_female_mai.webp",
       "outlinePreset": "tet_female_mai",
-      "sizeBytes": 66802,
+      "sizeBytes": 109046,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -714,7 +716,8 @@
         "angle": "Ngang ngực mẫu, đặt cành mai/đào chéo góc trên trái",
         "distance": "1.8–2.4m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/tet_female_mai.webp"
     },
     {
       "id": "p-tet-female-2",
@@ -729,7 +732,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/tet_female_red_envelope.webp",
       "outlinePreset": "tet_female_red_envelope",
-      "sizeBytes": 58150,
+      "sizeBytes": 131836,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -737,7 +740,8 @@
         "angle": "Ngang tầm mắt, giơ bao lì xì ngang cằm/má",
         "distance": "1.1–1.5m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/tet_female_red_envelope.webp"
     },
     {
       "id": "p-tet-female-3",
@@ -844,7 +848,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/tet_couple_greeting.webp",
       "outlinePreset": "tet_couple_greeting",
-      "sizeBytes": 70500,
+      "sizeBytes": 135126,
       "packId": "couple",
       "peopleCount": 2,
       "difficulty": "Dễ",
@@ -852,7 +856,8 @@
         "angle": "Chính diện ngang ngực hai người",
         "distance": "1.8–2.4m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/tet_couple_greeting.webp"
     },
     {
       "id": "p-tet-couple-2",
@@ -913,7 +918,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/tet_group_lixi.webp",
       "outlinePreset": "tet_group_lixi",
-      "sizeBytes": 93716,
+      "sizeBytes": 177182,
       "packId": "group",
       "peopleCount": 3,
       "difficulty": "Dễ",
@@ -921,7 +926,8 @@
         "angle": "Chính diện ngang ngực, cả nhóm cùng giơ bao lì xì về phía cam",
         "distance": "2.5–3.2m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/tet_group_lixi.webp"
     }
   ]
 }

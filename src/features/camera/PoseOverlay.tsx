@@ -12,13 +12,15 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
+import { Image, type ImageSource } from 'expo-image';
 import { PoseOutlineSvg } from '@/components/PoseOutlineSvg';
-import type { OverlayColorId } from '@/theme/tokens';
+import { OVERLAY_COLORS, type OverlayColorId } from '@/theme/tokens';
 import type { OutlinePresetId } from '@/types/pose';
 
 interface PoseOverlayProps {
   presetId: OutlinePresetId;
   customPaths?: string[];
+  outlineSource?: ImageSource;
   colorId: OverlayColorId;
   opacity: number;
   flipped: boolean;
@@ -34,10 +36,13 @@ interface PoseOverlayProps {
  * - 1-finger drag to reposition
  * - 2-finger pinch to scale
  * - Double-tap to smoothly re-center and reset scale
+ * Renders high-detail Alpha WebP line-art when `outlineSource` is available,
+ * falling back to clean vector SVG outlines otherwise.
  */
 export const PoseOverlay: React.FC<PoseOverlayProps> = ({
   presetId,
   customPaths,
+  outlineSource,
   colorId,
   opacity,
   flipped,
@@ -124,6 +129,9 @@ export const PoseOverlay: React.FC<PoseOverlayProps> = ({
 
   if (!visible) return null;
 
+  const palette =
+    OVERLAY_COLORS.find((c) => c.id === colorId) ?? OVERLAY_COLORS[0];
+
   return (
     <View
       style={StyleSheet.absoluteFill}
@@ -131,14 +139,38 @@ export const PoseOverlay: React.FC<PoseOverlayProps> = ({
     >
       <GestureDetector gesture={composed}>
         <Animated.View style={[styles.overlayCanvas, animatedStyle]}>
-          <PoseOutlineSvg
-            presetId={presetId}
-            customPaths={customPaths}
-            colorId={colorId}
-            flipped={flipped}
-            showGuides
-            strokeScale={1.05}
-          />
+          {outlineSource ? (
+            <View
+              style={[
+                styles.lineArtStack,
+                flipped && styles.flipped,
+              ]}
+            >
+              <Image
+                source={outlineSource}
+                style={[styles.lineArtLayer, styles.lineArtShadow]}
+                tintColor={palette.shadow}
+                contentFit="contain"
+                cachePolicy="memory-disk"
+              />
+              <Image
+                source={outlineSource}
+                style={styles.lineArtLayer}
+                tintColor={palette.stroke}
+                contentFit="contain"
+                cachePolicy="memory-disk"
+              />
+            </View>
+          ) : (
+            <PoseOutlineSvg
+              presetId={presetId}
+              customPaths={customPaths}
+              colorId={colorId}
+              flipped={flipped}
+              showGuides={false}
+              strokeScale={1.05}
+            />
+          )}
         </Animated.View>
       </GestureDetector>
     </View>
@@ -151,5 +183,26 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 4,
+  },
+  lineArtStack: {
+    width: '100%',
+    height: '100%',
+    position: 'relative',
+  },
+  lineArtLayer: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+  },
+  lineArtShadow: {
+    top: 1,
+    left: 1,
+    right: -1,
+    bottom: -1,
+  },
+  flipped: {
+    transform: [{ scaleX: -1 }],
   },
 });
