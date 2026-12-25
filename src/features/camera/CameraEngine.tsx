@@ -68,7 +68,7 @@ export const CameraEngine = forwardRef<CameraEngineHandle, CameraEngineProps>(
         const photoFile = await photoOutput.capturePhotoToFile(
           {
             flashMode: device?.hasFlash ? toVisionFlashMode(flashMode) : 'off',
-            enableShutterSound: true,
+            enableShutterSound: false,
           },
           {}
         );
