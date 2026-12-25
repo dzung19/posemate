@@ -34,16 +34,16 @@ SEED_META = [
     ("p-female-cafe-2", "Ngoái nhìn qua vai", "Góc nghiêng dịu dàng bên bàn cửa sổ", "female", ["cafe", "street"], False, "3:4", "female_over_shoulder", "female_over_shoulder", 1, "Vừa", "Chếch sau vai 45°, nhắc mẫu giữ vai thả lỏng", "1.8–2.2m", "2x"),
     ("p-female-beach-2", "Ngồi bậc thềm biển/phố", "Bắt trọn đường chéo chân giúp dáng cao ráo", "female", ["beach", "street"], False, "9:16", "female_sit_steps", "female_sit_steps", 1, "Dễ", "Hạ máy thấp gần bậc thềm dưới cùng", "2.4–3m", "1x"),
     ("p-female-portrait-2", "Ôm hoa trước ngực", "Nhẹ nhàng, ngọt ngào cho ảnh kỷ niệm", "female", ["portrait", "ao-dai"], False, "1:1", "female_flower_hold", "female_flower_hold", 1, "Dễ", "Chính diện ngang ngực, khung vuông hợp avatar", "1.2–1.5m", "2x"),
-    ("p-male-street-2", "Khoanh tay tự tin", "Dáng đứng thẳng góc phố năng động", "male", ["street", "dynamic"], False, "3:4", "male_street", "male_cross_arms", 1, "Dễ", "Đặt máy ngang ngực hướng nhẹ lên", "2–2.5m", "1x hoặc 2x"),
-    ("p-male-cafe-2", "Góc nghiêng trầm tư", "Nhìn sang phải tạo cảm giác candid", "male", ["cafe", "portrait"], False, "2:3", "male_cafe", "male_look_away", 1, "Dễ", "Ngang mắt, đặt mẫu lệch trái 1/3 để hướng nhìn mở rộng", "1.5–1.8m", "2x"),
-    ("p-couple-sunset-2", "Ôm nhẹ từ phía sau", "Ấm áp, gần gũi khi chụp ngoài trời", "couple", ["travel", "beach"], False, "3:4", "couple_sunset", "couple_back_hug", 2, "Dễ", "Ngang ngực hai người, hơi nghiêng góc 30°", "2–2.5m", "1x hoặc 2x"),
-    ("p-group-friends-2", "Đội hình chữ V nổi bật", "Sắp xếp cao thấp so le cho ảnh nhóm 3–5 người", "group", ["family", "street"], False, "3:4", "group_friends", "group_v_line", 3, "Dễ", "Ngang ngực, người thấp hơn hoặc nhân vật chính đứng giữa tiến lên nửa bước", "2.8–3.5m", "1x"),
+    ("p-male-street-2", "Khoanh tay tự tin", "Dáng đứng thẳng góc phố năng động", "male", ["street", "dynamic"], False, "3:4", "male_cross_arms", "male_cross_arms", 1, "Dễ", "Đặt máy ngang ngực hướng nhẹ lên", "2–2.5m", "1x hoặc 2x"),
+    ("p-male-cafe-2", "Góc nghiêng trầm tư", "Nhìn sang phải tạo cảm giác candid", "male", ["cafe", "portrait"], False, "2:3", "male_look_away", "male_look_away", 1, "Dễ", "Ngang mắt, đặt mẫu lệch trái 1/3 để hướng nhìn mở rộng", "1.5–1.8m", "2x"),
+    ("p-couple-sunset-2", "Ôm nhẹ từ phía sau", "Ấm áp, gần gũi khi chụp ngoài trời", "couple", ["travel", "beach"], False, "3:4", "couple_back_hug", "couple_back_hug", 2, "Dễ", "Ngang ngực hai người, hơi nghiêng góc 30°", "2–2.5m", "1x hoặc 2x"),
+    ("p-group-friends-2", "Đội hình chữ V nổi bật", "Sắp xếp cao thấp so le cho ảnh nhóm 3–5 người", "group", ["family", "street"], False, "3:4", "group_v_line", "group_v_line", 3, "Dễ", "Ngang ngực, người thấp hơn hoặc nhân vật chính đứng giữa tiến lên nửa bước", "2.8–3.5m", "1x"),
     # 10 brand-new poses added in v2
-    ("p-female-cafe-3", "Chống tay nghiêng bên cửa kính", "Tự nhiên, thư giãn dưới ánh sáng ban mai", "female", ["cafe", "portrait"], True, "3:4", "female_cafe", "female_coffee_table", 1, "Dễ", "Ngang tầm mắt mẫu, đặt cốc nước lệch góc dưới phải", "1.2–1.6m", "2x"),
-    ("p-female-aodai-3", "Áo dài cầm quạt giấy", "Dịu dàng, cổ điển cho bộ ảnh Tết & phố cổ", "female", ["ao-dai", "portrait"], True, "3:4", "female_aodai", "female_aodai_fan", 1, "Dễ", "Ngang ngực mẫu, giữ quạt ngang xương quai xanh", "1.8–2.4m", "2x"),
-    ("p-female-dynamic-3", "Nhảy tung nhẹ đầy năng lượng", "Bắt khoảnh khắc giữa không trung ngoài bãi biển/công viên", "female", ["dynamic", "beach"], True, "3:4", "female_dynamic", "female_jump_joy", 1, "Vừa", "Hạ máy sát gối hướng lên, giữ nút chụp liên thanh", "3–4m", "1x"),
-    ("p-female-portrait-3", "Chụp gương nửa người tinh tế", "Khung dọc 9:16 chuẩn story & outfit check", "female", ["portrait", "street"], False, "9:16", "female_portrait", "female_mirror_selfie", 1, "Dễ", "Giữ máy ngang ngực, hơi nghiêng vai 15°", "0.8–1.2m", "1x"),
-    ("p-male-street-3", "Đút túi quần bước sang ngang", "Khoảnh khắc street style nam tính tự nhiên", "male", ["street", "dynamic"], True, "3:4", "male_street", "male_pocket_walk", 1, "Dễ", "Ngang bụng hướng nhẹ lên để dáng cao hơn", "2.8–3.5m", "1x"),
+    ("p-female-cafe-3", "Chống tay nghiêng bên cửa kính", "Tự nhiên, thư giãn dưới ánh sáng ban mai", "female", ["cafe", "portrait"], True, "3:4", "female_coffee_table", "female_coffee_table", 1, "Dễ", "Ngang tầm mắt mẫu, đặt cốc nước lệch góc dưới phải", "1.2–1.6m", "2x"),
+    ("p-female-aodai-3", "Áo dài cầm quạt giấy", "Dịu dàng, cổ điển cho bộ ảnh Tết & phố cổ", "female", ["ao-dai", "portrait"], True, "3:4", "female_aodai_fan", "female_aodai_fan", 1, "Dễ", "Ngang ngực mẫu, giữ quạt ngang xương quai xanh", "1.8–2.4m", "2x"),
+    ("p-female-dynamic-3", "Nhảy tung nhẹ đầy năng lượng", "Bắt khoảnh khắc giữa không trung ngoài bãi biển/công viên", "female", ["dynamic", "beach"], True, "3:4", "female_jump_joy", "female_jump_joy", 1, "Vừa", "Hạ máy sát gối hướng lên, giữ nút chụp liên thanh", "3–4m", "1x"),
+    ("p-female-portrait-3", "Chụp gương nửa người tinh tế", "Khung dọc 9:16 chuẩn story & outfit check", "female", ["portrait", "street"], False, "9:16", "female_mirror_selfie", "female_mirror_selfie", 1, "Dễ", "Giữ máy ngang ngực, hơi nghiêng vai 15°", "0.8–1.2m", "1x"),
+    ("p-male-street-3", "Đút túi quần bước sang ngang", "Khoảnh khắc street style nam tính tự nhiên", "male", ["street", "dynamic"], True, "3:4", "male_pocket_walk", "male_pocket_walk", 1, "Dễ", "Ngang bụng hướng nhẹ lên để dáng cao hơn", "2.8–3.5m", "1x"),
     ("p-male-cafe-3", "Nâng ly café cạnh cửa sổ", "Ánh sáng xiên tạo khối rõ nét cho chân dung nam", "male", ["cafe", "portrait"], False, "2:3", "male_cafe", "male_window_sip", 1, "Dễ", "Chếch góc 30° từ phía cửa sổ", "1.4–1.8m", "2x"),
     ("p-male-travel-3", "Đeo balo ngoái lại góc núi", "Gợi cảm giác phiêu lưu trên mọi cung đường", "male", ["travel", "street"], True, "3:4", "male_travel", "male_backpack_view", 1, "Dễ", "Ngang vai mẫu, giữ đường chân trời thẳng ở 1/2 khung", "2.5–3.2m", "1x"),
     ("p-couple-sunset-3", "Áp má cười rạng rỡ cận cảnh", "Khung vuông 1:1 ngọt ngào cho ảnh đại diện đôi", "couple", ["portrait", "cafe"], True, "1:1", "couple_sunset", "couple_cheek_smile", 2, "Dễ", "Ngang mắt hai người, giữ hai đầu nghiêng nhẹ vào nhau", "1.2–1.6m", "2x"),
@@ -101,7 +101,7 @@ def main() -> None:
         )
 
     manifest = {
-        "version": 5,
+        "version": 6,
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "poses": poses_out,
     }
