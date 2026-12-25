@@ -115,10 +115,10 @@ export default function PoseCameraScreen() {
   }, [activePose?.id, recordRecentPose]);
 
   useEffect(() => {
-    if (poseId && poseId !== activePoseId) {
+    if (poseId) {
       setActivePoseId(poseId);
     }
-  }, [poseId, activePoseId]);
+  }, [poseId]);
 
   useEffect(() => {
     return () => {
