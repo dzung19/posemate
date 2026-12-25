@@ -1,6 +1,6 @@
 {
   "version": 7,
-  "updatedAt": "2026-12-25T15:26:28.087851+00:00",
+  "updatedAt": "2026-12-25T16:54:12.435549+00:00",
   "poses": [
     {
       "id": "p-female-cafe-1",
@@ -872,7 +872,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/tet_couple_stroll.webp",
       "outlinePreset": "tet_couple_stroll",
-      "sizeBytes": 144268,
+      "sizeBytes": 189296,
       "packId": "couple",
       "peopleCount": 2,
       "difficulty": "Dễ",
@@ -880,7 +880,8 @@
         "angle": "Hạ máy ngang bụng để bắt trọn cả tà áo dài & hoa",
         "distance": "3–4m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/tet_couple_stroll.webp"
     },
     {
       "id": "p-tet-family-1",
@@ -895,7 +896,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/tet_family_portrait.webp",
       "outlinePreset": "tet_family_portrait",
-      "sizeBytes": 71304,
+      "sizeBytes": 155872,
       "packId": "group",
       "peopleCount": 3,
       "difficulty": "Dễ",
@@ -903,7 +904,8 @@
         "angle": "Ngồi thấp ngang ngực bố mẹ, đặt bé ở trung tâm trước",
         "distance": "2.2–2.8m",
         "lens": "1x hoặc 2x"
-      }
+      },
+      "outlineUrl": "outlines/tet_family_portrait.webp"
     },
     {
       "id": "p-tet-group-2",

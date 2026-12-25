@@ -440,14 +440,6 @@ export default function PoseCameraScreen() {
             </View>
           )}
 
-          {/* Gesture Lock Indicator */}
-          {overlayLocked && showOutline && (
-            <View style={styles.lockPill} pointerEvents="none">
-              <Ionicons name="lock-closed" size={11} color={colors.amber} />
-              <Text style={styles.lockText}>{t.camera.locked}</Text>
-            </View>
-          )}
-
           {/* Zoom Selector */}
           <View style={styles.zoomBar}>
             {ZOOM_PRESETS.map((z) => {
@@ -546,23 +538,6 @@ export default function PoseCameraScreen() {
             />
             <Text style={[styles.stripLabel, overlayFlipped && styles.stripLabelActive]}>
               {t.camera.flip}
-            </Text>
-          </Pressable>
-
-          <Pressable
-            onPress={() => {
-              Haptics.selectionAsync().catch(() => {});
-              toggleOverlayLock();
-            }}
-            style={[styles.stripBtn, overlayLocked && styles.stripBtnActive]}
-          >
-            <Ionicons
-              name={overlayLocked ? 'lock-closed' : 'lock-open-outline'}
-              size={15}
-              color={overlayLocked ? colors.accentSoft : colors.textSecondary}
-            />
-            <Text style={[styles.stripLabel, overlayLocked && styles.stripLabelActive]}>
-              {t.camera.lock}
             </Text>
           </Pressable>
 
