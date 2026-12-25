@@ -47,6 +47,7 @@ export default function PoseCameraScreen() {
   const { hasPermission, requestPermission } = useCameraPermission();
 
   const cameraRef = useRef<CameraEngineHandle>(null);
+  const carouselRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const countdownTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const [activePoseId, setActivePoseId] = useState<string>(
@@ -114,6 +115,22 @@ export default function PoseCameraScreen() {
       recordRecentPose(activePose.id);
     }
   }, [activePose?.id, recordRecentPose]);
+
+  const scrollCarouselToActive = useCallback(
+    (animated: boolean) => {
+      const idx = switcherPoses.findIndex((p) => p.id === activePose.id);
+      if (idx < 0 || !carouselRef.current) return;
+      const itemStride = 56; // thumbWrap width (48) + gap (8)
+      const targetX = Math.max(0, spacing.lg + idx * itemStride - screenW / 2 + 24);
+      carouselRef.current.scrollTo({ x: targetX, animated });
+    },
+    [switcherPoses, activePose.id, screenW]
+  );
+
+  useEffect(() => {
+    const id = setTimeout(() => scrollCarouselToActive(true), 50);
+    return () => clearTimeout(id);
+  }, [scrollCarouselToActive]);
 
   useEffect(() => {
     if (poseId) {
@@ -558,9 +575,11 @@ export default function PoseCameraScreen() {
 
         {/* Quick Pose Switcher Carousel */}
         <ScrollView
+          ref={carouselRef}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.carousel}
+          onLayout={() => scrollCarouselToActive(false)}
         >
           {switcherPoses.map((pose) => {
             const active = pose.id === activePose.id;
