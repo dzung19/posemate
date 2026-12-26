@@ -57,6 +57,21 @@ export default function RootLayout() {
               animation: 'fade',
             }}
           />
+          <Stack.Screen
+            name="onboarding"
+            options={{
+              animation: 'fade',
+              presentation: 'fullScreenModal',
+              gestureEnabled: false,
+            }}
+          />
+          <Stack.Screen
+            name="menu"
+            options={{
+              animation: 'slide_from_bottom',
+              presentation: 'modal',
+            }}
+          />
         </Stack>
       </SafeAreaProvider>
     </GestureHandlerRootView>

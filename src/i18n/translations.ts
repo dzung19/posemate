@@ -125,6 +125,39 @@ export interface Translations {
     pickPoseTitle: (slot: number) => string;
     noOutlineOption: string;
   };
+  onboarding: {
+    skip: string;
+    next: string;
+    start: string;
+    done: string;
+    slides: {
+      title: string;
+      desc: string;
+    }[];
+  };
+  coachTips: {
+    camera: string;
+    photobooth: string;
+  };
+  menu: {
+    title: string;
+    subtitle: string;
+    sectionFeatures: string;
+    offlineTitle: string;
+    offlineDesc: (count: number) => string;
+    guideTitle: string;
+    guideDesc: string;
+    sectionCommunity: string;
+    likeTitle: string;
+    likeDesc: string;
+    likedBadge: string;
+    ratePrompt: string;
+    rateThanks: (stars: number) => string;
+    shareTitle: string;
+    shareDesc: string;
+    shareError: string;
+    versionLabel: (version: string) => string;
+  };
 }
 
 export const TRANSLATIONS: Record<AppLanguage, Translations> = {
@@ -268,6 +301,53 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       pickPoseTitle: (slot) => `Chọn dáng cho tấm ${slot}`,
       noOutlineOption: 'Không dùng khung nét (Tự do)',
     },
+    onboarding: {
+      skip: 'Bỏ qua',
+      next: 'Tiếp tục',
+      start: 'Bắt đầu ngay',
+      done: 'Đã hiểu',
+      slides: [
+        {
+          title: 'Chọn dáng theo bối cảnh',
+          desc: 'Duyệt nhanh kho dáng theo chủ đề Trending, Tết / Áo dài, Quán café, Cặp đôi hay Nhóm bạn và bật xem trước khung nét.',
+        },
+        {
+          title: 'Canh dáng ngay trên Camera',
+          desc: 'Khung nét hiển thị trực tiếp trên màn hình chụp để dễ vào dáng. Đổi màu nét, độ mờ, lật ngang — ảnh lưu ra luôn sạch.',
+        },
+        {
+          title: 'Photobooth 4 kiểu tự động',
+          desc: 'Chụp dải 1×4 hoặc lưới 2×2 có đếm ngược, tự đổi dáng theo bộ hoặc chọn riêng từng tấm, tùy chỉnh 5 khung viền Studio.',
+        },
+        {
+          title: 'Dùng mượt cả khi Offline',
+          desc: 'Tải trước các gói dáng yêu thích để chụp ở nơi không có mạng. Mọi ảnh HD được lưu gọn trong album PoseMate.',
+        },
+      ],
+    },
+    coachTips: {
+      camera: 'Mẹo: Chỉnh độ mờ, màu nét & lật ngang ở thanh dưới. Ảnh chụp ra không dính khung nét.',
+      photobooth: 'Mẹo: Chạm ô 1–4 để chụp lại hoặc đổi dáng riêng cho từng lượt trước khi bấm chụp.',
+    },
+    menu: {
+      title: 'Tiện ích & Ứng dụng',
+      subtitle: 'Quản lý dữ liệu, hướng dẫn và ủng hộ PoseMate',
+      sectionFeatures: 'Tính năng & Hỗ trợ',
+      offlineTitle: 'Kho Cloud & Offline',
+      offlineDesc: (count) => (count > 0 ? `Đã tải ${count} dáng để dùng offline` : 'Tải gói dáng dùng không cần mạng'),
+      guideTitle: 'Hướng dẫn sử dụng',
+      guideDesc: 'Xem lại 4 bước làm quen nhanh với PoseMate',
+      sectionCommunity: 'Cộng đồng & Ủng hộ',
+      likeTitle: 'Thích & Đánh giá PoseMate',
+      likeDesc: 'Chạm số sao để gửi đánh giá nhanh',
+      likedBadge: 'Đã thích',
+      ratePrompt: 'Bạn thấy PoseMate thế nào?',
+      rateThanks: (stars) => `Cảm ơn bạn đã đánh giá ${stars}/5 sao!`,
+      shareTitle: 'Chia sẻ cho bạn bè',
+      shareDesc: 'Gửi PoseMate qua tin nhắn hoặc mạng xã hội',
+      shareError: 'Thiết bị không hỗ trợ chia sẻ trực tiếp.',
+      versionLabel: (version) => `PoseMate v${version}`,
+    },
   },
   en: {
     tabs: {
@@ -408,6 +488,53 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       changeSlotPose: (slot) => `Pose #${slot}`,
       pickPoseTitle: (slot) => `Choose pose for shot ${slot}`,
       noOutlineOption: 'No pose guide (Free)',
+    },
+    onboarding: {
+      skip: 'Skip',
+      next: 'Next',
+      start: 'Get Started',
+      done: 'Got it',
+      slides: [
+        {
+          title: 'Browse poses by vibe',
+          desc: 'Filter quickly across Trending, Tet / Ao Dai, Cafe, Couple, or Group packs and toggle outline previews right on cards.',
+        },
+        {
+          title: 'Line up on live Camera',
+          desc: 'Follow clean outlines right over the viewfinder. Adjust opacity, color, or flip horizontally — saved photos stay clean.',
+        },
+        {
+          title: '4-Shot Photobooth Mode',
+          desc: 'Shoot 1×4 strips or 2×2 grids with auto-countdown, per-shot custom poses, and 5 Studio frame themes.',
+        },
+        {
+          title: 'Ready even Offline',
+          desc: 'Download pose packs for trips without signal. All HD photos are saved neatly to your PoseMate album.',
+        },
+      ],
+    },
+    coachTips: {
+      camera: 'Tip: Adjust opacity, color, or flip below. Captured photos never include the outline.',
+      photobooth: 'Tip: Tap slot 1–4 to retake or pick a custom pose for that individual shot.',
+    },
+    menu: {
+      title: 'Menu & More',
+      subtitle: 'Offline packs, guide, and app feedback',
+      sectionFeatures: 'Features & Help',
+      offlineTitle: 'Cloud & Offline Packs',
+      offlineDesc: (count) => (count > 0 ? `${count} poses saved for offline use` : 'Download packs to shoot without internet'),
+      guideTitle: 'Quick Guide',
+      guideDesc: 'Replay the 4-step walkthrough anytime',
+      sectionCommunity: 'Community & Support',
+      likeTitle: 'Like & Rate PoseMate',
+      likeDesc: 'Tap stars to share your quick rating',
+      likedBadge: 'Liked',
+      ratePrompt: 'How do you like PoseMate?',
+      rateThanks: (stars) => `Thanks for rating us ${stars}/5 stars!`,
+      shareTitle: 'Share with friends',
+      shareDesc: 'Send PoseMate via messages or social apps',
+      shareError: 'Direct sharing is not supported on this device.',
+      versionLabel: (version) => `PoseMate v${version}`,
     },
   },
 };

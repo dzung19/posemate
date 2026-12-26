@@ -19,6 +19,7 @@ import { SubCategoryChips } from '@/features/catalog/SubCategoryChips';
 import { useTranslation } from '@/i18n/useTranslation';
 import { getPoseImageSource, getPoseOutlineSource } from '@/services/offlineManager';
 import { fetchRemoteCatalog, resolveActiveCatalog } from '@/services/remoteCatalog';
+import { useAppPreferencesStore } from '@/store/useAppPreferencesStore';
 import { useCatalogStore } from '@/store/useCatalogStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useOfflineStore } from '@/store/useOfflineStore';
@@ -49,7 +50,15 @@ export default function ExploreScreen() {
     setCatalogSyncSuccess,
     setCatalogSyncError,
   } = useOfflineStore();
+  const hasHydrated = useAppPreferencesStore((s) => s.hasHydrated);
+  const hasSeenOnboarding = useAppPreferencesStore((s) => s.hasSeenOnboarding);
   const [showOutlineMode, setShowOutlineMode] = useState(false);
+
+  useEffect(() => {
+    if (hasHydrated && !hasSeenOnboarding) {
+      router.replace('/onboarding');
+    }
+  }, [hasHydrated, hasSeenOnboarding]);
 
   const syncCatalog = useCallback(async () => {
     if (!isCloudConfigured()) return;
@@ -119,20 +128,20 @@ export default function ExploreScreen() {
           <Pressable
             onPress={() => {
               Haptics.selectionAsync().catch(() => {});
-              router.push('/offline');
+              router.push('/menu');
             }}
             style={[
               styles.iconBtn,
               {
-                backgroundColor: downloadedCount > 0 ? colors.amberBg : colors.surface,
-                borderColor: downloadedCount > 0 ? colors.borderStrong : colors.border,
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
               },
             ]}
           >
-            <Feather
-              name="download"
-              size={17}
-              color={downloadedCount > 0 ? colors.amber : colors.textSecondary}
+            <Ionicons
+              name="ellipsis-horizontal"
+              size={18}
+              color={colors.textSecondary}
             />
           </Pressable>
 

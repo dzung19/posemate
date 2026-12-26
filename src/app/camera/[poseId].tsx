@@ -30,6 +30,8 @@ import {
   getPoseOutlineSource,
 } from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
+import { CoachTipBanner } from '@/components/CoachTipBanner';
+import { useAppPreferencesStore } from '@/store/useAppPreferencesStore';
 import { useCameraStore } from '@/store/useCameraStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useOfflineStore } from '@/store/useOfflineStore';
@@ -95,6 +97,8 @@ export default function PoseCameraScreen() {
 
   const { recordRecentPose, capturedPhotos } = useFavoritesStore();
   const { remotePoses, downloadedPoses, downloadStatus } = useOfflineStore();
+  const hasSeenCameraTip = useAppPreferencesStore((s) => s.hasSeenCameraTip);
+  const dismissCameraTip = useAppPreferencesStore((s) => s.dismissCameraTip);
 
   const catalog = useMemo(() => resolveActiveCatalog(remotePoses), [remotePoses]);
 
@@ -475,6 +479,12 @@ export default function PoseCameraScreen() {
 
       {/* Bottom Controls Dock */}
       <View style={styles.bottomDock}>
+        {!hasSeenCameraTip && (
+          <CoachTipBanner
+            message={t.coachTips.camera}
+            onDismiss={dismissCameraTip}
+          />
+        )}
         {/* Overlay Adjustments Bar */}
         {showControls && (
           <View style={styles.overlayControls}>

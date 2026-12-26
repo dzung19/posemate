@@ -29,6 +29,8 @@ import {
 import { useTranslation } from '@/i18n/useTranslation';
 import { getPoseImageSource, getPoseOutlineSource } from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
+import { CoachTipBanner } from '@/components/CoachTipBanner';
+import { useAppPreferencesStore } from '@/store/useAppPreferencesStore';
 import { useOfflineStore } from '@/store/useOfflineStore';
 import { usePhotoboothStore } from '@/store/usePhotoboothStore';
 import { colors, radius, spacing } from '@/theme/tokens';
@@ -78,6 +80,12 @@ export default function PhotoboothCaptureScreen() {
   } = usePhotoboothStore();
 
   const { remotePoses, downloadedPoses } = useOfflineStore();
+  const hasSeenPhotoboothTip = useAppPreferencesStore(
+    (s) => s.hasSeenPhotoboothTip
+  );
+  const dismissPhotoboothTip = useAppPreferencesStore(
+    (s) => s.dismissPhotoboothTip
+  );
   const catalog = useMemo(() => resolveActiveCatalog(remotePoses), [remotePoses]);
 
   const poseSequence = useMemo(() => {
@@ -418,6 +426,12 @@ export default function PhotoboothCaptureScreen() {
 
       {/* Bottom Controls */}
       <View style={styles.bottomDock}>
+        {!hasSeenPhotoboothTip && (
+          <CoachTipBanner
+            message={t.coachTips.photobooth}
+            onDismiss={dismissPhotoboothTip}
+          />
+        )}
         {/* Pose Sequence Pack Selector */}
         <ScrollView
           horizontal
