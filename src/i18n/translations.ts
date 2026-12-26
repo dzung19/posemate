@@ -121,6 +121,9 @@ export interface Translations {
     share: string;
     exportErrorTitle: string;
     exportErrorDesc: string;
+    changeSlotPose: (slot: number) => string;
+    pickPoseTitle: (slot: number) => string;
+    noOutlineOption: string;
   };
 }
 
@@ -261,6 +264,9 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       share: 'Chia sẻ',
       exportErrorTitle: 'Không thể xuất ảnh',
       exportErrorDesc: 'Vui lòng thử lại hoặc kiểm tra quyền thư viện ảnh.',
+      changeSlotPose: (slot) => `Đổi dáng tấm ${slot}`,
+      pickPoseTitle: (slot) => `Chọn dáng cho tấm ${slot}`,
+      noOutlineOption: 'Không dùng khung nét (Tự do)',
     },
   },
   en: {
@@ -399,6 +405,9 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       share: 'Share',
       exportErrorTitle: 'Export failed',
       exportErrorDesc: 'Please try again or check photo library permission.',
+      changeSlotPose: (slot) => `Pose #${slot}`,
+      pickPoseTitle: (slot) => `Choose pose for shot ${slot}`,
+      noOutlineOption: 'No pose guide (Free)',
     },
   },
 };

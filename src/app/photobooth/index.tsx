@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ActivityIndicator,
   Alert,
+  FlatList,
+  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -25,11 +27,12 @@ import {
   pickPhotoboothPoseSequence,
 } from '@/features/photobooth/photoboothTypes';
 import { useTranslation } from '@/i18n/useTranslation';
-import { getPoseOutlineSource } from '@/services/offlineManager';
+import { getPoseImageSource, getPoseOutlineSource } from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useOfflineStore } from '@/store/useOfflineStore';
 import { usePhotoboothStore } from '@/store/usePhotoboothStore';
 import { colors, radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
 const ZOOM_PRESETS = [
   { label: '1x', value: 0 },
@@ -39,6 +42,7 @@ const ZOOM_PRESETS = [
 
 export default function PhotoboothCaptureScreen() {
   const { t } = useTranslation();
+  const { colors: themeColors } = useTheme();
   const { width: screenW, height: screenH } = useWindowDimensions();
   const { hasPermission, requestPermission } = useCameraPermission();
 
@@ -57,15 +61,18 @@ export default function PhotoboothCaptureScreen() {
   const [capturing, setCapturing] = useState(false);
   const [autoRunning, setAutoRunning] = useState(false);
   const [flashPulse, setFlashPulse] = useState(false);
+  const [posePickerVisible, setPosePickerVisible] = useState(false);
 
   const {
     layout,
     timerSeconds,
     packId,
+    customPoseIds,
     slots,
     setLayout,
     setTimerSeconds,
     setPackId,
+    setSlotPoseId,
     setSlot,
     resetSlots,
   } = usePhotoboothStore();
@@ -73,10 +80,17 @@ export default function PhotoboothCaptureScreen() {
   const { remotePoses, downloadedPoses } = useOfflineStore();
   const catalog = useMemo(() => resolveActiveCatalog(remotePoses), [remotePoses]);
 
-  const poseSequence = useMemo(
-    () => pickPhotoboothPoseSequence(catalog, packId),
-    [catalog, packId]
-  );
+  const poseSequence = useMemo(() => {
+    const packSeq = pickPhotoboothPoseSequence(catalog, packId);
+    return [0, 1, 2, 3].map((idx) => {
+      const customId = customPoseIds[idx];
+      if (customId === 'none') return null;
+      if (customId) {
+        return catalog.find((p) => p.id === customId) ?? packSeq[idx] ?? null;
+      }
+      return packSeq[idx] ?? null;
+    });
+  }, [catalog, packId, customPoseIds]);
 
   const activePose = poseSequence[activeSlot] ?? null;
   const activeOutlineSource = activePose
@@ -460,6 +474,20 @@ export default function PhotoboothCaptureScreen() {
             );
           })}
 
+          <Pressable
+            disabled={autoRunning || capturing}
+            onPress={() => {
+              Haptics.selectionAsync().catch(() => {});
+              setPosePickerVisible(true);
+            }}
+            style={styles.pickPoseBtn}
+          >
+            <Ionicons name="body-outline" size={14} color={colors.amber} />
+            <Text style={styles.pickPoseText}>
+              {t.photobooth.changeSlotPose(activeSlot + 1)}
+            </Text>
+          </Pressable>
+
           {allFilled && (
             <Pressable
               onPress={() => router.push('/photobooth/editor')}
@@ -516,6 +544,105 @@ export default function PhotoboothCaptureScreen() {
           </Pressable>
         </View>
       </View>
+
+      {/* Per-Slot Pose Picker Modal */}
+      <Modal
+        visible={posePickerVisible}
+        animationType="slide"
+        presentationStyle="pageSheet"
+        onRequestClose={() => setPosePickerVisible(false)}
+      >
+        <SafeAreaView
+          style={[styles.modalContainer, { backgroundColor: themeColors.bg }]}
+          edges={['top', 'bottom']}
+        >
+          <View style={[styles.modalHeader, { borderBottomColor: themeColors.border }]}>
+            <Text style={[styles.modalTitle, { color: themeColors.text }]}>
+              {t.photobooth.pickPoseTitle(activeSlot + 1)}
+            </Text>
+            <Pressable
+              onPress={() => setPosePickerVisible(false)}
+              style={[
+                styles.modalCloseBtn,
+                { backgroundColor: themeColors.surface, borderColor: themeColors.border },
+              ]}
+            >
+              <Ionicons name="close" size={18} color={themeColors.text} />
+            </Pressable>
+          </View>
+
+          <Pressable
+            onPress={() => {
+              Haptics.selectionAsync().catch(() => {});
+              setSlotPoseId(activeSlot, 'none');
+              setPosePickerVisible(false);
+            }}
+            style={[
+              styles.noGuideRow,
+              {
+                backgroundColor: themeColors.surface,
+                borderColor:
+                  customPoseIds[activeSlot] === 'none'
+                    ? themeColors.amber
+                    : themeColors.border,
+              },
+            ]}
+          >
+            <Ionicons name="eye-off-outline" size={17} color={themeColors.textSecondary} />
+            <Text style={[styles.noGuideText, { color: themeColors.text }]}>
+              {t.photobooth.noOutlineOption}
+            </Text>
+          </Pressable>
+
+          <FlatList
+            data={catalog}
+            numColumns={3}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={styles.pickerGrid}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item }) => {
+              const selected = activePose?.id === item.id;
+              return (
+                <Pressable
+                  onPress={() => {
+                    Haptics.selectionAsync().catch(() => {});
+                    setSlotPoseId(activeSlot, item.id);
+                    setPosePickerVisible(false);
+                  }}
+                  style={styles.pickerCard}
+                >
+                  <View
+                    style={[
+                      styles.pickerImgWrap,
+                      {
+                        backgroundColor: themeColors.surface,
+                        borderColor: selected ? themeColors.amber : themeColors.border,
+                        borderWidth: selected ? 2 : 1,
+                      },
+                    ]}
+                  >
+                    <Image
+                      source={getPoseImageSource(item, downloadedPoses[item.id])}
+                      style={styles.pickerImg}
+                      contentFit="cover"
+                      cachePolicy="memory-disk"
+                    />
+                  </View>
+                  <Text
+                    numberOfLines={1}
+                    style={[
+                      styles.pickerLabel,
+                      { color: selected ? themeColors.amber : themeColors.textSecondary },
+                    ]}
+                  >
+                    {item.title}
+                  </Text>
+                </Pressable>
+              );
+            }}
+          />
+        </SafeAreaView>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -828,5 +955,83 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 6,
     backgroundColor: colors.amber,
+  },
+  pickPoseBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    borderRadius: radius.pill,
+    backgroundColor: '#141417',
+    borderWidth: 1,
+    borderColor: colors.borderStrong,
+  },
+  pickPoseText: {
+    color: colors.text,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  modalContainer: {
+    flex: 1,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  modalTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  modalCloseBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  noGuideRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 11,
+    borderRadius: radius.md,
+    borderWidth: 1,
+  },
+  noGuideText: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  pickerGrid: {
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.xxl,
+  },
+  pickerCard: {
+    flex: 1 / 3,
+    padding: 5,
+    gap: 4,
+  },
+  pickerImgWrap: {
+    aspectRatio: 3 / 4,
+    borderRadius: radius.md,
+    overflow: 'hidden',
+  },
+  pickerImg: {
+    width: '100%',
+    height: '100%',
+  },
+  pickerLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    textAlign: 'center',
   },
 });
