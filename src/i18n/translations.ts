@@ -85,6 +85,43 @@ export interface Translations {
     saveOffline: string;
     savedOffline: string;
   };
+  photobooth: {
+    entryLabel: string;
+    title: string;
+    stripLayout: string;
+    gridLayout: string;
+    manualTimer: string;
+    shotCounter: (current: number, total: number) => string;
+    retakeSlotHint: string;
+    startSession: string;
+    nextShot: string;
+    packs: {
+      trending: string;
+      'ao-dai': string;
+      cafe: string;
+      couple: string;
+      random: string;
+      none: string;
+    };
+    editorTitle: string;
+    swapHint: string;
+    framesTitle: string;
+    frames: {
+      classic_white: string;
+      noir_black: string;
+      film_35mm: string;
+      cream_editorial: string;
+      tet_red_gold: string;
+    };
+    captionPlaceholder: string;
+    showDate: string;
+    retakeAll: string;
+    savePhotobooth: string;
+    savedPhotobooth: string;
+    share: string;
+    exportErrorTitle: string;
+    exportErrorDesc: string;
+  };
 }
 
 export const TRANSLATIONS: Record<AppLanguage, Translations> = {
@@ -188,6 +225,43 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       saveOffline: 'Lưu offline',
       savedOffline: 'Đã lưu',
     },
+    photobooth: {
+      entryLabel: 'Photobooth',
+      title: 'Photobooth 4 kiểu',
+      stripLayout: 'Dải 1×4',
+      gridLayout: 'Lưới 2×2',
+      manualTimer: 'Thủ công',
+      shotCounter: (current, total) => `Tấm ${current}/${total}`,
+      retakeSlotHint: 'Chạm ô bất kỳ để chụp lại',
+      startSession: 'Bắt đầu chụp 4 tấm',
+      nextShot: 'Chụp ngay',
+      packs: {
+        trending: 'Trending',
+        'ao-dai': 'Tết / Áo dài',
+        cafe: 'Quán café',
+        couple: 'Cặp đôi',
+        random: 'Ngẫu nhiên',
+        none: 'Tự do',
+      },
+      editorTitle: 'Studio Photobooth',
+      swapHint: 'Chạm 2 ảnh bất kỳ để đổi vị trí',
+      framesTitle: 'Khung viền',
+      frames: {
+        classic_white: 'Trắng cổ điển',
+        noir_black: 'Đen Noir',
+        film_35mm: 'Phim 35mm',
+        cream_editorial: 'Giấy kem',
+        tet_red_gold: 'Tết Đỏ Vàng',
+      },
+      captionPlaceholder: 'Chú thích ngắn (VD: Tết 2026)',
+      showDate: 'Hiện ngày chụp',
+      retakeAll: 'Chụp lại',
+      savePhotobooth: 'Lưu Photobooth',
+      savedPhotobooth: 'Đã lưu vào PoseMate',
+      share: 'Chia sẻ',
+      exportErrorTitle: 'Không thể xuất ảnh',
+      exportErrorDesc: 'Vui lòng thử lại hoặc kiểm tra quyền thư viện ảnh.',
+    },
   },
   en: {
     tabs: {
@@ -288,6 +362,43 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       tips: 'Tips',
       saveOffline: 'Save offline',
       savedOffline: 'Saved',
+    },
+    photobooth: {
+      entryLabel: 'Photobooth',
+      title: '4-Shot Photobooth',
+      stripLayout: '1×4 Strip',
+      gridLayout: '2×2 Grid',
+      manualTimer: 'Manual',
+      shotCounter: (current, total) => `Shot ${current}/${total}`,
+      retakeSlotHint: 'Tap any slot to retake',
+      startSession: 'Start 4-shot session',
+      nextShot: 'Shoot now',
+      packs: {
+        trending: 'Trending',
+        'ao-dai': 'Tet / Ao Dai',
+        cafe: 'Cafe',
+        couple: 'Couple',
+        random: 'Random',
+        none: 'Free',
+      },
+      editorTitle: 'Photobooth Studio',
+      swapHint: 'Tap two photos to swap positions',
+      framesTitle: 'Frame theme',
+      frames: {
+        classic_white: 'Classic White',
+        noir_black: 'Noir Black',
+        film_35mm: '35mm Film',
+        cream_editorial: 'Cream Paper',
+        tet_red_gold: 'Tet Red Gold',
+      },
+      captionPlaceholder: 'Short caption (e.g. Tet 2026)',
+      showDate: 'Show date stamp',
+      retakeAll: 'Retake',
+      savePhotobooth: 'Save Photobooth',
+      savedPhotobooth: 'Saved to PoseMate',
+      share: 'Share',
+      exportErrorTitle: 'Export failed',
+      exportErrorDesc: 'Please try again or check photo library permission.',
     },
   },
 };

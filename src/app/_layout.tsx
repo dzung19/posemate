@@ -43,6 +43,20 @@ export default function RootLayout() {
               presentation: 'modal',
             }}
           />
+          <Stack.Screen
+            name="photobooth/index"
+            options={{
+              animation: 'slide_from_bottom',
+              gestureEnabled: false,
+              contentStyle: { backgroundColor: '#000000' },
+            }}
+          />
+          <Stack.Screen
+            name="photobooth/editor"
+            options={{
+              animation: 'fade',
+            }}
+          />
         </Stack>
       </SafeAreaProvider>
     </GestureHandlerRootView>

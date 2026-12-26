@@ -22,6 +22,7 @@ import { fetchRemoteCatalog, resolveActiveCatalog } from '@/services/remoteCatal
 import { useCatalogStore } from '@/store/useCatalogStore';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
 import { useOfflineStore } from '@/store/useOfflineStore';
+import { usePhotoboothStore } from '@/store/usePhotoboothStore';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import type { PoseItem } from '@/types/pose';
@@ -153,6 +154,23 @@ export default function ExploreScreen() {
               size={17}
               color={showOutlineMode ? colors.amber : colors.textSecondary}
             />
+          </Pressable>
+
+          <Pressable
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+              usePhotoboothStore.getState().resetSlots();
+              router.push('/photobooth');
+            }}
+            style={[
+              styles.iconBtn,
+              {
+                backgroundColor: colors.surface,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            <Ionicons name="film-outline" size={17} color={colors.textSecondary} />
           </Pressable>
 
           <Pressable

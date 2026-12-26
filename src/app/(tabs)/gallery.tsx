@@ -5,8 +5,10 @@ import { router } from 'expo-router';
 import { Image } from 'expo-image';
 import { FlashList } from '@shopify/flash-list';
 import { Feather, Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { useTranslation } from '@/i18n/useTranslation';
 import { useFavoritesStore } from '@/store/useFavoritesStore';
+import { usePhotoboothStore } from '@/store/usePhotoboothStore';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
@@ -21,10 +23,28 @@ export default function GalleryScreen() {
       edges={['top']}
     >
       <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text }]}>{t.gallery.title}</Text>
-        <Text style={[styles.subtitle, { color: colors.textMuted }]}>
-          {t.gallery.subtitle} ({capturedPhotos.length})
-        </Text>
+        <View style={styles.headerLeft}>
+          <Text style={[styles.title, { color: colors.text }]}>{t.gallery.title}</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            {t.gallery.subtitle} ({capturedPhotos.length})
+          </Text>
+        </View>
+        <Pressable
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+            usePhotoboothStore.getState().resetSlots();
+            router.push('/photobooth');
+          }}
+          style={[
+            styles.boothBtn,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
+          <Ionicons name="film-outline" size={15} color={colors.amber} />
+          <Text style={[styles.boothBtnText, { color: colors.text }]}>
+            {t.photobooth.entryLabel}
+          </Text>
+        </Pressable>
       </View>
 
       {capturedPhotos.length === 0 ? (
@@ -112,6 +132,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.xs,
     paddingBottom: spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
+  headerLeft: {
+    flex: 1,
+  },
+  boothBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
+  boothBtnText: {
+    fontSize: 12,
+    fontWeight: '700',
   },
   title: {
     fontSize: 24,
