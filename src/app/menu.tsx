@@ -95,7 +95,7 @@ export default function MenuScreen() {
           <Pressable
             onPress={() => {
               Haptics.selectionAsync().catch(() => {});
-              router.replace('/offline');
+              router.push('/offline');
             }}
             style={styles.row}
           >
