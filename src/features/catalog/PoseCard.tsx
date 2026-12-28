@@ -4,6 +4,7 @@ import { Image, type ImageSource } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { PoseOutlineSvg } from '@/components/PoseOutlineSvg';
+import { useTranslation } from '@/i18n/useTranslation';
 import { radius, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 import type { PoseItem } from '@/types/pose';
@@ -32,6 +33,9 @@ export const PoseCard: React.FC<PoseCardProps> = React.memo(
     showOutlinePreview = false,
   }) => {
     const { colors } = useTheme();
+    const { t } = useTranslation();
+    const difficultyLabel =
+      pose.difficulty === 'Vừa' ? t.difficulty.medium : t.difficulty.easy;
     const resolvedSource =
       imageSource ??
       pose.referenceImage ??
@@ -105,7 +109,7 @@ export const PoseCard: React.FC<PoseCardProps> = React.memo(
               {pose.aspectRatio}
             </Text>
             <Text numberOfLines={1} style={[styles.metaText, { color: colors.textMuted }]}>
-              {pose.difficulty}
+              {difficultyLabel}
             </Text>
           </View>
         </View>

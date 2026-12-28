@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { Image } from 'expo-image';
@@ -16,6 +16,24 @@ export default function GalleryScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const capturedPhotos = useFavoritesStore((s) => s.capturedPhotos);
+  const removeCapturedPhoto = useFavoritesStore((s) => s.removeCapturedPhoto);
+
+  const confirmDelete = (photoId: string) => {
+    Haptics.selectionAsync().catch(() => {});
+    Alert.alert(t.preview.deleteConfirmTitle, t.preview.deleteConfirmDesc, [
+      { text: t.offline.cancel, style: 'cancel' },
+      {
+        text: t.preview.delete,
+        style: 'destructive',
+        onPress: () => {
+          removeCapturedPhoto(photoId);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+            () => {}
+          );
+        },
+      },
+    ]);
+  };
 
   return (
     <SafeAreaView
@@ -93,6 +111,7 @@ export default function GalleryScreen() {
                   },
                 })
               }
+              onLongPress={() => confirmDelete(item.id)}
               style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
             >
               <View style={[styles.photoWrap, { backgroundColor: colors.surface }]}>
@@ -102,6 +121,16 @@ export default function GalleryScreen() {
                   contentFit="cover"
                   transition={180}
                 />
+                <Pressable
+                  hitSlop={8}
+                  onPress={(e) => {
+                    e.stopPropagation();
+                    confirmDelete(item.id);
+                  }}
+                  style={styles.deleteBadge}
+                >
+                  <Feather name="trash-2" size={13} color={colors.white} />
+                </Pressable>
               </View>
               <View style={styles.captionRow}>
                 <Ionicons
@@ -179,10 +208,22 @@ const styles = StyleSheet.create({
     aspectRatio: 3 / 4,
     borderRadius: radius.lg,
     overflow: 'hidden',
+    position: 'relative',
   },
   photo: {
     width: '100%',
     height: '100%',
+  },
+  deleteBadge: {
+    position: 'absolute',
+    top: spacing.sm,
+    right: spacing.sm,
+    width: 28,
+    height: 28,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(12, 12, 14, 0.52)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   captionRow: {
     flexDirection: 'row',

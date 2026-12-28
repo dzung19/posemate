@@ -45,27 +45,46 @@ export default function PreviewScreen() {
   );
   const referenceSource = getPoseImageSource(pose, downloadedPoses[pose.id]);
 
-  const { addCapturedPhoto, markPhotoSaved, capturedPhotos } = useFavoritesStore();
+  const {
+    addCapturedPhoto,
+    markPhotoSaved,
+    removeCapturedPhoto,
+    capturedPhotos,
+  } = useFavoritesStore();
   const [localPhotoId] = useState(() => params.photoId ?? `cap-${Date.now()}`);
   const [compareMode, setCompareMode] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const existingPhoto = capturedPhotos.find((p) => p.id === localPhotoId);
   const isSaved = existingPhoto?.savedToLibrary ?? false;
+  const isPhotobooth =
+    params.poseId === 'photobooth' || existingPhoto?.poseId === 'photobooth';
+  const displayTitle = isPhotobooth
+    ? existingPhoto?.poseTitle || t.photobooth.title
+    : pose.title;
 
   useEffect(() => {
     if (!params.photoId && uri) {
       addCapturedPhoto({
         id: localPhotoId,
         uri,
-        poseId: pose.id,
-        poseTitle: pose.title,
+        poseId: isPhotobooth ? 'photobooth' : pose.id,
+        poseTitle: displayTitle,
         aspectRatio: ratio,
         createdAt: Date.now(),
         savedToLibrary: false,
       });
     }
-  }, [params.photoId, uri, localPhotoId, pose.id, pose.title, ratio, addCapturedPhoto]);
+  }, [
+    params.photoId,
+    uri,
+    localPhotoId,
+    isPhotobooth,
+    pose.id,
+    displayTitle,
+    ratio,
+    addCapturedPhoto,
+  ]);
 
   const handleSave = async () => {
     if (!uri || saving || isSaved) return;
@@ -97,8 +116,42 @@ export default function PreviewScreen() {
       return;
     }
     await Sharing.shareAsync(uri, {
-      dialogTitle: `${t.preview.share} (${pose.title})`,
+      dialogTitle: `${t.preview.share} (${displayTitle})`,
     });
+  };
+
+  const handleRetake = () => {
+    Haptics.selectionAsync().catch(() => {});
+    if (params.photoId) {
+      if (isPhotobooth) {
+        router.replace('/photobooth');
+      } else {
+        router.replace({
+          pathname: '/camera/[poseId]',
+          params: { poseId: pose.id },
+        });
+      }
+      return;
+    }
+    router.back();
+  };
+
+  const handleDelete = () => {
+    Haptics.selectionAsync().catch(() => {});
+    Alert.alert(t.preview.deleteConfirmTitle, t.preview.deleteConfirmDesc, [
+      { text: t.offline.cancel, style: 'cancel' },
+      {
+        text: t.preview.delete,
+        style: 'destructive',
+        onPress: () => {
+          removeCapturedPhoto(localPhotoId);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+            () => {}
+          );
+          router.back();
+        },
+      },
+    ]);
   };
 
   const ratioVal = getAspectRatioValue(ratio);
@@ -122,7 +175,7 @@ export default function PreviewScreen() {
 
         <View style={styles.headerCenter}>
           <Text numberOfLines={1} style={[styles.headerTitle, { color: colors.text }]}>
-            {pose.title}
+            {displayTitle}
           </Text>
           <View style={styles.headerSubRow}>
             <Text style={[styles.headerSub, { color: colors.textMuted }]}>{ratio}</Text>
@@ -133,29 +186,19 @@ export default function PreviewScreen() {
         </View>
 
         <Pressable
-          onPress={() => {
-            Haptics.selectionAsync().catch(() => {});
-            setCompareMode((v) => !v);
-          }}
+          onPress={handleDelete}
           style={[
             styles.iconBtn,
-            {
-              backgroundColor: compareMode ? colors.amberBg : colors.surface,
-              borderColor: compareMode ? colors.borderStrong : colors.border,
-            },
+            { backgroundColor: colors.surface, borderColor: colors.border },
           ]}
         >
-          <Ionicons
-            name="git-compare-outline"
-            size={18}
-            color={compareMode ? colors.amber : colors.text}
-          />
+          <Feather name="trash-2" size={17} color={colors.heart} />
         </Pressable>
       </View>
 
       {/* Main Preview / Compare Stage */}
       <View style={styles.stage}>
-        {compareMode ? (
+        {!isPhotobooth && compareMode ? (
           <View style={styles.compareRow}>
             <View style={styles.comparePane}>
               <Text style={[styles.paneLabel, { color: colors.textMuted }]}>
@@ -193,22 +236,32 @@ export default function PreviewScreen() {
       {/* Actions */}
       <View style={styles.footer}>
         <View style={styles.secondaryRow}>
-          <Pressable
-            onPress={() => setCompareMode((v) => !v)}
-            style={[
-              styles.secondaryBtn,
-              { backgroundColor: colors.surface, borderColor: colors.border },
-            ]}
-          >
-            <Ionicons
-              name={compareMode ? 'image-outline' : 'git-compare-outline'}
-              size={17}
-              color={colors.text}
-            />
-            <Text style={[styles.secondaryText, { color: colors.text }]}>
-              {compareMode ? t.preview.comparing : t.preview.compare}
-            </Text>
-          </Pressable>
+          {!isPhotobooth && (
+            <Pressable
+              onPress={() => setCompareMode((v) => !v)}
+              style={[
+                styles.secondaryBtn,
+                {
+                  backgroundColor: compareMode ? colors.amberBg : colors.surface,
+                  borderColor: compareMode ? colors.borderStrong : colors.border,
+                },
+              ]}
+            >
+              <Ionicons
+                name={compareMode ? 'image-outline' : 'git-compare-outline'}
+                size={17}
+                color={compareMode ? colors.amber : colors.text}
+              />
+              <Text
+                style={[
+                  styles.secondaryText,
+                  { color: compareMode ? colors.amber : colors.text },
+                ]}
+              >
+                {compareMode ? t.preview.comparing : t.preview.compare}
+              </Text>
+            </Pressable>
+          )}
 
           <Pressable
             onPress={handleShare}
@@ -224,7 +277,7 @@ export default function PreviewScreen() {
           </Pressable>
 
           <Pressable
-            onPress={() => router.back()}
+            onPress={handleRetake}
             style={[
               styles.secondaryBtn,
               { backgroundColor: colors.surface, borderColor: colors.border },

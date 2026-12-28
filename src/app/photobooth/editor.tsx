@@ -332,9 +332,14 @@ export default function PhotoboothEditorScreen() {
               <Ionicons
                 name={savedUri ? 'checkmark-circle' : 'download-outline'}
                 size={20}
-                color={colors.accentText}
+                color={savedUri ? colors.white : colors.accentText}
               />
-              <Text style={[styles.saveText, { color: colors.accentText }]}>
+              <Text
+                style={[
+                  styles.saveText,
+                  { color: savedUri ? colors.white : colors.accentText },
+                ]}
+              >
                 {savedUri ? t.photobooth.savedPhotobooth : t.photobooth.savePhotobooth}
               </Text>
             </>

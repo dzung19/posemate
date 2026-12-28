@@ -61,10 +61,18 @@ export interface Translations {
     saved: string;
     share: string;
     retake: string;
+    delete: string;
+    deleteConfirmTitle: string;
+    deleteConfirmDesc: string;
     referenceLabel: string;
     yourShotLabel: string;
     saveErrorTitle: string;
     saveErrorDesc: string;
+  };
+  difficulty: {
+    easy: string;
+    medium: string;
+    hard: string;
   };
   camera: {
     permissionTitle: string;
@@ -237,10 +245,18 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       saved: 'Đã lưu album',
       share: 'Chia sẻ',
       retake: 'Chụp lại',
+      delete: 'Xóa',
+      deleteConfirmTitle: 'Xóa ảnh này khỏi Đã chụp?',
+      deleteConfirmDesc: 'Bản sao đã lưu trong album điện thoại (nếu có) vẫn được giữ nguyên.',
       referenceLabel: 'Ảnh mẫu',
       yourShotLabel: 'Ảnh của bạn',
       saveErrorTitle: 'Không thể lưu ảnh',
       saveErrorDesc: 'Vui lòng cấp quyền thư viện ảnh trong cài đặt máy.',
+    },
+    difficulty: {
+      easy: 'Dễ',
+      medium: 'Vừa',
+      hard: 'Khó',
     },
     camera: {
       permissionTitle: 'Cần quyền truy cập Camera',
@@ -425,10 +441,18 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
       saved: 'Saved to album',
       share: 'Share',
       retake: 'Retake',
+      delete: 'Delete',
+      deleteConfirmTitle: 'Remove from Gallery?',
+      deleteConfirmDesc: 'Copies already saved to your device photo album will remain intact.',
       referenceLabel: 'Reference',
       yourShotLabel: 'Your shot',
       saveErrorTitle: 'Could not save photo',
       saveErrorDesc: 'Please allow photo library permission in Settings.',
+    },
+    difficulty: {
+      easy: 'Easy',
+      medium: 'Medium',
+      hard: 'Hard',
     },
     camera: {
       permissionTitle: 'Camera Permission Needed',

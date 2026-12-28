@@ -530,7 +530,7 @@ export default function PoseCameraScreen() {
               color={showOutline ? colors.accentSoft : colors.textMuted}
             />
             <Text style={[styles.stripLabel, showOutline && styles.stripLabelActive]}>
-              Khung
+              {t.camera.outline}
             </Text>
           </Pressable>
 
@@ -549,11 +549,6 @@ export default function PoseCameraScreen() {
             <Text style={[styles.stripLabel, overlayFlipped && styles.stripLabelActive]}>
               {t.camera.flip}
             </Text>
-          </Pressable>
-
-          <Pressable onPress={handleResetOverlay} style={styles.stripBtn}>
-            <Ionicons name="refresh" size={16} color={colors.textSecondary} />
-            <Text style={styles.stripLabel}>{t.camera.reset}</Text>
           </Pressable>
 
           <Pressable
