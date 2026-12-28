@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoseMate — Chính sách quyền riêng tư / Privacy Policy</title>
+    <style>
+      :root {
+        --bg: #09090b;
+        --surface: #141418;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #fafafa;
+        --muted: #a1a1aa;
+        --amber: #e5a93c;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #faf9f7;
+          --surface: #ffffff;
+          --border: rgba(17, 17, 19, 0.1);
+          --text: #111113;
+          --muted: #52525b;
+          --amber: #b87914;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 16px 64px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.65;
+      }
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px 28px;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 6px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        margin: 28px 0 8px;
+        font-size: 18px;
+      }
+      p,
+      li {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      strong {
+        color: var(--text);
+      }
+      .meta {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 36px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="eyebrow">PoseMate · Privacy Policy</span>
+      <h1>Chính sách quyền riêng tư</h1>
+      <p class="meta">Cập nhật lần cuối: 28/12/2026 · Ứng dụng: <strong>PoseMate</strong> (<code>com.posemate.app</code>)</p>
+
+      <p>
+        PoseMate tôn trọng quyền riêng tư của bạn. Ứng dụng <strong>không yêu cầu tài khoản</strong>,
+        <strong>không hiển thị quảng cáo</strong> và <strong>không thu thập, bán hay chia sẻ dữ liệu cá nhân</strong>
+        cho bên thứ ba.
+      </p>
+
+      <h2>1. Quyền truy cập thiết bị</h2>
+      <ul>
+        <li>
+          <strong>Camera (<code>CAMERA</code>):</strong> Chỉ dùng trực tiếp trên thiết bị để hiển thị
+          khung nét gợi ý tạo dáng và chụp ảnh/Photobooth. Hình ảnh từ camera không bao giờ được tải lên máy chủ nào.
+        </li>
+        <li>
+          <strong>Thư viện ảnh (chỉ ghi / Write-only):</strong> Chỉ dùng khi bạn chủ động bấm
+          <em>Lưu vào PoseMate</em> để lưu ảnh sạch hoặc ảnh Photobooth vào album <strong>PoseMate</strong>.
+          Ứng dụng không đọc hay quét toàn bộ thư viện ảnh cá nhân của bạn.
+        </li>
+      </ul>
+
+      <h2>2. Kết nối mạng &amp; dữ liệu cục bộ</h2>
+      <ul>
+        <li>
+          Ứng dụng chỉ kết nối tới kho lưu trữ công khai <strong>Cloudflare R2</strong> (chỉ đọc)
+          để tải danh mục dáng pose (<code>catalog.json</code>), ảnh mẫu và khung nét Line-Art.
+        </li>
+        <li>
+          Danh sách yêu thích, lịch sử ảnh đã chụp trong phiên, cài đặt hướng dẫn và các gói dáng tải offline
+          được lưu hoàn toàn cục bộ trên thiết bị (<code>AsyncStorage</code> và thư mục nội bộ của ứng dụng).
+          Bạn có thể xóa dữ liệu offline bất cứ lúc nào trong mục <em>Menu → Kho Cloud &amp; Offline</em> hoặc gỡ cài đặt ứng dụng.
+        </li>
+      </ul>
+
+      <h2>3. Liên hệ</h2>
+      <p>
+        Nếu có câu hỏi về chính sách quyền riêng tư, vui lòng liên hệ qua kho mã nguồn hoặc trang hỗ trợ của nhà phát triển:
+        <a href="https://github.com/dzung19/posemate/issues" style="color: var(--amber)">github.com/dzung19/posemate/issues</a>.
+      </p>
+
+      <hr />
+
+      <h1>Privacy Policy (English)</h1>
+      <p class="meta">Last updated: December 28, 2026 · App: <strong>PoseMate</strong> (<code>com.posemate.app</code>)</p>
+
+      <p>
+        PoseMate respects your privacy. The app <strong>does not require an account</strong>,
+        <strong>contains no ads</strong>, and <strong>does not collect, sell, or share personal data</strong>
+        with third parties.
+      </p>
+
+      <h2>1. Device Permissions</h2>
+      <ul>
+        <li>
+          <strong>Camera (<code>CAMERA</code>):</strong> Used strictly on-device to show live pose guide outlines
+          and capture photos or Photobooth strips. Camera frames are never uploaded to any server.
+        </li>
+        <li>
+          <strong>Photo Library (write-only):</strong> Used solely when you tap <em>Save to PoseMate</em>
+          to save captured photos or Photobooth strips into the <strong>PoseMate</strong> album.
+          The app does not scan or read your personal photo library.
+        </li>
+      </ul>
+
+      <h2>2. Network &amp; Local Storage</h2>
+      <ul>
+        <li>
+          PoseMate fetches read-only public pose assets (<code>catalog.json</code>, reference photos,
+          and line-art outlines) from Cloudflare R2 CDN.
+        </li>
+        <li>
+          Favorites, recent captures, onboarding preferences, and downloaded offline packs are stored
+          locally on your device. You can delete offline data anytime via <em>Menu → Cloud &amp; Offline Packs</em>
+          or by uninstalling the app.
+        </li>
+      </ul>
+
+      <h2>3. Contact</h2>
+      <p>
+        For privacy questions, please reach out via:
+        <a href="https://github.com/dzung19/posemate/issues" style="color: var(--amber)">github.com/dzung19/posemate/issues</a>.
+      </p>
+    </main>
+  </body>
+</html>

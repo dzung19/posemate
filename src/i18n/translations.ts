@@ -36,13 +36,8 @@ export interface Translations {
   };
   offline: {
     title: string;
-    connectedTitle: string;
-    localTitle: string;
     connectedDesc: (count: number) => string;
-    localDesc: string;
     storageUsed: string;
-    syncBtn: string;
-    syncingBtn: string;
     packsTitle: string;
     downloadPack: string;
     removePack: string;
@@ -220,13 +215,8 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
     },
     offline: {
       title: 'Kho Cloud & Offline',
-      connectedTitle: 'Đã kết nối Cloudflare R2',
-      localTitle: 'Chế độ dữ liệu cục bộ',
       connectedDesc: (count) => `Đang đồng bộ ${count} dáng từ Cloud (giữ APK/IPA siêu nhẹ).`,
-      localDesc: 'Đặt EXPO_PUBLIC_POSE_CDN_URL để tải danh mục từ Cloud.',
       storageUsed: 'Dung lượng offline',
-      syncBtn: 'Đồng bộ lại',
-      syncingBtn: 'Đang đồng bộ...',
       packsTitle: 'Gói tải Offline theo chủ đề',
       downloadPack: 'Tải gói',
       removePack: 'Gỡ',
@@ -416,13 +406,8 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
     },
     offline: {
       title: 'Cloud & Offline Packs',
-      connectedTitle: 'Connected to Cloudflare R2',
-      localTitle: 'Local starter mode',
       connectedDesc: (count) => `Syncing ${count} poses from Cloud (keeping app lightweight).`,
-      localDesc: 'Set EXPO_PUBLIC_POSE_CDN_URL to load poses from Cloud.',
       storageUsed: 'Offline storage',
-      syncBtn: 'Sync now',
-      syncingBtn: 'Syncing...',
       packsTitle: 'Offline packs by theme',
       downloadPack: 'Download',
       removePack: 'Remove',

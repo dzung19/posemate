@@ -61,7 +61,6 @@ export default function PoseCameraScreen() {
   );
   const [capturing, setCapturing] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
-  const [resetToken, setResetToken] = useState(0);
   const [showControls, setShowControls] = useState(true);
   const [flashPulse, setFlashPulse] = useState(false);
 
@@ -77,7 +76,6 @@ export default function PoseCameraScreen() {
     overlayOpacity,
     overlayColorId,
     overlayFlipped,
-    overlayLocked,
     zoom,
     setAspectRatio,
     cycleFlashMode,
@@ -90,9 +88,7 @@ export default function PoseCameraScreen() {
     setOverlayOpacity,
     setOverlayColorId,
     toggleOverlayFlip,
-    toggleOverlayLock,
     setZoom,
-    resetOverlayState,
   } = useCameraStore();
 
   const { recordRecentPose, capturedPhotos } = useFavoritesStore();
@@ -247,12 +243,6 @@ export default function PoseCameraScreen() {
     const keys: AspectRatioKey[] = ASPECT_RATIOS.map((r) => r.key);
     const nextIdx = (keys.indexOf(aspectRatio) + 1) % keys.length;
     setAspectRatio(keys[nextIdx]);
-  };
-
-  const handleResetOverlay = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    resetOverlayState();
-    setResetToken((t) => t + 1);
   };
 
   const lastPhoto = capturedPhotos[0];
@@ -412,7 +402,7 @@ export default function PoseCameraScreen() {
 
           {showGrid && <GridLines />}
 
-          {/* Interactive Gesture Pose Outline */}
+          {/* Fixed Pose Outline */}
           <PoseOverlay
             presetId={activePose.outlinePreset}
             customPaths={activeDownloaded?.customOutlinePaths ?? activePose.customOutlinePaths}
@@ -420,11 +410,7 @@ export default function PoseCameraScreen() {
             colorId={overlayColorId}
             opacity={overlayOpacity}
             flipped={overlayFlipped}
-            locked={overlayLocked}
             visible={showOutline}
-            resetToken={resetToken}
-            frameWidth={frameW}
-            frameHeight={frameH}
           />
 
           {/* Reference Photo PiP */}
@@ -806,25 +792,6 @@ const styles = StyleSheet.create({
     fontSize: 10.5,
     fontWeight: '600',
     lineHeight: 14,
-  },
-  lockPill: {
-    position: 'absolute',
-    bottom: 46,
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(0,0,0,0.72)',
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
-  },
-  lockText: {
-    color: colors.amber,
-    fontSize: 10,
-    fontWeight: '700',
   },
   zoomBar: {
     position: 'absolute',

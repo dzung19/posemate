@@ -33,8 +33,12 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.READ_MEDIA_IMAGES",
         "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
       ]
     },
     "web": {
@@ -58,7 +62,8 @@
         "expo-media-library",
         {
           "photosPermission": "PoseMate cần quyền truy cập thư viện ảnh để lưu và xem ảnh đã chụp.",
-          "savePhotosPermission": "PoseMate cần quyền lưu ảnh đã chụp vào thư viện ảnh của bạn."
+          "savePhotosPermission": "PoseMate cần quyền lưu ảnh đã chụp vào thư viện ảnh của bạn.",
+          "granularPermissions": []
         }
       ]
     ],
