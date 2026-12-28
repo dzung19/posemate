@@ -156,21 +156,22 @@ export default function OfflineManagerScreen() {
     >
       {/* Header */}
       <View style={styles.header}>
-        <View style={styles.headerCopy}>
-          <Text style={[styles.title, { color: colors.text }]}>{t.offline.title}</Text>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
-            {t.offline.connectedDesc(catalog.length)}
-          </Text>
-        </View>
         <Pressable
           onPress={() => router.back()}
           style={[
             styles.closeBtn,
             { backgroundColor: colors.surface, borderColor: colors.border },
           ]}
+          hitSlop={8}
         >
-          <Feather name="x" size={18} color={colors.text} />
+          <Feather name="arrow-left" size={18} color={colors.text} />
         </Pressable>
+        <View style={styles.headerCopy}>
+          <Text style={[styles.title, { color: colors.text }]}>{t.offline.title}</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            {t.offline.connectedDesc(catalog.length)}
+          </Text>
+        </View>
       </View>
 
       <ScrollView

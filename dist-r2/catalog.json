@@ -1,6 +1,6 @@
 {
   "version": 7,
-  "updatedAt": "2026-12-25T16:54:12.435549+00:00",
+  "updatedAt": "2026-12-28T13:28:38.597370+00:00",
   "poses": [
     {
       "id": "p-female-cafe-1",
@@ -39,7 +39,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/female_aodai.webp",
       "outlinePreset": "female_aodai",
-      "sizeBytes": 52346,
+      "sizeBytes": 112772,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -47,7 +47,8 @@
         "angle": "Giữ máy ngang vai, canh mắt ở đường 1/3 trên",
         "distance": "1.8–2.2m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/female_aodai.webp"
     },
     {
       "id": "p-female-dynamic-1",
@@ -85,7 +86,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/couple_sunset.webp",
       "outlinePreset": "couple_sunset",
-      "sizeBytes": 75598,
+      "sizeBytes": 165278,
       "packId": "couple",
       "peopleCount": 2,
       "difficulty": "Dễ",
@@ -93,7 +94,8 @@
         "angle": "Ngang tầm vai của bạn nữ",
         "distance": "1.6–2m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/couple_sunset.webp"
     },
     {
       "id": "p-male-street-1",
@@ -131,7 +133,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/group_friends.webp",
       "outlinePreset": "group_friends",
-      "sizeBytes": 134154,
+      "sizeBytes": 243880,
       "packId": "group",
       "peopleCount": 4,
       "difficulty": "Dễ",
@@ -139,7 +141,8 @@
         "angle": "Ngang ngực, đứng chính diện tránh méo rìa",
         "distance": "3–3.8m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/group_friends.webp"
     },
     {
       "id": "p-female-beach-1",
@@ -154,7 +157,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/female_beach.webp",
       "outlinePreset": "female_beach",
-      "sizeBytes": 46394,
+      "sizeBytes": 82392,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -162,7 +165,8 @@
         "angle": "Hạ máy ngang eo, giữ đường chân trời ngang",
         "distance": "2.8–3.2m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/female_beach.webp"
     },
     {
       "id": "p-female-portrait-1",
@@ -247,7 +251,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/couple_walk.webp",
       "outlinePreset": "couple_walk",
-      "sizeBytes": 167606,
+      "sizeBytes": 214280,
       "packId": "couple",
       "peopleCount": 2,
       "difficulty": "Vừa",
@@ -255,7 +259,8 @@
         "angle": "Hạ máy ngang bụng, đứng chính giữa lối đi",
         "distance": "3.5–4.5m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/couple_walk.webp"
     },
     {
       "id": "p-family-park-1",
@@ -270,7 +275,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/family_park.webp",
       "outlinePreset": "family_park",
-      "sizeBytes": 108188,
+      "sizeBytes": 199986,
       "packId": "group",
       "peopleCount": 3,
       "difficulty": "Dễ",
@@ -278,7 +283,8 @@
         "angle": "Ngồi thấp ngang tầm mắt của bé",
         "distance": "2–2.5m",
         "lens": "1x hoặc 2x"
-      }
+      },
+      "outlineUrl": "outlines/family_park.webp"
     },
     {
       "id": "p-female-aodai-2",
@@ -362,7 +368,7 @@
       "aspectRatio": "1:1",
       "referenceUrl": "references/female_flower_hold.webp",
       "outlinePreset": "female_flower_hold",
-      "sizeBytes": 35900,
+      "sizeBytes": 171922,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -370,7 +376,8 @@
         "angle": "Chính diện ngang ngực, khung vuông hợp avatar",
         "distance": "1.2–1.5m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/female_flower_hold.webp"
     },
     {
       "id": "p-male-street-2",
@@ -431,7 +438,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/couple_back_hug.webp",
       "outlinePreset": "couple_back_hug",
-      "sizeBytes": 65410,
+      "sizeBytes": 128110,
       "packId": "couple",
       "peopleCount": 2,
       "difficulty": "Dễ",
@@ -439,7 +446,8 @@
         "angle": "Ngang ngực hai người, hơi nghiêng góc 30°",
         "distance": "2–2.5m",
         "lens": "1x hoặc 2x"
-      }
+      },
+      "outlineUrl": "outlines/couple_back_hug.webp"
     },
     {
       "id": "p-group-friends-2",
@@ -454,7 +462,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/group_v_line.webp",
       "outlinePreset": "group_v_line",
-      "sizeBytes": 98760,
+      "sizeBytes": 190324,
       "packId": "group",
       "peopleCount": 3,
       "difficulty": "Dễ",
@@ -462,7 +470,8 @@
         "angle": "Ngang ngực, người thấp hơn hoặc nhân vật chính đứng giữa tiến lên nửa bước",
         "distance": "2.8–3.5m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/group_v_line.webp"
     },
     {
       "id": "p-female-cafe-3",
@@ -477,7 +486,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/female_coffee_table.webp",
       "outlinePreset": "female_coffee_table",
-      "sizeBytes": 73860,
+      "sizeBytes": 141922,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -485,7 +494,8 @@
         "angle": "Ngang tầm mắt mẫu, đặt cốc nước lệch góc dưới phải",
         "distance": "1.2–1.6m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/female_coffee_table.webp"
     },
     {
       "id": "p-female-aodai-3",
@@ -756,7 +766,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/tet_female_conical_hat.webp",
       "outlinePreset": "tet_female_conical_hat",
-      "sizeBytes": 79626,
+      "sizeBytes": 125088,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -764,7 +774,8 @@
         "angle": "Ngang vai mẫu, chừa khoảng trống trên chóp nón",
         "distance": "2–2.6m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/tet_female_conical_hat.webp"
     },
     {
       "id": "p-tet-female-4",
@@ -779,7 +790,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/tet_female_lantern.webp",
       "outlinePreset": "tet_female_lantern",
-      "sizeBytes": 56024,
+      "sizeBytes": 102808,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Vừa",
@@ -787,7 +798,8 @@
         "angle": "Chếch ngang ngực, đưa lồng đèn hơi cao hơn vai",
         "distance": "2–2.5m",
         "lens": "1x hoặc 2x"
-      }
+      },
+      "outlineUrl": "outlines/tet_female_lantern.webp"
     },
     {
       "id": "p-tet-male-1",
@@ -802,7 +814,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/tet_male_aodai.webp",
       "outlinePreset": "tet_male_aodai",
-      "sizeBytes": 52754,
+      "sizeBytes": 95260,
       "packId": "male",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -810,7 +822,8 @@
         "angle": "Ngang ngực hướng nhẹ lên giúp dáng cao và vững",
         "distance": "2–2.5m",
         "lens": "1x hoặc 2x"
-      }
+      },
+      "outlineUrl": "outlines/tet_male_aodai.webp"
     },
     {
       "id": "p-tet-male-2",
@@ -825,7 +838,7 @@
       "aspectRatio": "2:3",
       "referenceUrl": "references/tet_male_tea.webp",
       "outlinePreset": "tet_male_tea",
-      "sizeBytes": 50830,
+      "sizeBytes": 119424,
       "packId": "male",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -833,7 +846,8 @@
         "angle": "Ngang mắt khi mẫu ngồi thẳng lưng bên bàn trà",
         "distance": "1.3–1.7m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/tet_male_tea.webp"
     },
     {
       "id": "p-tet-couple-1",
