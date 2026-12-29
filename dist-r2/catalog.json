@@ -1,6 +1,6 @@
 {
   "version": 7,
-  "updatedAt": "2026-12-28T13:28:38.597370+00:00",
+  "updatedAt": "2026-12-29T05:08:20.859017+00:00",
   "poses": [
     {
       "id": "p-female-cafe-1",
@@ -63,7 +63,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/female_dynamic.webp",
       "outlinePreset": "female_dynamic",
-      "sizeBytes": 95604,
+      "sizeBytes": 136850,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Vừa",
@@ -71,7 +71,8 @@
         "angle": "Hạ máy ngang bụng hướng nhẹ lên để chân dài hơn",
         "distance": "2.8–3.5m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/female_dynamic.webp"
     },
     {
       "id": "p-couple-sunset-1",
@@ -181,7 +182,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/female_portrait.webp",
       "outlinePreset": "female_portrait",
-      "sizeBytes": 35768,
+      "sizeBytes": 95614,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -189,7 +190,8 @@
         "angle": "Ngang mắt, khóa nét vào mắt gần nhất",
         "distance": "0.9–1.2m",
         "lens": "2x hoặc 3x"
-      }
+      },
+      "outlineUrl": "outlines/female_portrait.webp"
     },
     {
       "id": "p-male-cafe-1",
@@ -204,7 +206,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/male_cafe.webp",
       "outlinePreset": "male_cafe",
-      "sizeBytes": 43284,
+      "sizeBytes": 105538,
       "packId": "male",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -212,7 +214,8 @@
         "angle": "Ngang mắt khi mẫu ngồi thẳng lưng",
         "distance": "1.2–1.6m",
         "lens": "1x hoặc 2x"
-      }
+      },
+      "outlineUrl": "outlines/male_cafe.webp"
     },
     {
       "id": "p-male-travel-1",
@@ -227,7 +230,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/male_travel.webp",
       "outlinePreset": "male_travel",
-      "sizeBytes": 122834,
+      "sizeBytes": 172858,
       "packId": "male",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -235,7 +238,8 @@
         "angle": "Ngang vai mẫu, đặt đầu ngay đường 1/3 dưới",
         "distance": "2–2.6m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/male_travel.webp"
     },
     {
       "id": "p-couple-walk-1",
@@ -299,7 +303,7 @@
       "aspectRatio": "2:3",
       "referenceUrl": "references/female_hair_tuck.webp",
       "outlinePreset": "female_hair_tuck",
-      "sizeBytes": 43158,
+      "sizeBytes": 111940,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -307,7 +311,8 @@
         "angle": "Ngang cằm mẫu, hơi xoay máy 5° cho tự nhiên",
         "distance": "1.6–2m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/female_hair_tuck.webp"
     },
     {
       "id": "p-female-cafe-2",
@@ -322,7 +327,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/female_over_shoulder.webp",
       "outlinePreset": "female_over_shoulder",
-      "sizeBytes": 50294,
+      "sizeBytes": 97256,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Vừa",
@@ -330,7 +335,8 @@
         "angle": "Chếch sau vai 45°, nhắc mẫu giữ vai thả lỏng",
         "distance": "1.8–2.2m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/female_over_shoulder.webp"
     },
     {
       "id": "p-female-beach-2",
@@ -345,7 +351,7 @@
       "aspectRatio": "9:16",
       "referenceUrl": "references/female_sit_steps.webp",
       "outlinePreset": "female_sit_steps",
-      "sizeBytes": 83460,
+      "sizeBytes": 141332,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -353,7 +359,8 @@
         "angle": "Hạ máy thấp gần bậc thềm dưới cùng",
         "distance": "2.4–3m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/female_sit_steps.webp"
     },
     {
       "id": "p-female-portrait-2",
@@ -392,7 +399,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/male_cross_arms.webp",
       "outlinePreset": "male_cross_arms",
-      "sizeBytes": 37604,
+      "sizeBytes": 84968,
       "packId": "male",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -400,7 +407,8 @@
         "angle": "Đặt máy ngang ngực hướng nhẹ lên",
         "distance": "2–2.5m",
         "lens": "1x hoặc 2x"
-      }
+      },
+      "outlineUrl": "outlines/male_cross_arms.webp"
     },
     {
       "id": "p-male-cafe-2",
@@ -415,7 +423,7 @@
       "aspectRatio": "2:3",
       "referenceUrl": "references/male_look_away.webp",
       "outlinePreset": "male_look_away",
-      "sizeBytes": 41936,
+      "sizeBytes": 106210,
       "packId": "male",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -423,7 +431,8 @@
         "angle": "Ngang mắt, đặt mẫu lệch trái 1/3 để hướng nhìn mở rộng",
         "distance": "1.5–1.8m",
         "lens": "2x"
-      }
+      },
+      "outlineUrl": "outlines/male_look_away.webp"
     },
     {
       "id": "p-couple-sunset-2",
@@ -534,7 +543,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/female_jump_joy.webp",
       "outlinePreset": "female_jump_joy",
-      "sizeBytes": 109584,
+      "sizeBytes": 149434,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Vừa",
@@ -542,7 +551,8 @@
         "angle": "Hạ máy sát gối hướng lên, giữ nút chụp liên thanh",
         "distance": "3–4m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/female_jump_joy.webp"
     },
     {
       "id": "p-female-portrait-3",
@@ -557,7 +567,7 @@
       "aspectRatio": "9:16",
       "referenceUrl": "references/female_mirror_selfie.webp",
       "outlinePreset": "female_mirror_selfie",
-      "sizeBytes": 36824,
+      "sizeBytes": 101796,
       "packId": "female",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -565,7 +575,8 @@
         "angle": "Giữ máy ngang ngực, hơi nghiêng vai 15°",
         "distance": "0.8–1.2m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/female_mirror_selfie.webp"
     },
     {
       "id": "p-male-street-3",
@@ -580,7 +591,7 @@
       "aspectRatio": "3:4",
       "referenceUrl": "references/male_pocket_walk.webp",
       "outlinePreset": "male_pocket_walk",
-      "sizeBytes": 66312,
+      "sizeBytes": 102656,
       "packId": "male",
       "peopleCount": 1,
       "difficulty": "Dễ",
@@ -588,7 +599,8 @@
         "angle": "Ngang bụng hướng nhẹ lên để dáng cao hơn",
         "distance": "2.8–3.5m",
         "lens": "1x"
-      }
+      },
+      "outlineUrl": "outlines/male_pocket_walk.webp"
     },
     {
       "id": "p-male-cafe-3",
