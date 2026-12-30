@@ -91,6 +91,7 @@ export const SEED_POSES: PoseItem[] = [
     isTrending: true,
     aspectRatio: '3:4',
     remoteUrl: resolveCdnUrl('references/male_street.webp'),
+    outlineUrl: resolveCdnUrl('outlines/male_street.webp'),
     outlinePreset: 'male_street',
     peopleCount: 1,
     difficulty: 'Dễ',
