@@ -55,6 +55,8 @@ export default function PoseCameraScreen() {
   const cameraRef = useRef<CameraEngineHandle>(null);
   const carouselRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const countdownTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const flashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mountedRef = useRef(true);
 
   const [activePoseId, setActivePoseId] = useState<string>(
     poseId ?? SEED_POSES[0].id
@@ -151,9 +153,16 @@ export default function PoseCameraScreen() {
   }, [poseId]);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       if (countdownTimerRef.current) {
         clearInterval(countdownTimerRef.current);
+        countdownTimerRef.current = null;
+      }
+      if (flashTimerRef.current) {
+        clearTimeout(flashTimerRef.current);
+        flashTimerRef.current = null;
       }
     };
   }, []);
@@ -170,14 +179,23 @@ export default function PoseCameraScreen() {
   }
 
   const executeCapture = useCallback(async () => {
-    if (capturing) return;
+    if (capturing || !mountedRef.current) return;
     setCapturing(true);
     setFlashPulse(true);
-    setTimeout(() => setFlashPulse(false), 140);
+    if (flashTimerRef.current) {
+      clearTimeout(flashTimerRef.current);
+    }
+    flashTimerRef.current = setTimeout(() => {
+      if (mountedRef.current) {
+        setFlashPulse(false);
+      }
+      flashTimerRef.current = null;
+    }, 140);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
 
     try {
       const photo = await cameraRef.current?.takePhoto();
+      if (!mountedRef.current) return;
       if (!photo?.uri) {
         Alert.alert(t.camera.captureErrorTitle, t.camera.captureErrorDesc);
         return;
@@ -190,6 +208,7 @@ export default function PoseCameraScreen() {
         photo.height,
         aspectRatio
       );
+      if (!mountedRef.current) return;
 
       router.push({
         pathname: '/preview',
@@ -200,15 +219,18 @@ export default function PoseCameraScreen() {
         },
       });
     } catch (err) {
+      if (!mountedRef.current) return;
       const detail = err instanceof Error ? err.message : String(err);
       Alert.alert(
         t.camera.processErrorTitle,
         `${t.camera.processErrorDesc}\n\n(${detail})`
       );
     } finally {
-      setCapturing(false);
+      if (mountedRef.current) {
+        setCapturing(false);
+      }
     }
-  }, [capturing, aspectRatio, activePose.id]);
+  }, [capturing, aspectRatio, activePose.id, t]);
 
   const handleShutterPress = useCallback(() => {
     if (capturing || countdown !== null) return;

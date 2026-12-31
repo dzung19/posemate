@@ -1,4 +1,4 @@
-import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { ImageManipulator, SaveFormat, type ImageRef } from 'expo-image-manipulator';
 import * as MediaLibrary from 'expo-media-library';
 import type { AspectRatioKey } from '@/types/pose';
 import { computeCenterCrop } from '@/utils/poseHelpers';
@@ -7,19 +7,22 @@ const ALBUM_NAME = 'PoseMate';
 
 /**
  * Crops a raw captured photo to match the exact aspect ratio selected in the
- * viewfinder. Because the pose outline is rendered as a sibling view outside
- * CameraView, the resulting file is always completely clean (no overlay lines).
+ * viewfinder and caps the long edge to prevent native Bitmap OOM on high-MP
+ * Android sensors. Always releases native ImageRef handles in `finally`.
  */
 export async function cropPhotoToRatio(
   uri: string,
   _width: number,
   _height: number,
-  targetRatio: AspectRatioKey
+  targetRatio: AspectRatioKey,
+  maxLongEdge: number = 2160
 ): Promise<string> {
+  let base: ImageRef | null = null;
+  let processed: ImageRef | null = null;
   try {
     // Render once to obtain post-EXIF orientation dimensions (Android CameraX
     // often stores sensor-landscape dimensions with EXIF rotation tags).
-    const base = await ImageManipulator.manipulate(uri).renderAsync();
+    base = await ImageManipulator.manipulate(uri).renderAsync();
     const actualW = base.width;
     const actualH = base.height;
     if (!actualW || !actualH) return uri;
@@ -32,12 +35,24 @@ export async function cropPhotoToRatio(
 
     const needsCrop =
       originX > 0 || originY > 0 || width !== actualW || height !== actualH;
-    if (!needsCrop) return uri;
+    const longEdge = Math.max(width, height);
+    const needsResize = maxLongEdge > 0 && longEdge > maxLongEdge;
 
-    const cropped = await ImageManipulator.manipulate(uri)
-      .crop({ originX, originY, width, height })
-      .renderAsync();
-    const saved = await cropped.saveAsync({
+    if (!needsCrop && !needsResize) return uri;
+
+    let ctx = ImageManipulator.manipulate(uri);
+    if (needsCrop) {
+      ctx = ctx.crop({ originX, originY, width, height });
+    }
+    if (needsResize) {
+      ctx =
+        width >= height
+          ? ctx.resize({ width: maxLongEdge })
+          : ctx.resize({ height: maxLongEdge });
+    }
+
+    processed = await ctx.renderAsync();
+    const saved = await processed.saveAsync({
       compress: 0.92,
       format: SaveFormat.JPEG,
     });
@@ -45,12 +60,24 @@ export async function cropPhotoToRatio(
   } catch (err) {
     console.warn('cropPhotoToRatio failed, falling back to original photo:', err);
     return uri;
+  } finally {
+    try {
+      base?.release();
+    } catch {
+      // Ignore native release errors
+    }
+    try {
+      processed?.release();
+    } catch {
+      // Ignore native release errors
+    }
   }
 }
 
 /**
  * Saves a photo to the user's device gallery under the "PoseMate" album
- * using Expo SDK 58 MediaLibrary next API (Asset / Album).
+ * using Expo SDK 58 MediaLibrary next API (Asset / Album), safe with
+ * Android 13/14 write-only permissions (no READ_MEDIA_IMAGES required).
  */
 export async function savePhotoToLibrary(uri: string): Promise<{
   saved: boolean;
@@ -61,17 +88,28 @@ export async function savePhotoToLibrary(uri: string): Promise<{
     return { saved: false, permissionDenied: true };
   }
 
-  const existingAlbum = await MediaLibrary.Album.get(ALBUM_NAME);
+  let existingAlbum: MediaLibrary.Album | null = null;
+  try {
+    existingAlbum = await MediaLibrary.Album.get(ALBUM_NAME);
+  } catch {
+    existingAlbum = null;
+  }
+
   if (existingAlbum) {
-    await MediaLibrary.Asset.create(uri, existingAlbum);
-  } else {
-    const asset = await MediaLibrary.Asset.create(uri);
     try {
-      await MediaLibrary.Album.create(ALBUM_NAME, [asset], false);
+      await MediaLibrary.Asset.create(uri, existingAlbum);
+      return { saved: true };
     } catch {
-      // Asset is already saved in main camera roll even if album creation is restricted.
+      // Fall through to creating in default gallery if album write fails
     }
   }
 
-  return { saved: true };
+  try {
+    await MediaLibrary.Album.create(ALBUM_NAME, [uri]);
+    return { saved: true };
+  } catch {
+    // Fallback to saving directly into main camera roll
+    await MediaLibrary.Asset.create(uri);
+    return { saved: true };
+  }
 }

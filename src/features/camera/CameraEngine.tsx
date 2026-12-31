@@ -1,5 +1,14 @@
-import React, { forwardRef, useImperativeHandle, useMemo, useRef } from 'react';
-import { StyleSheet } from 'react-native';
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { AppState, StyleSheet, type AppStateStatus } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 import {
   Camera,
   useCameraDevice,
@@ -30,14 +39,34 @@ export interface CameraEngineProps {
  * CameraEngine Adapter powered by `react-native-vision-camera` v5 (Nitro).
  * Requires an Expo Development Build / EAS Build (does not run in standard Expo Go).
  *
- * Supports:
- * - Multi-lens physical device selection (`ultra-wide-angle`, `wide-angle`, `telephoto`)
- * - Hardware zoom mapping + native tap-to-focus gesture
- * - Zero-copy photo file capture via `usePhotoOutput().capturePhotoToFile(...)`
+ * Automatically pauses the hardware camera session whenever the screen loses
+ * navigation focus or the app moves to background/inactive to prevent Android
+ * CameraX `CAMERA_IN_USE` crashes.
  */
 export const CameraEngine = forwardRef<CameraEngineHandle, CameraEngineProps>(
   ({ facing, flashMode, zoom, active = true }, ref) => {
     const cameraRef = useRef<CameraRef>(null);
+    const [isFocused, setIsFocused] = useState(true);
+    const [isAppActive, setIsAppActive] = useState(
+      AppState.currentState === 'active'
+    );
+
+    useFocusEffect(
+      useCallback(() => {
+        setIsFocused(true);
+        return () => setIsFocused(false);
+      }, [])
+    );
+
+    useEffect(() => {
+      const sub = AppState.addEventListener('change', (nextState: AppStateStatus) => {
+        setIsAppActive(nextState === 'active');
+      });
+      return () => sub.remove();
+    }, []);
+
+    const isCameraActive = active && isFocused && isAppActive;
+
     const device = useCameraDevice(facing, {
       physicalDevices:
         facing === 'back'
@@ -58,9 +87,10 @@ export const CameraEngine = forwardRef<CameraEngineHandle, CameraEngineProps>(
 
     useImperativeHandle(ref, () => ({
       takePhoto: async () => {
+        if (!isCameraActive || !device) return undefined;
         const photoFile = await photoOutput.capturePhotoToFile(
           {
-            flashMode: device?.hasFlash ? flashMode : 'off',
+            flashMode: device.hasFlash ? flashMode : 'off',
             enableShutterSound: false,
           },
           {}
@@ -75,7 +105,9 @@ export const CameraEngine = forwardRef<CameraEngineHandle, CameraEngineProps>(
         };
       },
       focus: async (point) => {
-        if (!cameraRef.current || !device?.supportsFocusMetering) return;
+        if (!isCameraActive || !cameraRef.current || !device?.supportsFocusMetering) {
+          return;
+        }
         await cameraRef.current.focusTo(point);
       },
     }));
@@ -88,7 +120,7 @@ export const CameraEngine = forwardRef<CameraEngineHandle, CameraEngineProps>(
         style={StyleSheet.absoluteFill}
         device={device}
         outputs={[photoOutput]}
-        isActive={active}
+        isActive={isCameraActive}
         zoom={mappedZoom}
         mirrorMode={facing === 'front' ? 'on' : 'off'}
         enableNativeTapToFocusGesture

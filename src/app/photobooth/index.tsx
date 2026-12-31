@@ -149,6 +149,7 @@ export default function PhotoboothCaptureScreen() {
 
       try {
         const photo = await cameraRef.current?.takePhoto();
+        if (!mountedRef.current) return;
         if (!photo?.uri) {
           Alert.alert(t.camera.captureErrorTitle, t.camera.captureErrorDesc);
           setAutoRunning(false);
@@ -159,8 +160,10 @@ export default function PhotoboothCaptureScreen() {
           photo.uri,
           photo.width,
           photo.height,
-          '3:4'
+          '3:4',
+          1440
         );
+        if (!mountedRef.current) return;
 
         const poseForSlot = poseSequence[slotIdx];
         setSlot(slotIdx, {
@@ -193,6 +196,7 @@ export default function PhotoboothCaptureScreen() {
           }, 650);
         }
       } catch (err) {
+        if (!mountedRef.current) return;
         const detail = err instanceof Error ? err.message : String(err);
         Alert.alert(t.camera.processErrorTitle, `${t.camera.processErrorDesc}\n\n(${detail})`);
         setAutoRunning(false);

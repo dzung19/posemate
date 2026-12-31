@@ -106,18 +106,26 @@ export default function PreviewScreen() {
 
   const handleShare = async () => {
     if (!uri) return;
-    const available = await Sharing.isAvailableAsync();
-    if (!available) {
+    try {
+      const available = await Sharing.isAvailableAsync();
+      if (!available) {
+        Alert.alert(
+          language === 'vi'
+            ? 'Thiết bị không hỗ trợ chia sẻ trực tiếp.'
+            : 'Direct sharing is not supported on this device.'
+        );
+        return;
+      }
+      await Sharing.shareAsync(uri, {
+        dialogTitle: `${t.preview.share} (${displayTitle})`,
+      });
+    } catch {
       Alert.alert(
         language === 'vi'
-          ? 'Thiết bị không hỗ trợ chia sẻ trực tiếp.'
-          : 'Direct sharing is not supported on this device.'
+          ? 'Không thể chia sẻ ảnh này. Tệp ảnh tạm có thể đã bị xóa khỏi bộ nhớ đệm.'
+          : 'Could not share this photo. The cached file may have been cleared.'
       );
-      return;
     }
-    await Sharing.shareAsync(uri, {
-      dialogTitle: `${t.preview.share} (${displayTitle})`,
-    });
   };
 
   const handleRetake = () => {
