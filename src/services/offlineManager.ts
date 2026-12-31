@@ -167,12 +167,11 @@ export async function downloadPosePack(
   return completed;
 }
 
-/**
- * Deletes a single pose's downloaded files from disk and removes its metadata.
- */
-export async function removePoseOffline(poseId: string): Promise<void> {
-  const store = useOfflineStore.getState();
-  const entry = store.downloadedPoses[poseId];
+function yieldToMainThread(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+function deleteEntryFilesSync(entry?: OfflinePoseEntry): void {
   for (const uri of [entry?.localImageUri, entry?.localOutlineUri]) {
     if (!uri) continue;
     try {
@@ -184,13 +183,44 @@ export async function removePoseOffline(poseId: string): Promise<void> {
       // Ignore cleanup errors if OS already purged file
     }
   }
+}
+
+/**
+ * Deletes a single pose's downloaded files from disk and removes its metadata.
+ */
+export async function removePoseOffline(poseId: string): Promise<void> {
+  const store = useOfflineStore.getState();
+  deleteEntryFilesSync(store.downloadedPoses[poseId]);
   store.removeDownloadedPose(poseId);
+}
+
+/**
+ * Deletes a batch/pack of poses in small chunks, yielding to the UI thread
+ * between chunks and updating Zustand/AsyncStorage only once at the end.
+ */
+export async function removePosePackOffline(poseIds: string[]): Promise<void> {
+  if (poseIds.length === 0) return;
+  const store = useOfflineStore.getState();
+  const CHUNK_SIZE = 4;
+
+  for (let i = 0; i < poseIds.length; i += CHUNK_SIZE) {
+    const chunk = poseIds.slice(i, i + CHUNK_SIZE);
+    for (const poseId of chunk) {
+      deleteEntryFilesSync(store.downloadedPoses[poseId]);
+    }
+    if (i + CHUNK_SIZE < poseIds.length) {
+      await yieldToMainThread();
+    }
+  }
+
+  store.removeDownloadedPoses(poseIds);
 }
 
 /**
  * Clears the entire offline pose directory to reclaim phone storage.
  */
 export async function clearAllOfflinePoses(): Promise<void> {
+  await yieldToMainThread();
   try {
     const dir = getOfflineDir();
     if (dir.exists) {

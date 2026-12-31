@@ -4,7 +4,6 @@ import {
   StyleSheet,
   Text,
   View,
-  type GestureResponderEvent,
 } from 'react-native';
 import { colors, radius } from '@/theme/tokens';
 
@@ -23,26 +22,38 @@ export const OpacitySlider: React.FC<OpacitySliderProps> = ({
   const trackWidthRef = useRef(120);
   const trackPageXRef = useRef(0);
   const trackRef = useRef<React.ComponentRef<typeof View>>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+  const lastEmittedRef = useRef(value);
+  lastEmittedRef.current = value;
 
-  const updateFromEvent = (evt: GestureResponderEvent) => {
-    const relX = evt.nativeEvent.pageX - trackPageXRef.current;
+  const updateFromPageX = (pageX: number) => {
+    const relX = pageX - trackPageXRef.current;
     const ratio = Math.min(1, Math.max(0.15, relX / Math.max(1, trackWidthRef.current)));
-    onChange(Math.round(ratio * 100) / 100);
+    const next = Math.round(ratio * 100) / 100;
+    if (next !== lastEmittedRef.current) {
+      lastEmittedRef.current = next;
+      onChangeRef.current(next);
+    }
   };
 
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
+      onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (evt) => {
+        const pageX = evt.nativeEvent.pageX;
         trackRef.current?.measureInWindow((x: number, _y: number, w: number) => {
-          trackPageXRef.current = x;
-          trackWidthRef.current = w;
-          updateFromEvent(evt);
+          if (w > 0) {
+            trackPageXRef.current = x;
+            trackWidthRef.current = w;
+          }
+          updateFromPageX(pageX);
         });
       },
       onPanResponderMove: (evt) => {
-        updateFromEvent(evt);
+        updateFromPageX(evt.nativeEvent.pageX);
       },
     })
   ).current;
@@ -56,8 +67,10 @@ export const OpacitySlider: React.FC<OpacitySliderProps> = ({
         ref={trackRef}
         onLayout={() => {
           trackRef.current?.measureInWindow((x: number, _y: number, w: number) => {
-            trackPageXRef.current = x;
-            trackWidthRef.current = w;
+            if (w > 0) {
+              trackPageXRef.current = x;
+              trackWidthRef.current = w;
+            }
           });
         }}
         style={styles.touchArea}

@@ -20,6 +20,7 @@ interface OfflineState {
   setDownloadStatus: (poseId: string, status: DownloadStatus) => void;
   markPoseDownloaded: (entry: OfflinePoseEntry) => void;
   removeDownloadedPose: (poseId: string) => void;
+  removeDownloadedPoses: (poseIds: string[]) => void;
   clearAllDownloadedPoses: () => void;
 
   setCatalogSyncStart: () => void;
@@ -67,6 +68,18 @@ export const useOfflineStore = create<OfflineState>()(
           delete next[poseId];
           const nextStatus = { ...state.downloadStatus };
           delete nextStatus[poseId];
+          return { downloadedPoses: next, downloadStatus: nextStatus };
+        }),
+
+      removeDownloadedPoses: (poseIds) =>
+        set((state) => {
+          if (poseIds.length === 0) return state;
+          const next = { ...state.downloadedPoses };
+          const nextStatus = { ...state.downloadStatus };
+          for (const id of poseIds) {
+            delete next[id];
+            delete nextStatus[id];
+          }
           return { downloadedPoses: next, downloadStatus: nextStatus };
         }),
 

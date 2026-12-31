@@ -18,7 +18,7 @@ import {
   clearAllOfflinePoses,
   downloadPosePack,
   formatBytes,
-  removePoseOffline,
+  removePosePackOffline,
 } from '@/services/offlineManager';
 import { resolveActiveCatalog } from '@/services/remoteCatalog';
 import { useOfflineStore } from '@/store/useOfflineStore';
@@ -111,6 +111,7 @@ export default function OfflineManagerScreen() {
   };
 
   const handleRemovePack = (pack: PackGroup) => {
+    if (activePackId) return;
     Alert.alert(
       language === 'vi' ? `Gỡ offline "${pack.label}"?` : `Remove "${pack.label}" offline?`,
       t.offline.clearConfirmDesc,
@@ -120,10 +121,14 @@ export default function OfflineManagerScreen() {
           text: t.offline.removePack,
           style: 'destructive',
           onPress: async () => {
-            for (const p of pack.poses) {
-              await removePoseOffline(p.id);
+            setActivePackId(pack.id);
+            setProgressText('');
+            try {
+              await removePosePackOffline(pack.poses.map((p) => p.id));
+              Haptics.selectionAsync().catch(() => {});
+            } finally {
+              setActivePackId(null);
             }
-            Haptics.selectionAsync().catch(() => {});
           },
         },
       ]
@@ -131,7 +136,7 @@ export default function OfflineManagerScreen() {
   };
 
   const handleClearAll = () => {
-    if (totalDownloadedCount === 0) return;
+    if (totalDownloadedCount === 0 || activePackId) return;
     Alert.alert(
       t.offline.clearConfirmTitle,
       `${formatBytes(totalBytes)} - ${t.offline.clearConfirmDesc}`,
@@ -141,8 +146,13 @@ export default function OfflineManagerScreen() {
           text: t.offline.confirm,
           style: 'destructive',
           onPress: async () => {
-            await clearAllOfflinePoses();
-            Haptics.selectionAsync().catch(() => {});
+            setActivePackId('__all__');
+            try {
+              await clearAllOfflinePoses();
+              Haptics.selectionAsync().catch(() => {});
+            } finally {
+              setActivePackId(null);
+            }
           },
         },
       ]
